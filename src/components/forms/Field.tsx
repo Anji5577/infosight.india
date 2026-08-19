@@ -51,7 +51,7 @@ export function Field({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="min-h-[48px] w-full py-2.5 text-[1rem] outline-none transition-colors focus:border-b-[var(--accent)]"
+        className="min-h-[48px] w-full py-2.5 text-[1rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
         style={{ ...controlStyle, borderBottomColor: error ? 'var(--accent)' : 'var(--rule-strong)' }}
       />
       {hint && !error ? (
@@ -95,7 +95,7 @@ export function TextArea({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="w-full resize-y py-2.5 text-[1rem] outline-none transition-colors focus:border-b-[var(--accent)]"
+        className="w-full resize-y py-2.5 text-[1rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
         style={{ ...controlStyle, borderBottomColor: error ? 'var(--accent)' : 'var(--rule-strong)' }}
       />
       {error ? (
@@ -133,7 +133,7 @@ export function Select({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="min-h-[48px] w-full appearance-none py-2.5 pr-8 text-[1rem] outline-none transition-colors focus:border-b-[var(--accent)]"
+        className="min-h-[48px] w-full appearance-none py-2.5 pr-8 text-[1rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
         style={{ ...controlStyle, borderBottomColor: error ? 'var(--accent)' : 'var(--rule-strong)' }}
       >
         <option value="">Select…</option>

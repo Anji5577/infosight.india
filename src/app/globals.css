@@ -324,15 +324,109 @@
     color: inherit;
   }
 
+  /* Selection is ink on paper, not accent on white.
+     The accent is rationed — index marks, ordinals, the active nav rule and
+     one button — and a reader who drags across a paragraph should not be able
+     to flood a viewport with it. Ink at full strength is also simply the
+     stronger mark on this ground: 15.9:1 against the paper it inverts. */
   ::selection {
-    background-color: var(--accent);
-    color: var(--accent-contrast);
+    background-color: var(--ink);
+    color: var(--paper-01);
   }
 
+  /* Espresso bands invert it rather than losing it — an ink selection on an
+     ink band is no selection at all. */
+  .on-dark ::selection,
+  .on-dark::selection {
+    background-color: #faf8f5;
+    color: #16150f;
+  }
+
+  /* One hairline ring, offset far enough to clear the element it marks.
+     1px rather than 2: at 2px on a 48px field the ring read as a second
+     border and competed with the field's own underline. Lacquer measures
+     7.6:1 on the base paper, well over the 3:1 a focus indicator needs, so
+     the thinner rule loses nothing that matters. It is never removed —
+     five form controls used to set `outline-none` and hand the job to a
+     border-colour change, which is invisible to anyone arriving by keyboard
+     on a field that is already bordered.
+
+     Note for anything new: Tailwind's `transition-colors` includes
+     `outline-color`. On the five controls that carried it the ring animated
+     from `currentcolor` — measured at the moment of focus it read
+     rgb(22,21,15), a near-black rule crossfading to lacquer over 300ms. Those
+     controls now name the three colours they actually transition. A focus
+     indicator must not be on a timeline. */
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
     border-radius: 2px;
+  }
+
+}
+
+/* ============================================================================
+   SCROLLBAR
+
+   The default macOS overlay bar is invisible until you scroll; the default
+   Windows and Linux bars are a wide cool-grey chrome with arrow buttons at
+   both ends, sitting against warm paper. On the platforms where it shows, it
+   is the largest piece of unstyled browser UI on the page.
+
+   Rendered as a plotted gutter instead: a paper track with a hairline against
+   the page, and a square ink thumb. No radius — the drafting register does not
+   round anything — and no arrow buttons.
+
+   `.scroll-x` still hides its own bars; it sets `scrollbar-width: none` and
+   `display: none` on its own elements further down this file, and neither is
+   affected by a rule on the root.
+   ========================================================================= */
+
+/* The standard properties, which Chromium and Firefox both implement. They
+   are the ones that must be right: between them those two engines are where
+   a classic, space-reserving scrollbar actually appears. */
+html {
+  scrollbar-color: rgb(22 21 15 / 0.28) var(--paper-02);
+  scrollbar-width: thin;
+}
+
+/* Safari only, and the guard is load-bearing rather than defensive.
+   `scrollbar-color` INHERITS, so setting it on `html` reaches every scroller
+   on the page — and Chromium's rule is that a scroller with a non-auto
+   `scrollbar-color` ignores its ::-webkit-scrollbar pseudo-elements entirely.
+   Written unguarded, every declaration below was dead code in Chrome while
+   looking exactly like working CSS. `@supports not (scrollbar-width: thin)`
+   is false in Chromium and Firefox and true in Safari, so precisely one
+   mechanism is live per engine. */
+@supports not (scrollbar-width: thin) {
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--paper-02);
+    border-left: 1px solid var(--rule);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgb(22 21 15 / 0.28);
+    border: 3px solid var(--paper-02);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(22 21 15 / 0.46);
+  }
+
+  /* WebKit draws a stepper at each end unless it is given zero size. */
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: var(--paper-02);
   }
 }
 

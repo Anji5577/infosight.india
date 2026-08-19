@@ -39,7 +39,7 @@ function FilterSelect({ id, label, facets, value, onChange, total, allLabel }: F
         id={id}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-8 text-[0.9375rem] outline-none transition-colors focus:border-b-[var(--accent)]"
+        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-8 text-[0.9375rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
         style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
       >
         <option value="">
@@ -271,7 +271,7 @@ export function ProjectsExplorer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Project, country or discipline"
-              className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 text-[0.9375rem] outline-none transition-colors focus:border-b-[var(--accent)]"
+              className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 text-[0.9375rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
               style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
             />
             {query ? (

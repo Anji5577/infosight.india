@@ -546,6 +546,65 @@ function latToTile(lat: number, z: number) {
 }
 
 /**
+ * Separable box-sum majority filter over a near-binary 8-bit mask.
+ *
+ * Each pixel is replaced by the mean of its (2r+1)² neighbourhood and then
+ * thresholded at the midpoint, so isolated thin strokes vanish and large
+ * regions keep their edges.
+ *
+ * The two radii are separate on purpose. `vote` has to be wide enough to
+ * outvote a label stroke and no wider — at r=3 the threshold quantised the
+ * Arabian and Konkan coasts into visible 7px steps, and the plate is served
+ * at close to 1:1, so those steps were on screen. `smooth` then restores the
+ * anti-aliasing the threshold destroyed, and must stay narrow or it eats the
+ * Gulf's small features back out again.
+ */
+function majorityFilter(src: Buffer, w: number, h: number, vote: number, smooth: number): Buffer {
+  const pass = (input: Uint8Array | Buffer, r: number): Uint8Array => {
+    const rowSum = new Int32Array(w * h)
+    // horizontal
+    for (let y = 0; y < h; y++) {
+      const o = y * w
+      let acc = 0
+      for (let x = 0; x <= r && x < w; x++) acc += input[o + x]
+      for (let x = 0; x < w; x++) {
+        rowSum[o + x] = acc
+        const add = x + r + 1
+        const drop = x - r
+        if (add < w) acc += input[o + add]
+        if (drop >= 0) acc -= input[o + drop]
+      }
+    }
+    // vertical
+    const out = new Uint8Array(w * h)
+    for (let x = 0; x < w; x++) {
+      let acc = 0
+      let count = 0
+      for (let y = 0; y <= r && y < h; y++) {
+        acc += rowSum[y * w + x]
+        count += Math.min(w - 1, x + r) - Math.max(0, x - r) + 1
+      }
+      for (let y = 0; y < h; y++) {
+        const rows = Math.min(h - 1, y + r) - Math.max(0, y - r) + 1
+        const cols = Math.min(w - 1, x + r) - Math.max(0, x - r) + 1
+        out[y * w + x] = Math.round(acc / (rows * cols))
+        const add = y + r + 1
+        const drop = y - r
+        if (add < h) acc += rowSum[add * w + x]
+        if (drop >= 0) acc -= rowSum[drop * w + x]
+      }
+      void count
+    }
+    return out
+  }
+
+  const mean = pass(src, vote)
+  const voted = new Uint8Array(w * h)
+  for (let i = 0; i < voted.length; i++) voted[i] = mean[i] >= 128 ? 255 : 0
+  return Buffer.from(pass(voted, smooth))
+}
+
+/**
  * Renders a wide, desaturated world plate with a crimson mark at each office.
  * Written to public/media/office-plate.webp and served locally.
  */
@@ -597,16 +656,82 @@ async function buildOfficePlate(offices: Array<{ label: string; lat: number; lon
     return
   }
 
-  // Desaturate hard and lift the whites so the plate reads as paper, then mark
-  // each office with a crimson dot and ring.
-  const base = await sharp({
-    create: { width, height, channels: 3, background: '#eeecea' },
+  /* Re-drawn on the paper ramp, not filtered.
+     The tiles arrive carrying two things that do not belong on this site.
+     The first is OSM's palette — #B7CFD4 water, #E0DAC6 land, green parks,
+     yellow motorway casings — a cool blue-green scheme that exists nowhere
+     else in the system. The second is OSM's typography: at Z=5 the frame
+     carries several hundred place labels set in Arabic, Cyrillic, Devanagari,
+     Tamil, Han and Latin. A site that holds itself to two families and a data
+     mono cannot import a dozen more through a raster.
+
+     `greyscale()` fixes neither. Measured, it left the plate 0.035%
+     chromatic but every label still legible, and it flattened water (luma
+     200) against land (luma 218) to a 7-level difference — it destroyed the
+     one feature worth keeping and kept the ones worth losing.
+
+     So the plate is not filtered, it is re-drawn. Each pixel is classified by
+     the one signal that separates OSM's sea from everything else — blue
+     leading red — and painted with the site's own paper tokens: sea toward
+     --paper-03, land toward --paper-01, lerped across the 24-step band so
+     coastlines stay anti-aliased rather than stepping. Labels, roads,
+     borders, parks and sand are all red-leading or neutral, so all of them
+     resolve to land and disappear.
+
+     What survives is a coastline, and at this frame the coastline is the
+     Gulf–India corridor: Arabia, the Persian Gulf, the Indian peninsula and
+     Sri Lanka. That is the geography the three marks sit in, and it reads
+     without a single word on it. */
+  const composited = await sharp({
+    create: { width, height, channels: 3, background: '#e7e4dc' },
   })
     .composite(composites)
-    .greyscale()
-    .linear(0.55, 90)
     // Encode explicitly — a `create` pipeline otherwise yields raw pixel data
     // that the next sharp() call cannot read back.
+    .png()
+    .toBuffer()
+
+  const { data: px, info } = await sharp(composited)
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+
+  /* Waterness, as a single-channel mask. OSM sea leads blue by roughly 25–30;
+     land, labels, roads, parks and sand all lead red or sit neutral. The 8→32
+     band keeps the coast soft instead of aliasing it into a staircase. */
+  const px1 = info.channels
+  const mask = Buffer.alloc(info.width * info.height)
+  for (let i = 0, m = 0; i < px.length; i += px1, m++) {
+    mask[m] = Math.min(255, Math.max(0, ((px[i + 2] - px[i] - 8) / 24) * 255))
+  }
+
+  /* A label set over the sea is neutral, so the blue-lead test reads it as
+     land and it survives as a pale ghost in open water — "Lakshadweep" and
+     "Banda Aceh" were both legible after the first pass.
+
+     The fix is a majority filter, not a blur. A blur only smears a ghost into
+     a fainter ghost; a majority vote deletes a 1–2px glyph stroke outright,
+     because a stroke is a minority of its own neighbourhood, while a
+     coastline is a majority on both sides of itself and does not move.
+
+     Done here rather than with sharp's `median()`: median on a raw
+     single-channel buffer came back with a scrambled row stride and wiped the
+     coastline entirely. On a mask this close to binary a box-sum majority is
+     the same operation and is separable, so it costs two linear passes
+     instead of a 25-element sort per pixel. */
+  const cleaned = majorityFilter(mask, info.width, info.height, 2, 1)
+
+  const LAND = [0xef, 0xed, 0xe7] // just under --paper-01
+  const SEA = [0xda, 0xd6, 0xcb] // just under --paper-03
+  for (let i = 0, m = 0; i < px.length; i += px1, m++) {
+    const t = cleaned[m] / 255
+    px[i] = Math.round(LAND[0] + (SEA[0] - LAND[0]) * t)
+    px[i + 1] = Math.round(LAND[1] + (SEA[1] - LAND[1]) * t)
+    px[i + 2] = Math.round(LAND[2] + (SEA[2] - LAND[2]) * t)
+  }
+
+  const base = await sharp(px, {
+    raw: { width: info.width, height: info.height, channels: px1 },
+  })
     .png()
     .toBuffer()
 
@@ -614,12 +739,15 @@ async function buildOfficePlate(offices: Array<{ label: string; lat: number; lon
     .map((o) => {
       const px = Math.round((lonToTile(o.lon, Z) - minX) * TILE)
       const py = Math.round((latToTile(o.lat, Z) - minY) * TILE)
-      /* --accent (#D4171E), not #D50032. The old value came from the
-         previous site's stylesheet where it coloured text and was mistaken
-         for the brand; ART-DIRECTION.md rules it out by name. It was still
-         baked into this plate. */
-      return `<circle cx="${px}" cy="${py}" r="13" fill="none" stroke="#D4171E" stroke-width="1" opacity="0.5"/>
-              <circle cx="${px}" cy="${py}" r="4.5" fill="#D4171E"/>`
+      /* --accent, the lacquer #8C1D22 — the one place any colour is allowed
+         on this plate. Not #D4171E (the previous accent, superseded when the
+         palette moved to lacquer) and never #D50032, which came from the old
+         site's stylesheet where it coloured text and was mistaken for the
+         brand. Both were baked into earlier plates. Against a ground that now
+         tops out around #F0EEE8 the mark reads at a glance without being
+         loud; the ring is what makes three 9px dots findable at any width. */
+      return `<circle cx="${px}" cy="${py}" r="13" fill="none" stroke="#8C1D22" stroke-width="1" opacity="0.55"/>
+              <circle cx="${px}" cy="${py}" r="4.5" fill="#8C1D22"/>`
     })
     .join('')
 

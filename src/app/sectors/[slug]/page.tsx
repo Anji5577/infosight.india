@@ -139,13 +139,20 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
             <div className="lg:col-span-4">
               <Reveal>
                 <p className="eyebrow">Delivered in this sector</p>
-                <ul className="mt-6 hidden lg:block">
+                {/* One hairline around the block, not one under every row.
+                    A rule under each of ten short labels, stopping at a fixed
+                    width short of the column, is the exact shape of an
+                    underlined anchor — the list read as ten broken links. The
+                    rules were also unclosed: the last country had nothing
+                    beneath it, so the schedule ended mid-air. Bounding the
+                    whole list instead keeps the separation the block needs
+                    from the void around it and takes the link reading away. */}
+                <ul
+                  className="mt-6 hidden border-y py-1 lg:block"
+                  style={{ borderColor: 'var(--rule)' }}
+                >
                   {sector.countries.map((country) => (
-                    <li
-                      key={country}
-                      className="margin-label border-t py-2"
-                      style={{ borderColor: 'var(--rule)' }}
-                    >
+                    <li key={country} className="margin-label py-2">
                       {country}
                     </li>
                   ))}
