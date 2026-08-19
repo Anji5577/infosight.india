@@ -1,5 +1,62 @@
 # HANDOFF.md — state as of the end of this session
 
+## ⬛ v1.0 — the approved baseline, and how to get back to it
+
+The client signed this version off on 2026-08-18 before the next round of
+changes. It is marked two ways, both on GitHub, both pointing at commit
+`a106424`:
+
+| Mark | What it is |
+| --- | --- |
+| tag `v1.0` | Immutable pointer. The safest reference — it does not move. |
+| branch `v1.0-stable` | A branch at the same commit, so the version stays browsable on GitHub and survives even if `main` is force-pushed. |
+
+**Look at it without changing anything:**
+
+```bash
+git checkout v1.0        # detached HEAD — look around freely
+git checkout main        # come straight back
+```
+
+**Compare what has changed since:**
+
+```bash
+git diff v1.0 --stat     # files changed since the baseline
+git log --oneline v1.0..main
+```
+
+**Restore it — three options, least destructive first.**
+
+1. *Recover one file* (the usual case — a later change broke one component):
+
+   ```bash
+   git checkout v1.0 -- src/components/Header.tsx
+   ```
+
+2. *Undo everything since, keeping the history* — safe on a shared repo:
+
+   ```bash
+   git revert --no-commit v1.0..HEAD && git commit -m "Revert to v1.0"
+   ```
+
+3. *Reset `main` back to the baseline* — rewrites history, only if nothing
+   after v1.0 is worth keeping:
+
+   ```bash
+   git reset --hard v1.0 && git push --force-with-lease origin main
+   ```
+
+After any of these: `npm install && npm run build:audit`, then run the gates in
+Step 4 of `.claude/skills/infosight-design/SKILL.md`.
+
+**Before starting the next round**, work on a branch so `main` always holds
+something known-good:
+
+```bash
+git checkout -b v2
+```
+
+
 Read `AGENT.md` first, then `ART-DIRECTION.md`, then `FLOW.md`. This file is only *where things
 stand*.
 
