@@ -126,13 +126,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <p className="meta data-face" style={{ color: 'var(--accent)' }}>
             {String(index + 1).padStart(2, '0')} / 08
           </p>
-          <h1 className="display-page mt-4 max-w-[17ch]" style={{ color: '#fafaf8' }}>
+          <h1 className="display-page mt-3 max-w-[17ch]" style={{ color: '#fafaf8' }}>
             {title}
           </h1>
 
           {hero ? (
             <p
-              className="mt-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
               <span className="meta" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
                 {hero.credit}
@@ -203,24 +203,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
                   <div className="pt-4">
                     <dt className="meta">Capabilities</dt>
-                    <dd className="display-lg data-face mt-2">{service.bullet_points.length}</dd>
+                    <dd className="display-lg data-face mt-3">{service.bullet_points.length}</dd>
                   </div>
                   {projectCount ? (
                     <div className="pt-4">
                       <dt className="meta">Projects</dt>
-                      <dd className="display-lg data-face mt-2">{projectCount}</dd>
+                      <dd className="display-lg data-face mt-3">{projectCount}</dd>
                     </div>
                   ) : null}
                   {countries ? (
                     <div className="pt-4">
                       <dt className="meta">Countries</dt>
-                      <dd className="display-lg data-face mt-2">{countries}</dd>
+                      <dd className="display-lg data-face mt-3">{countries}</dd>
                     </div>
                   ) : null}
                   {sectors ? (
                     <div className="pt-4">
                       <dt className="meta">Sectors</dt>
-                      <dd className="display-lg data-face mt-2">{sectors.length}</dd>
+                      <dd className="display-lg data-face mt-3">{sectors.length}</dd>
                     </div>
                   ) : null}
                 </dl>
@@ -315,7 +315,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <div className="lg:col-span-4 lg:flex lg:flex-col">
               <Reveal>
                 <p className="eyebrow">Where it has been used</p>
-                <h2 className="display-lg mt-4 max-w-[14ch]">Across {spread.length} sectors.</h2>
+                <h2 className="display-lg mt-3 max-w-[14ch]">Across {spread.length} sectors.</h2>
               </Reveal>
               <p
                 className="margin-label mt-10 hidden border-t pt-3 lg:mt-auto lg:block"

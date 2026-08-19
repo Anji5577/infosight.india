@@ -102,13 +102,13 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
           <p className="meta data-face" style={{ color: 'var(--accent)' }}>
             {String(index + 1).padStart(2, '0')} / {String(sectors.length).padStart(2, '0')} · Sector
           </p>
-          <h1 className="display-page mt-4 max-w-[17ch]" style={{ color: '#fafaf8' }}>
+          <h1 className="display-page mt-3 max-w-[17ch]" style={{ color: '#fafaf8' }}>
             {sector.label}
           </h1>
 
           {lead ? (
             <p
-              className="mt-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
               <span className="meta" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
                 {lead.name}, {lead.countryLabel}
@@ -148,7 +148,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
                     whole list instead keeps the separation the block needs
                     from the void around it and takes the link reading away. */}
                 <ul
-                  className="mt-6 hidden border-y py-1 lg:block"
+                  className="mt-3 hidden border-y py-1 lg:block"
                   style={{ borderColor: 'var(--rule)' }}
                 >
                   {sector.countries.map((country) => (
@@ -165,15 +165,15 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
                 <dl className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
                   <div className="pt-4">
                     <dt className="meta">Projects</dt>
-                    <dd className="display-lg data-face mt-2">{sector.count}</dd>
+                    <dd className="display-lg data-face mt-3">{sector.count}</dd>
                   </div>
                   <div className="pt-4">
                     <dt className="meta">Countries</dt>
-                    <dd className="display-lg data-face mt-2">{sector.countries.length}</dd>
+                    <dd className="display-lg data-face mt-3">{sector.countries.length}</dd>
                   </div>
                   <div className="pt-4">
                     <dt className="meta">Disciplines</dt>
-                    <dd className="display-lg data-face mt-2">{sector.disciplines.length}</dd>
+                    <dd className="display-lg data-face mt-3">{sector.disciplines.length}</dd>
                   </div>
                 </dl>
               </Reveal>
@@ -261,7 +261,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       {/* ------------------------------------------------ other sectors - */}
       <nav className="section-sm" aria-label="Other sectors">
         <div className="shell">
-          <p className="eyebrow mb-8">Other sectors</p>
+          <p className="eyebrow mb-3">Other sectors</p>
           <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
             {sectors
               .filter((s) => s.slug !== sector.slug)

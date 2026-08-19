@@ -36,7 +36,7 @@ export function CoreValues({ children }: { children?: React.ReactNode }) {
                 <span className="meta data-face block" style={{ color: 'var(--accent)' }}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="display-md mt-2 block">{value}</span>
+                <span className="display-md mt-3 block">{value}</span>
               </li>
             ))}
           </ul>

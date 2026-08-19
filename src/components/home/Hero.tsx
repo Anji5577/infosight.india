@@ -183,8 +183,8 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
                 Selected project · {String(index + 1).padStart(2, '0')} /{' '}
                 {String(slides.length).padStart(2, '0')}
               </p>
-              <p className="display-sm mt-1">{active?.title}</p>
-              <p className="micro">{active?.location}</p>
+              <p className="display-sm mt-3">{active?.title}</p>
+              <p className="micro mt-3">{active?.location}</p>
             </div>
 
             <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">

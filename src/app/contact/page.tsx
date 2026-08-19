@@ -46,22 +46,22 @@ export default function ContactPage() {
               <div className="margin-note mt-14 grid grid-cols-1 gap-8 sm:grid-cols-3">
                 <div>
                   <p className="sheet-ref">01</p>
-                  <p className="meta mt-2">Design enquiries</p>
-                  <p className="mt-2 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="meta mt-3">Design enquiries</p>
+                  <p className="mt-3 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
                     Acoustics, Security, SRA, IT/ICT, IBMS, AV, Sustainability and Project Management.
                   </p>
                 </div>
                 <div>
                   <p className="sheet-ref">02</p>
-                  <p className="meta mt-2">Where we work</p>
-                  <p className="mt-2 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="meta mt-3">Where we work</p>
+                  <p className="mt-3 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
                     {countryFacets.length} countries across the GCC, India and Africa.
                   </p>
                 </div>
                 <div>
                   <p className="sheet-ref">03</p>
-                  <p className="meta mt-2">Careers</p>
-                  <p className="mt-2 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="meta mt-3">Careers</p>
+                  <p className="mt-3 text-[0.875rem]" style={{ color: 'var(--text-secondary)' }}>
                     Open roles are listed on the{' '}
                     <Link
                       href="/careers"
@@ -80,7 +80,7 @@ export default function ContactPage() {
           <div className="lg:col-span-4 lg:col-start-9">
             <Reveal delay={60}>
               <p className="eyebrow">Offices</p>
-              <ul className="mt-6 flex flex-col">
+              <ul className="mt-3 flex flex-col">
                 {offices.map((office) => (
                   /* border-b on the last item instead of a trailing empty <li>.
                      An <li> with no content is a list item announced with
@@ -140,7 +140,7 @@ export default function ContactPage() {
 
       <section className="pb-24">
         <div className="shell">
-          <p className="eyebrow mb-6">Where we work</p>
+          <p className="eyebrow mb-3">Where we work</p>
           <div className="frame aspect-[16/10] sm:aspect-[21/9]">
             <LazyMap plate={officePlate} />
           </div>

@@ -35,7 +35,7 @@ export function ContactCTA() {
           Next project
         </Seq>
         {/* One line at every width — see `.cta-title` in globals.css. */}
-        <SplitLines as="h2" className="cta-title mt-4 block">Tell us what you are building.</SplitLines>
+        <SplitLines as="h2" className="cta-title mt-3 block">Tell us what you are building.</SplitLines>
         <Seq i={2} className="mt-9">
           <Link href="/contact" className="btn btn-ghost">
             Start a Conversation

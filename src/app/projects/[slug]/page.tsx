@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {project.name}
           </h1>
           <p
-            className="mt-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
           >
             <span className="meta" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
               {countryLabel(project.country)} · {categoryLabel(project.category)}

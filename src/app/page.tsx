@@ -55,7 +55,7 @@ export default function HomePage() {
               {/* The page <h1>. The hero no longer carries a headline, and the axe
                   gate runs `best-practice` — a page with no <h1> fails it. This is
                   real copy that was already here at the same size. */}
-              <SplitLines as="h1" className="display-page mt-4 block max-w-[18ch]">Eight disciplines, one integrated design.</SplitLines>
+              <SplitLines as="h1" className="display-page mt-3 block max-w-[18ch]">Eight disciplines, one integrated design.</SplitLines>
             </div>
             <Link
               href="/services"
@@ -81,7 +81,7 @@ export default function HomePage() {
           <Reveal className="mb-16 grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <p className="micro">Selected work</p>
-              <SplitLines as="h2" className="display-lg mt-5 block max-w-[20ch]">High courts, stadiums, resorts and towers.</SplitLines>
+              <SplitLines as="h2" className="display-lg mt-3 block max-w-[20ch]">High courts, stadiums, resorts and towers.</SplitLines>
             </div>
           </Reveal>
 
@@ -157,7 +157,7 @@ export default function HomePage() {
         <div className="shell">
           <Reveal className="mb-12">
             <p className="micro">Clients</p>
-            <h2 className="display-lg mt-5 max-w-[20ch]">{sectionLeads.clients}</h2>
+            <h2 className="display-lg mt-3 max-w-[20ch]">{sectionLeads.clients}</h2>
           </Reveal>
           <Reveal delay={60}>
             <ClientRow clients={clients} />
@@ -173,7 +173,7 @@ export default function HomePage() {
             <Seq i={1} as="p" className="micro">
               Why Infosight
             </Seq>
-            <SplitLines as="h2" className="display-lg mt-5 block max-w-[14ch]">How the work gets done.</SplitLines>
+            <SplitLines as="h2" className="display-lg mt-3 block max-w-[14ch]">How the work gets done.</SplitLines>
 
             {/* The heading's ink ended at y=8558 while the four cells beside it
                 ran to y=8773 — 215px of blank column, 58% of its own height.

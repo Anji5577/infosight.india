@@ -98,14 +98,14 @@ export default function AboutPage() {
           <Seq i={1} as="p" className="micro" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
             The practice
           </Seq>
-          <SplitLines as="h1" className="display-page mt-5 block max-w-[17ch]" style={{ color: '#fafaf8' }}>
+          <SplitLines as="h1" className="display-page mt-3 block max-w-[17ch]" style={{ color: '#fafaf8' }}>
             ELV design across eight disciplines, since 2007.
           </SplitLines>
           {opener ? (
             <Seq
               i={4}
               as="p"
-              className="mt-10 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
               <span className="micro" style={{ color: 'rgb(250 250 248 / 0.82)' }}>
                 {opener.title}, {opener.location}
@@ -138,7 +138,11 @@ export default function AboutPage() {
                 </p>
               ))}
 
-              <ol className="mt-10 hidden lg:block">
+              {/* 96px, not 40. The offices above and the discipline schedule
+                  below are two unrelated groups, and 40px sat them closer
+                  together than the label→value pairs inside each of them were
+                  spaced apart — the exact inversion this pass exists to fix. */}
+              <ol className="mt-24 hidden lg:block">
                 {orderedServices.map((service, i) => (
                   <li
                     key={service.slug}
@@ -255,7 +259,7 @@ export default function AboutPage() {
         <div className="shell">
           <Reveal className="mb-14">
             <p className="eyebrow">Our management</p>
-            <SplitLines as="h2" className="display-lg mt-4 block max-w-[22ch]">The people accountable for the design.</SplitLines>
+            <SplitLines as="h2" className="display-lg mt-3 block max-w-[22ch]">The people accountable for the design.</SplitLines>
           </Reveal>
 
           {/* Not four identical cells. The row rendered as four 300 × 200px
@@ -311,10 +315,10 @@ export default function AboutPage() {
                       )}
                     </div>
                     <h3 className="display-sm mt-6">{person.name}</h3>
-                    <p className="meta mt-1.5" style={{ color: 'var(--accent)' }}>
+                    <p className="meta mt-3" style={{ color: 'var(--accent)' }}>
                       {person.role}
                     </p>
-                    <p className="mt-4 text-[0.9375rem] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="mt-3 text-[0.9375rem] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                       {person.bio}
                     </p>
                   </Reveal>

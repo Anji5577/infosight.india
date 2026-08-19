@@ -116,7 +116,7 @@ export function ApplyForm({ roles, initialRole = '' }: { roles: string[]; initia
       <TextArea label="Message" name="message" rows={5} value={values.message} onChange={set('message')} error={errors.message} />
 
       <div className="flex flex-col">
-        <label htmlFor="resume" className="eyebrow mb-2">
+        <label htmlFor="resume" className="eyebrow mb-3">
           CV <span aria-hidden>*</span>
         </label>
         <input

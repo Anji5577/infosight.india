@@ -64,7 +64,33 @@
   --font-display: var(--font-instrument-serif), 'Iowan Old Style', Georgia, serif;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* -- spacing scale ----------------------------------------------------- */
+  /* -- spacing scale -----------------------------------------------------
+     8 / 16 / 24 / 32 / 48 / 64 / 96 / 128 / 160 / 200 / 256, which is
+     Tailwind's own scale at mt-2 / 4 / 6 / 8 / 12 / 16 / 24 / 32 / 40 / 50 /
+     64 — so it is expressed at call sites in the utilities the codebase
+     already uses rather than in a second parallel system.
+
+     Two steps carry the composition, and they are the two that were wrong:
+
+       --space-pair   12px. A label and its value, a heading and its subhead.
+                      These are ONE object and must be bound. Measured before
+                      this pass, the site spaced that single relationship at
+                      4, 8, 12, 16, 20, 24, 32, 36 and 40px across the six
+                      routes — nine values for one thing.
+       --space-group  96px. One group to the next. A boundary the eye should
+                      read as a boundary.
+
+     The failure this fixes is not "inconsistent spacing", it is the specific
+     composition error of under-spacing unrelated things while over-spacing
+     related ones: a 20px gap between a section label and its own heading, and
+     a 32px gap between that heading and the unrelated block beneath it, reads
+     as three loose items rather than one titled group.
+
+     `--spacing-section` is deliberately NOT the brief's 160/200px. The
+     standing instruction is that sections stay compact enough that a visitor
+     reaches services and projects without scrolling past filler. */
+  --space-pair: 0.75rem; /* 12px — label to value, heading to subhead */
+  --space-group: 6rem; /* 96px — group to group */
   --spacing-section: clamp(4rem, 9vw, 10rem);
   --spacing-section-sm: clamp(3rem, 6vw, 6rem);
 

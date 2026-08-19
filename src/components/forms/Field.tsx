@@ -37,7 +37,7 @@ export function Field({
 
   return (
     <div className="flex flex-col">
-      <label htmlFor={id} className="eyebrow mb-2">
+      <label htmlFor={id} className="eyebrow mb-3">
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>
@@ -82,7 +82,7 @@ export function TextArea({
 
   return (
     <div className="flex flex-col">
-      <label htmlFor={id} className="eyebrow mb-2">
+      <label htmlFor={id} className="eyebrow mb-3">
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>
@@ -121,7 +121,7 @@ export function Select({
 
   return (
     <div className="relative flex flex-col">
-      <label htmlFor={id} className="eyebrow mb-2">
+      <label htmlFor={id} className="eyebrow mb-3">
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>

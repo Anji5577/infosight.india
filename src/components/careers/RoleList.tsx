@@ -67,7 +67,7 @@ export function RoleList({ roles, onApply }: { roles: Career[]; onApply: (post: 
             </p>
 
             <p
-              className="body-lg measure-tight mt-5 text-[0.9375rem]"
+              className="body-lg measure-tight mt-3 text-[0.9375rem]"
               style={{ color: 'var(--text-secondary)' }}
             >
               {role.description}

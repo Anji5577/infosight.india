@@ -32,7 +32,7 @@ type FilterSelectProps = {
 function FilterSelect({ id, label, facets, value, onChange, total, allLabel }: FilterSelectProps) {
   return (
     <div className="relative flex min-w-0 flex-col">
-      <label htmlFor={id} className="eyebrow mb-2">
+      <label htmlFor={id} className="eyebrow mb-3">
         {label}
       </label>
       <select
@@ -261,7 +261,7 @@ export function ProjectsExplorer({
             the field on a 7rem margin grid, which read as a fourth, different
             kind of control. */}
         <div className="flex min-w-0 flex-col">
-          <label htmlFor="project-search" className="eyebrow mb-2">
+          <label htmlFor="project-search" className="eyebrow mb-3">
             Search
           </label>
           <div className="relative max-w-md">
