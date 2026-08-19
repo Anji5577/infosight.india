@@ -147,7 +147,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       {/* ---------------------------------------------------- the type ---
           The scrim lives on this element, so it always covers exactly the
           text and always reaches its floor before the text begins. */}
-      <Sequence className="hero-full-body scrim-body" step={85}>
+      <Sequence className="hero-full-body scrim-body" step={80}>
         <div className="shell">
           <Seq i={1} as="p" className="micro" style={{ color: 'var(--text-inverse)' }}>
             {site.kicker}

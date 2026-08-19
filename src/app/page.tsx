@@ -167,7 +167,7 @@ export default function HomePage() {
 
       {/* ----------------------------------------------- why infosight ---
           A dense four-up schedule against the headline column. */}
-      <Sequence className="section" step={70}>
+      <Sequence className="section" step={80}>
         <div className="shell grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-4 lg:flex lg:flex-col">
             <Seq i={1} as="p" className="micro">

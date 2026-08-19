@@ -3,6 +3,14 @@
 import { useEffect, useRef, type ElementType, type ReactNode } from 'react'
 
 /**
+ * Gap between one masked line and the next, ms. The same 80 that `Sequence`
+ * staggers its members by — a heading arriving line by line and a composition
+ * arriving element by element are the same cadence, and before this they ran
+ * at 90 and at 70/80/85/90 respectively.
+ */
+const SPLIT_STAGGER = 80
+
+/**
  * Line-masked heading reveal.
  *
  * Award-level sites almost never fade a heading in as one block — they split it
@@ -72,7 +80,7 @@ export function SplitLines({
         mask.className = 'split-line'
         const inner = document.createElement('span')
         inner.className = 'split-line-inner'
-        inner.style.transitionDelay = `${delay + i * 90}ms`
+        inner.style.transitionDelay = `${delay + i * SPLIT_STAGGER}ms`
         inner.textContent = line.join(' ')
         mask.append(inner)
         node.append(mask)

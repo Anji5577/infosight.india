@@ -31,8 +31,8 @@ export function Sequence({
   as: Tag = 'div',
   className,
   style,
-  /** Gap between members, ms. Below ~70 the cascade stops reading as causal. */
-  step = 90,
+  /** Gap between members, ms. 80 is the house cadence; SplitLines matches it. */
+  step = 80,
   /** Delay before the first member, ms. */
   start = 0,
 }: {

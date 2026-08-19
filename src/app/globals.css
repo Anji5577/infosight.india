@@ -110,7 +110,7 @@
 
   --dur-fast: 150ms;    /* colour/opacity swaps that must feel instant */
   --dur-hover: 300ms;   /* the standard state change */
-  --dur-reveal: 720ms;  /* scroll reveals */
+  --dur-reveal: 600ms;  /* scroll reveals */
   --dur-mask: 900ms;    /* clip-path wipes */
 
   /* -- layout ------------------------------------------------------------ */
@@ -815,9 +815,13 @@ html {
    MOTION — opacity + small translate only. Nothing bounces, nothing zooms in.
    ========================================================================= */
 
+/* 8px, not 20. The rise is a cue that something arrived, not a journey —
+   at 20px the eye tracks the movement instead of reading what moved, and on a
+   page with thirty reveals that is thirty small distractions. Display headings
+   are the exception and they get the line mask instead. */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(8px);
   transition:
     opacity var(--dur-reveal) var(--ease-out-expo),
     transform var(--dur-reveal) var(--ease-out-expo);
@@ -882,18 +886,23 @@ html {
   margin-bottom: -0.12em;
 }
 
+/* One property. The mask already hides the line completely — `.split-line`
+   is `overflow: hidden` — so the opacity it also carried was doing nothing
+   visible except running a second timeline of a different length (600ms
+   against the transform's 900ms) underneath it. A line-mask reveal is type
+   being set: it moves, and that is all it does.
+
+   105%, not 100%: the extra 5% covers the descender allowance `.split-line`
+   adds through padding-bottom, so a 'g' or a 'y' never shows a sliver above
+   the mask edge on the first frame. */
 .split-line-inner {
   display: block;
   transform: translateY(105%);
-  opacity: 0;
-  transition:
-    transform var(--dur-mask) var(--ease-out-expo),
-    opacity var(--dur-reveal) var(--ease-out-expo);
+  transition: transform var(--dur-mask) var(--ease-out-expo);
 }
 
 [data-split='shown'] .split-line-inner {
   transform: translateY(0);
-  opacity: 1;
 }
 
 /* -- scroll-scrubbed hero parallax --------------------------------------
@@ -933,12 +942,12 @@ html {
    per member; the stagger itself is pure CSS. */
 [data-seq-item] {
   opacity: 0;
-  transform: translateY(var(--seq-rise, 22px));
+  transform: translateY(var(--seq-rise, 8px));
   transition:
     opacity var(--dur-reveal) var(--ease-out-expo),
     transform var(--dur-reveal) var(--ease-out-expo),
     clip-path var(--dur-mask) var(--ease-out-expo);
-  transition-delay: calc(var(--seq-i, 0) * var(--seq-step, 90ms));
+  transition-delay: calc(var(--seq-i, 0) * var(--seq-step, 80ms));
 }
 
 /* A rule draws from its origin rather than fading in. */
@@ -1043,10 +1052,13 @@ html {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+  /* --dur-hover on the house curve. This was the site's last hard-coded
+     240ms and the only use of --ease-out-quint outside the page-enter
+     keyframe, which is the one place globals.css says it survives. */
   transition:
-    background-color 240ms var(--ease-out-quint),
-    border-color 240ms var(--ease-out-quint),
-    color 240ms var(--ease-out-quint);
+    background-color var(--dur-hover) var(--ease-out-expo),
+    border-color var(--dur-hover) var(--ease-out-expo),
+    color var(--dur-hover) var(--ease-out-expo);
 }
 
 .btn-primary {
