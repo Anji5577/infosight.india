@@ -25,9 +25,9 @@ export type ScopeLink = { value: string; label: string; count: number }
 type Mega = 'services' | 'projects' | null
 
 /**
- * Transparent over a hero, solid with a hairline rule once scrolled.
- * The Services item opens a plain anchored dropdown of the eight disciplines;
- * on touch/small screens the whole nav becomes a full-screen overlay.
+ * Opaque paper on every route, at a fixed 84px — it does not shrink on scroll.
+ * Services and Projects each open a plain anchored dropdown; on touch/small
+ * screens the whole nav becomes a full-screen overlay.
  */
 export function Header({
   services,
@@ -37,13 +37,12 @@ export function Header({
   sectors: SectorLink[]
 }) {
   const pathname = usePathname()
-  const [scrolled, setScrolled] = useState(false)
   const [mega, setMega] = useState<Mega>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   /**
-   * Scroll state, and dismissal of the desktop mega-menu.
+   * Dismissal of the desktop mega-menu on scroll.
    *
    * The panel is `position: absolute` under a fixed header, so with it open the
    * page scrolled freely behind it: content slid up underneath and was clipped
@@ -54,7 +53,6 @@ export function Header({
    */
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
       setMega((current) => (current ? null : current))
     }
     onScroll()
@@ -122,7 +120,10 @@ export function Header({
         color: 'var(--text-primary)',
       }}
     >
-      <div className="shell flex items-center justify-between gap-8" style={{ height: scrolled ? 68 : 84 }}>
+      {/* A fixed 84px at every scroll position. It used to drop to 68px past
+          24px of scroll, which moved the wordmark and the whole nav mid-read.
+          The client asked for one size, always. */}
+      <div className="shell flex items-center justify-between gap-8" style={{ height: 84 }}>
         <Logo className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">

@@ -2241,3 +2241,24 @@ reading computed style at 390px: `backgroundColor rgb(252, 251, 250)`,
 
 Gates: axe, contrast, hero-contrast (128), overflow, motion, crimson, images,
 explorer — all green.
+
+## Same day — header height fixed at 84px
+
+Client: *"maintain the nav bar size only everytime. dont change when scrolling."*
+
+The bar was `height: scrolled ? 68 : 84` — it dropped 16px once past 24px of
+scroll, which moved the wordmark and the whole nav mid-read. Now a constant
+**84px**.
+
+Verified across scroll positions rather than by eye: `/` and `/projects` at
+1440 and 390, sampled at scrollY 0 / 1200 / 4000 — **84px at every one**.
+
+`scrolled` state removed. It had driven the transparent-header logic too, but
+that went when the logo turned red, so the height was its last consumer; the
+scroll listener stays because it also dismisses the mega-menu. The component's
+doc comment still read "Transparent over a hero, solid with a hairline rule once
+scrolled" — stale since the opaque-header change, now corrected.
+
+Gates: axe, contrast, hero-contrast (128), overflow, motion, crimson, images,
+explorer — all green. CLS 0.000 on all four Lighthouse routes, which is the
+number that matters for a header that no longer resizes.
