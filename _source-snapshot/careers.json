@@ -1,0 +1,65 @@
+[
+  {
+    "id": 3,
+    "post": "Senior IBMS Design Engineer",
+    "experience": 6,
+    "description": "We are seeking a Senior IBMS (Integrated Building Management System) Design Engineer to join our design consultancy. The role is focused on end-to-end IBMS design development, system integration, coordination, documentation, and construction-stage design support for large-scale commercial, hospitality, residential, healthcare, data center, and mixed-use developments. The candidate should be capable of independently handling IBMS design and coordinating with multiple disciplines and stakeholders.",
+    "sections": [
+      {
+        "content": "•Lead the design of Integrated Building Management Systems (IBMS) in line with project requirements, international standards, and local regulations.\n•Develop IBMS architecture, system topology, and integration philosophy covering multiple building systems.\n•Integrate systems including BMS/HVAC, EPMS, Fire Alarm (monitoring), Access Control, CCTV, Parking Management, Energy Management, and utility monitoring systems.\n•Prepare detailed IBMS design deliverables such as design reports, architecture diagrams, interface matrices, points lists, specifications, BOQs, and tender drawings.\n•Coordinate with CAD/BIM (Revit) teams to ensure accuracy and timely submission of drawings.\n•Carry out design reviews during concept, schematic, and detailed design stages.\n•Coordinate with Architects, MEP, ELV, IT, Fire, and other disciplines for integrated and clash-free designs.\n•Review contractor and system integrator submissions for compliance with design intent.\n•Respond to site RFIs, attend coordination meetings, and provide technical clarifications during construction.\n•Support installation, testing, commissioning, integrated system testing, and handover activities.\n•Maintain design documentation and report progress to the Project Manager / Head of Department.",
+        "heading": "Key Responsibilities"
+      },
+      {
+        "content": "IBMS Design, BMS & IBMS Integration, Smart Building Systems, System Architecture Design, Integration Philosophy, Interface Matrix, Points List, Cause & Effect, BACnet, Modbus, OPC, TCP/IP, SCADA, Energy Monitoring Systems, Utility Monitoring, ELV Coordination, AutoCAD, Revit (basic), IBMS Consultancy, Design Coordination, Site RFI Support",
+        "heading": "Key Skills"
+      },
+      {
+        "content": "UG: B.E / B.Tech – Electrical / Electronics / Instrumentation / Mechatronics Engineering Certifications in BMS / IBMS / Smart Buildings – Preferred",
+        "heading": "Education"
+      }
+    ],
+    "vacancies": 1
+  },
+  {
+    "id": 2,
+    "post": "Senior BIM Engineer ",
+    "experience": 5,
+    "description": "Dedicated Senior BIM Engineer in managing and implementing BIM processes for large-scale infrastructure projects. Proven expertise in developing BIM execution plans, leading multidisciplinary coordination, and leveraging software like Revit, AutoCAD, and Navisworks to enhance project efficiency and deliver high-quality outcomes on schedule and within budget.",
+    "sections": [
+      {
+        "content": "• BIM Software: Proficiency in Autodesk Revit, AutoCAD, Navisworks, BIM 360, and other industry-standard BIM/CAD tools.\n• Technical Expertise: Clash detection and resolution, 3D/4D/5D modelling and visualization, construction documentation, quantity take-offs, and quality control.\n• BIM Management: Development and implementation of BIM standards, protocols, and execution plans (BEP) in accordance with industry best practices (e.g., ISO 19650).\n• Soft Skills: Strong communication, collaboration, problem-solving, attention to detail, and leadership abilities to work effectively with cross-functional teams.\n• Project Knowledge: Strong understanding of construction workflows, engineering principles (architectural, structural, MEP), and relevant building codes/standards (e.g., NEC). \n",
+        "heading": "Core Competencies & Skills"
+      },
+      {
+        "content": "• Lead the creation and management of detailed 3D BIM models for complex data center installations, ensuring accuracy, consistency, and compliance with project specifications.\n• Conduct regular clash detection analysis using Navisworks, effectively identifying and resolving over 50 potential design conflicts prior to construction, minimizing rework and project delays.\n• Collaborate with multidisciplinary teams (architects, structural, and MEP engineers) to integrate designs and facilitate accurate information exchange throughout the entire project lifecycle.\n• Develop and maintain BIM standards and procedures, providing guidance and technical support to a team.\n• Oversee model quality control and validation processes, producing comprehensive documentation and information management reports for stakeholders.\n• Contribute to cost estimation and quantity surveying by leveraging accurate data extracted from BIM models\n",
+        "heading": "Work Experience (Action-Oriented Examples)"
+      },
+      {
+        "content": "• Bachelor's degree in Architecture, Civil Engineering, Electrical Engineering, Electronics & Telecommunications Engineering or a related field.\n• Relevant BIM certifications (e.g., Autodesk Certified Professional) are a plus.\n• Professional certifications such as PMP, CCM, LEED are desirable\n",
+        "heading": "Education & Certifications"
+      }
+    ],
+    "vacancies": 1
+  },
+  {
+    "id": 1,
+    "post": "Senior ELV(Security, IT, AV) Design Engineer",
+    "experience": 5,
+    "description": "We are seeking a Senior ELV Design Engineer to join our design consultancy. The role is focused on design development, coordination, documentation, and construction-stage design support for ICT, Physical Security systems across hospitality, commercial, residential, data center, and mixed-use developments.\n",
+    "sections": [
+      {
+        "content": "• Design ICT and Physical Security systems in accordance with project requirements, international standards, and local regulations.\n• Systems include CCTV & Video Management Systems, Access Control & Lift Access Control, Intrusion Detection Systems, Visitor & Parking Management (ANPR), Turnstiles, Bollards & Gate Barriers, Structured Cabling (Copper & Fiber), Active Networking, Data & Voice Networks, IPTV, GRMS, Intercom and associated ICT systems.\n• Prepare detailed design deliverables including drawings, layouts, schematics, system architecture diagrams, specifications, BOQs, and design reports.\n• Coordinate with CAD / BIM (Revit) teams to ensure accuracy and timely submission of drawings.\n• Review and incorporate comments from clients, authorities, and other stakeholders.\n• Carry out design reviews at concept, schematic, and detailed design stages.\n• Coordinate with architects, MEP consultants, and other disciplines for integrated and clash-free designs.\n• Review contractor / specialist design submissions for compliance with design intent.\n• Respond to site RFIs, attend coordination meetings, and provide technical clarifications during construction.\n• Support installation, testing, commissioning, and handover activities from a design consultancy perspective.\n• Maintain design documentation and report progress to the Project Manager / Head of Department.\n",
+        "heading": "Key Responsibilities:"
+      },
+      {
+        "content": "ICT Design, Security System Design, ELV Design, CCTV Design, Access Control System, ACS, Structured Cabling, Fiber Optic Design, Physical Security Design, ANPR, Parking Management System, Visitor Management System, IPTV, GRMS, Intercom Systems, BICSI, TIA/EIA Standards, AutoCAD, Revit, ELV Consultancy, Design Coordination, Site RFI Support.",
+        "heading": "Key Skills:"
+      },
+      {
+        "content": "• UG: B.E / B.Tech – Electronics / Electrical / Communication Engineering\n• Certifications: RCDD (BICSI) – Preferred",
+        "heading": " Education:"
+      }
+    ],
+    "vacancies": 2
+  }
+]

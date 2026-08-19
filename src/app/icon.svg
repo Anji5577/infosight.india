@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Infosight">
+  <!-- Monogram favicon. The wordmark is 346x17 letterspaced capitals, which is
+       unusable at 16px, so the tab mark is an IS monogram on the brand red
+       instead. A proper square mark from the client would replace this. -->
+  <rect width="64" height="64" fill="#E81B23"/>
+  <g fill="#FCFBF9">
+    <!-- I -->
+    <rect x="14" y="18" width="5" height="28"/>
+    <!-- S, drawn as bars rather than set as text so it does not depend on a
+         font being available in the favicon rendering context. -->
+    <rect x="27" y="18" width="23" height="5"/>
+    <rect x="27" y="18" width="5" height="13"/>
+    <rect x="27" y="29" width="23" height="5"/>
+    <rect x="45" y="29" width="5" height="14"/>
+    <rect x="27" y="41" width="23" height="5"/>
+  </g>
+</svg>

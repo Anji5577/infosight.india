@@ -1,0 +1,106 @@
+[
+  {
+    "id": 13,
+    "title": "Amaravati Central Park",
+    "location": "Andhra Pradesh, India",
+    "image": "https://infosightapi.emedha.in/uploads/1769162356487-Central%20Park.png",
+    "order_no": 1,
+    "created_at": "2026-01-23T09:52:42.000Z"
+  },
+  {
+    "id": 18,
+    "title": "High Court, Amaravati",
+    "location": "India",
+    "image": "https://infosightapi.emedha.in/uploads/1770015535769-court.jpg",
+    "order_no": 2,
+    "created_at": "2026-02-02T06:58:55.000Z"
+  },
+  {
+    "id": 12,
+    "title": "Legislative Assembly, Amaravati",
+    "location": "Andhra Pradesh, India",
+    "image": "https://infosightapi.emedha.in/uploads/1769160981925-Amaravati-the-New-Capital-of-Andhra-Pradesh-3-Large-assembly.jpg",
+    "order_no": 3,
+    "created_at": "2026-01-23T09:36:21.000Z"
+  },
+  {
+    "id": 15,
+    "title": "Amara Raja Corporate Office",
+    "location": "Andhra Pradesh, India",
+    "image": "https://infosightapi.emedha.in/uploads/1769509659581-Amara%20Raja%20Corporate%20Office.jpg",
+    "order_no": 4,
+    "created_at": "2026-01-27T10:27:39.000Z"
+  },
+  {
+    "id": 16,
+    "title": "Marriott Fairfield",
+    "location": "Dehradun, India",
+    "image": "https://infosightapi.emedha.in/uploads/1769509810471-1767942866361-marriott%20fairfield.jpg",
+    "order_no": 5,
+    "created_at": "2026-01-27T10:30:10.000Z"
+  },
+  {
+    "id": 17,
+    "title": "Amara Hospital",
+    "location": "Andhra Pradesh, India",
+    "image": "https://infosightapi.emedha.in/uploads/1769510466066-16.jpg",
+    "order_no": 6,
+    "created_at": "2026-01-27T10:41:06.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Yas w Hotel Refurbishment, Abu Dhabi",
+    "location": "United Arab Emirates",
+    "image": "https://infosightapi.emedha.in/uploads/1764759670948-slider-1.jpg",
+    "order_no": 7,
+    "created_at": "2025-12-03T11:01:10.000Z"
+  },
+  {
+    "id": 4,
+    "title": "The Island Project - The MGM, Bellagio & Aria Hotels",
+    "location": "United Arab Emirates",
+    "image": "https://infosightapi.emedha.in/uploads/1764760403352-slider-2.jpg",
+    "order_no": 8,
+    "created_at": "2025-12-03T11:13:23.000Z"
+  },
+  {
+    "id": 5,
+    "title": "W Hotel and ALEF Residences, The Palm, Dubai",
+    "location": "United Arab Emirates",
+    "image": "https://infosightapi.emedha.in/uploads/1764760433785-slider-3.jpg",
+    "order_no": 9,
+    "created_at": "2025-12-03T11:13:53.000Z"
+  },
+  {
+    "id": 6,
+    "title": "King Abdul Aziz Road (KAAR) – 2 Kempinski, 1 Taj & 1 Hilton Hotels",
+    "location": "Kingdom of Saudi Arabia",
+    "image": "https://infosightapi.emedha.in/uploads/1764760478009-slider-4.jpg",
+    "order_no": 10,
+    "created_at": "2025-12-03T11:14:38.000Z"
+  },
+  {
+    "id": 8,
+    "title": "New Palace of Justice",
+    "location": "Kuwait",
+    "image": "https://infosightapi.emedha.in/uploads/1764761023656-slider-6.jpg",
+    "order_no": 11,
+    "created_at": "2025-12-03T11:23:43.000Z"
+  },
+  {
+    "id": 9,
+    "title": "Sabah Al Salem Stadium",
+    "location": "Kuwait",
+    "image": "https://infosightapi.emedha.in/uploads/1764761162546-slider-7.jpg",
+    "order_no": 12,
+    "created_at": "2025-12-03T11:26:02.000Z"
+  },
+  {
+    "id": 11,
+    "title": "King Salman Park - 2 Mosque & Post Office",
+    "location": "Kingdom of Saudi Arabia",
+    "image": "https://infosightapi.emedha.in/uploads/1764761570393-slider-9.jpg",
+    "order_no": 13,
+    "created_at": "2025-12-03T11:32:50.000Z"
+  }
+]

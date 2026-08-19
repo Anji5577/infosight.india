@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>image treatments + hero A2</title>
+<style>
+@font-face{font-family:IS;src:url(/fonts/instrument-serif-normal-latin.woff2) format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:ISI;src:url(/fonts/instrument-serif-italic-latin.woff2) format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:IN;src:url(/fonts/inter-normal-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+body{background:#fcfbf9;color:#121214;font-family:IN,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{width:1440px;position:relative;overflow:hidden;border-bottom:6px solid #d50032}
+.tag{position:absolute;top:8px;left:8px;z-index:99;background:#d50032;color:#fff;font:600 11px/1 IN;padding:5px 9px;letter-spacing:.14em}
+
+.plate{position:relative;isolation:isolate;overflow:hidden;background:#2b241d}
+.plate img{width:100%;height:100%;object-fit:cover;display:block}
+.plate span{position:absolute;inset:0;pointer-events:none}
+
+/* T1 — espresso/vellum duotone + halftone */
+.t1 img{filter:grayscale(1) contrast(1.07) brightness(1.01)}
+.t1 .s{background:#2b241d;mix-blend-mode:lighten}
+.t1 .l{background:#e8e3d9;mix-blend-mode:darken}
+.t1 .h{background-image:radial-gradient(circle at center,rgba(43,36,29,.55) .9px,transparent 1.1px);background-size:3.4px 3.4px;mix-blend-mode:multiply;opacity:.5}
+
+/* T2 — warm near-monochrome, no screen */
+.t2 img{filter:grayscale(.88) contrast(1.06) sepia(.22) saturate(1.15) brightness(1.02)}
+
+/* T3 — oxblood tritone (crimson-shifted shadow) + halftone */
+.t3 img{filter:grayscale(1) contrast(1.1)}
+.t3 .s{background:#3a1a1c;mix-blend-mode:lighten}
+.t3 .l{background:#efece6;mix-blend-mode:darken}
+.t3 .h{background-image:radial-gradient(circle at center,rgba(58,26,28,.5) .9px,transparent 1.1px);background-size:3.4px 3.4px;mix-blend-mode:multiply;opacity:.45}
+
+/* T4 — espresso duotone, NO halftone (control) */
+.t4 img{filter:grayscale(1) contrast(1.07)}
+.t4 .s{background:#2b241d;mix-blend-mode:lighten}
+.t4 .l{background:#e8e3d9;mix-blend-mode:darken}
+
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px}
+.cell{position:relative}
+.cell .plate{aspect-ratio:4/5}
+.cell p{font:400 10px/1.6 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#64646c;padding:8px 2px}
+
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.055;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ================= HERO A2 — real tagline, split scale ================= */
+.A2{height:900px;background:#fcfbf9}
+.A2 .plate{position:absolute;right:0;top:0;bottom:0;width:44%}
+.A2 .rule{position:absolute;left:64px;width:calc(56% - 64px);top:104px;height:1px;background:#ddd6c8}
+.A2 .k{position:absolute;left:64px;top:124px;font:400 10px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#64646c;z-index:6}
+.A2 h1{position:absolute;left:56px;top:176px;width:820px;z-index:5;font-weight:400}
+.A2 h1 .big{display:block;font-family:IS,serif;font-size:11.6vw;line-height:.82;letter-spacing:-.038em}
+.A2 h1 .sml{display:block;margin-top:26px;margin-left:8px;font-family:IN,sans-serif;font-size:19px;line-height:1.45;letter-spacing:-.01em;max-width:30ch;color:#2a2a2e}
+.A2 .spec{position:absolute;left:64px;bottom:60px;z-index:6;display:flex;gap:54px}
+.A2 .spec b{display:block;font:400 10px/1.9 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#64646c}
+.A2 .spec s{display:block;text-decoration:none;font-family:IS,serif;font-size:34px;line-height:1.05}
+.A2 .cap{position:absolute;right:24px;bottom:56px;z-index:6;text-align:right;font:400 10px/1.8 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#efece6}
+
+/* ================= HERO A3 — type crosses the plate edge ============== */
+.A3{height:900px;background:#fcfbf9}
+.A3 .plate{position:absolute;right:0;top:0;height:640px;width:52%}
+.A3 .k{position:absolute;left:64px;top:124px;font:400 10px/1 ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase;color:#64646c;z-index:6}
+.A3 h1{position:absolute;left:52px;top:470px;width:1340px;z-index:8;font-weight:400}
+.A3 h1 .big{display:block;font-family:IS,serif;font-size:9.6vw;line-height:.84;letter-spacing:-.036em;color:#121214}
+.A3 h1 .big.over{color:#fcfbf9;mix-blend-mode:difference}
+.A3 h1 .sml{display:block;margin-top:22px;margin-left:6px;font-size:19px;line-height:1.45;max-width:34ch;color:#2a2a2e}
+.A3 .spec{position:absolute;left:64px;bottom:52px;z-index:6;display:flex;gap:54px}
+.A3 .spec b{display:block;font:400 10px/1.9 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#64646c}
+.A3 .spec s{display:block;text-decoration:none;font-family:IS,serif;font-size:34px;line-height:1.05}
+</style>
+</head>
+<body>
+
+<section class="stage" id="T" style="padding:14px 2px 2px">
+  <span class="tag">TREATMENTS</span>
+  <div class="row">
+    <div class="cell"><div class="plate t1"><img src="/media/hero-high-court-amaravati.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div><p>T1 espresso duotone + halftone</p></div>
+    <div class="cell"><div class="plate t2"><img src="/media/hero-high-court-amaravati.webp" alt=""></div><p>T2 warm near-monochrome</p></div>
+    <div class="cell"><div class="plate t3"><img src="/media/hero-high-court-amaravati.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div><p>T3 oxblood tritone + halftone</p></div>
+    <div class="cell"><div class="plate t4"><img src="/media/hero-high-court-amaravati.webp" alt=""><span class="s"></span><span class="l"></span></div><p>T4 espresso duotone, no screen</p></div>
+  </div>
+  <div class="row">
+    <div class="cell"><div class="plate t1"><img src="/media/hero-amaravati-central-park.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div></div>
+    <div class="cell"><div class="plate t2"><img src="/media/hero-amaravati-central-park.webp" alt=""></div></div>
+    <div class="cell"><div class="plate t3"><img src="/media/hero-amaravati-central-park.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div></div>
+    <div class="cell"><div class="plate t4"><img src="/media/hero-amaravati-central-park.webp" alt=""><span class="s"></span><span class="l"></span></div></div>
+  </div>
+</section>
+
+<section class="stage A2" id="A2">
+  <span class="tag">A2 · SPLIT SCALE</span>
+  <div class="plate t1"><img src="/media/hero-legislative-assembly-amaravati.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div>
+  <div class="rule"></div>
+  <p class="k">Engineering · AV · ICT · Security</p>
+  <h1><span class="big">Translating<br>technology</span><span class="sml">into a seamless experience.</span></h1>
+  <div class="spec">
+    <div><b>Disciplines</b><s>08</s></div>
+    <div><b>Projects</b><s>73</s></div>
+    <div><b>Countries</b><s>11</s></div>
+    <div><b>Since</b><s>2007</s></div>
+  </div>
+  <p class="cap">IS · 01 / 07<br>Legislative Assembly, Amaravati</p>
+  <div class="grain"></div>
+</section>
+
+<section class="stage A3" id="A3">
+  <span class="tag">A3 · CROSSING</span>
+  <div class="plate t1"><img src="/media/hero-legislative-assembly-amaravati.webp" alt=""><span class="s"></span><span class="l"></span><span class="h"></span></div>
+  <p class="k">Engineering · AV · ICT · Security</p>
+  <h1><span class="big">Translating technology</span><span class="sml">into a seamless experience.</span></h1>
+  <div class="spec">
+    <div><b>Disciplines</b><s>08</s></div>
+    <div><b>Projects</b><s>73</s></div>
+    <div><b>Countries</b><s>11</s></div>
+    <div><b>Since</b><s>2007</s></div>
+  </div>
+  <div class="grain"></div>
+</section>
+
+</body>
+</html>

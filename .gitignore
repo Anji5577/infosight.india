@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-audit
+.DS_Store
+tsconfig.tsbuildinfo
+
+# Audit captures are large and dated — regenerate them with scripts/shot-full.mjs
+# rather than carrying ~600MB of PNGs in the repo.
+_audit/*
+
+# ...but these two are source of record, not output:
+#   removed/   components taken out of the build but documented as restorable
+#              (CapabilityMatrix, quality-policy page, ScopeField)
+#   proto-src/ flat-HTML prototypes referenced by SKILL.md
+!_audit/removed/
+!_audit/proto-src/

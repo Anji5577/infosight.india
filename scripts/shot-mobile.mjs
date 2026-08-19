@@ -1,0 +1,16 @@
+import { launch } from 'puppeteer-core'
+const [route, name] = process.argv.slice(2)
+const b = await launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
+const p = await b.newPage()
+await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+await p.goto('http://127.0.0.1:4399' + route, { waitUntil: 'networkidle2', timeout: 60000 })
+const H = await p.evaluate(() => document.body.scrollHeight)
+for (let y = 0; y < Math.min(H, 6000); y += 500) { await p.evaluate(v => scrollTo(0, v), y); await new Promise(r => setTimeout(r, 120)) }
+await p.evaluate(() => { scrollTo(0,0)
+  document.querySelectorAll('[data-reveal]').forEach(e=>e.setAttribute('data-reveal','shown'))
+  document.querySelectorAll('[data-mask]').forEach(e=>e.setAttribute('data-mask','shown'))
+  document.querySelectorAll('[data-split]').forEach(e=>e.setAttribute('data-split','shown')) })
+await new Promise(r => setTimeout(r, 1200))
+console.log(name, 'height', H + 'px')
+await p.screenshot({ path: `_audit/M-${name}.png` })
+await b.close()

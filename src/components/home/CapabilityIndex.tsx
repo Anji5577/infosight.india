@@ -1,0 +1,105 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+import { Media } from '../Media'
+import type { ServiceLink } from '../Header'
+
+/**
+ * The eight disciplines as a plotted schedule.
+ *
+ * This is the composition prototyped as hero variant C (`_audit/proto/C.png`)
+ * — it was too static to open a page, but as a section it is the densest,
+ * most drawing-like block on the site. Numbers in the accent at 10px, titles
+ * at display scale, a hairline per row, and a narrow photograph holding the
+ * right margin. Density against void: the schedule is tight, the image column
+ * is mostly empty and dimensioned rather than filled.
+ *
+ * Hovering or focusing a row swaps the photograph. It is decorative, so the
+ * list works identically without it.
+ */
+export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
+  const [active, setActive] = useState(0)
+
+  return (
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="lg:col-span-8">
+        <ul className="border-b" style={{ borderColor: 'var(--rule)' }}>
+          {services.map((service, i) => (
+            <li key={service.slug}>
+              {/* A fixed track for the title rather than letting it size to its
+                  own text. With `auto` the kicker started at a different x on
+                  every row — 505px, 455px, 750px — and the schedule stopped
+                  reading as a schedule. The kicker column takes what is left,
+                  so a long name wraps inside its own track instead of pushing
+                  the next column across. */}
+              <Link
+                href={`/services/${service.slug}`}
+                prefetch={false}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className="hairline group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 border-t py-4 sm:grid-cols-[2.75rem_minmax(0,15rem)_1fr_auto] sm:gap-x-6 sm:py-5"
+                style={{ borderColor: 'var(--rule)' }}
+              >
+                <span
+                  className="micro"
+                  style={{ color: active === i ? 'var(--accent)' : 'var(--text-muted)' }}
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+
+                <span className="display-sm">{service.title}</span>
+
+                <span className="micro col-span-full col-start-2 pt-1 sm:col-span-1 sm:col-start-3 sm:pt-0">
+                  {service.kicker}
+                </span>
+
+                <span
+                  className="col-start-3 self-center transition-transform duration-300 group-hover:translate-x-1 sm:col-start-4"
+                  style={{ color: 'var(--text-muted)' }}
+                  aria-hidden
+                >
+                  <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
+                    <path d="M0 5h18M14 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" />
+                  </svg>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* The photograph hangs low in its column on purpose: it starts below the
+          third schedule row, so the top of this column is deliberate,
+          dimensioned void rather than a second block of content. */}
+      <div className="hidden lg:col-span-4 lg:block">
+        <div className="sticky top-32">
+          <p className="micro mt-3">Reference project</p>
+
+          <div className="relative mt-24">
+            <div className="frame aspect-[4/5]">
+              {services.map((service, i) => (
+                <div
+                  key={service.slug}
+                  className="absolute inset-0 transition-opacity duration-300"
+                  style={{ opacity: active === i ? 1 : 0 }}
+                  aria-hidden
+                >
+                  <Media
+                    asset={service.image}
+                    alt=""
+                    sizes="(min-width: 1024px) 30vw, 100vw"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <p className="micro mt-3">
+              <span className="micro-ink">{services[active]?.title}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

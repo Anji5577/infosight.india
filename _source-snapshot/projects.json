@@ -1,0 +1,732 @@
+[
+  {
+    "id": 77,
+    "name": "High Court, Amaravati",
+    "category": "Corporate & Government",
+    "country": "India",
+    "scope_of_work": "Acoustics, Security, IT, AV, IBMS",
+    "description": "The Amaravati High Court is conceived as a contemporary interpretation of Indian civic architecture, blending monumentality with transparency. Its design emphasizes symmetry, axial planning, and a strong central composition, symbolizing justice, authority, and democratic governance. Expansive façades, colonnaded elements, and generous courtyards create a dignified yet accessible public institution, while climate-responsive planning and shaded walkways address the region’s tropical conditions. Overall, the architecture balances institutional gravitas with openness, reflecting both constitutional values and regional context.",
+    "image": "https://infosightapi.emedha.in/uploads/1770015335865-court.jpg",
+    "created_at": "2026-02-02T06:39:34.000Z"
+  },
+  {
+    "id": 76,
+    "name": "Pullman Twin Towers - Accor, Doha",
+    "category": "Hospitality",
+    "country": "Qatar",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Pullman Twin Towers – Doha is a landmark mixed‑use development in the West Bay business district of Doha, Qatar, featuring two 50‑storey towers with a luxury Pullman by Accor 5‑star hotel component and premium office spaces, offering nearly 480 keys with guest rooms, serviced apartments, banquet and meeting facilities, F&B outlets and panoramic city views — designed as a modern hospitality and commercial destination in the heart of Qatar’s capital.",
+    "image": "https://infosightapi.emedha.in/uploads/1769672490582-pullman.jpg",
+    "created_at": "2026-01-29T07:41:30.000Z"
+  },
+  {
+    "id": 75,
+    "name": "H9-Address & H3-Vida Marassi Beach Resort",
+    "category": "Hospitality",
+    "country": "Egypt",
+    "scope_of_work": "Acoustics, Security/SRA",
+    "description": "H9 – Address Marassi Beach Resort is a luxury beachfront hotel in the Marassi master‑planned destination on Egypt’s North Coast by Emaar Misr, featuring premium rooms, serviced apartments, private beach access and hospitality amenities that enhance the Mediterranean tourism offering. H3 – Vida Marassi Beach Resort / Vida Marina Resort Marassi is an upscale lifestyle hotel component within the same development, operated by Vida Hotels & Resorts, offering chic accommodations, marina views, dining and leisure facilities that complement the beachfront resort experience.",
+    "image": "https://infosightapi.emedha.in/uploads/1769669937870-marassi.jpg",
+    "created_at": "2026-01-29T06:58:57.000Z"
+  },
+  {
+    "id": 74,
+    "name": "CFC Hotels, Cairo",
+    "category": "Hospitality",
+    "country": "Egypt",
+    "scope_of_work": "Acoustics, Security/SRA, IT, AV",
+    "description": "CFC Hotels (Cairo Festival City Hotels) refers to the planned hotel developments within the large Cairo Festival City (CFC) mixed‑use urban project in New Cairo, Egypt by Al‑Futtaim Group Real Estate, where multiple hotel properties (including luxury and business‑oriented hotels) are integrated into the community alongside retail, residential, offices and entertainment offerings to support hospitality needs within this major 3 million sqm development.",
+    "image": "https://infosightapi.emedha.in/uploads/1769669803123-cairo.png",
+    "created_at": "2026-01-29T06:56:43.000Z"
+  },
+  {
+    "id": 73,
+    "name": "Le Meridien Hotel, Accra",
+    "category": "Hospitality",
+    "country": "Ghana",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Le Meridien Accra is a new four‑star international hotel under development in the Airport Residential Area of Accra, Ghana, featuring around 160 rooms and strategically located close to Kotoka International Airport with easy access to key commercial, diplomatic and city attractions. The property marks the brand’s debut in Ghana and is expected to open in 2025, supported by incentives under Ghana’s One District, One Factory (1D1F) programme to boost hospitality investment.",
+    "image": "https://infosightapi.emedha.in/uploads/1769669602775-accra.jpg",
+    "created_at": "2026-01-29T06:53:22.000Z"
+  },
+  {
+    "id": 72,
+    "name": "Sabah Al Salem Stadium",
+    "category": "Recreational",
+    "country": "Kuwait",
+    "scope_of_work": "Acoustics, Security/SRA, IT, AV",
+    "description": "Sabah Al Salem Stadium is a major multi‑purpose sports venue in Kuwait City, Kuwait, being redeveloped for Al‑Arabi Sports Club with an ambitious plan to expand capacity to around 30,000 seats and modernise facilities to international standards. The project includes enhanced spectator amenities, VIP areas, corporate boxes and multi‑sport capability, and its innovative design has won global recognition including the World Stadium Congress Award for Future Stadium Design of the Year.",
+    "image": "https://infosightapi.emedha.in/uploads/1769669339379-sabah.jpg",
+    "created_at": "2026-01-29T06:48:59.000Z"
+  },
+  {
+    "id": 71,
+    "name": "King Abdul Aziz Road Project, Makkah",
+    "category": "Corporate & Government",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security, IT, AV",
+    "description": "King Abdul Aziz Road (KAAR) Project – Makkah is a major urban redevelopment and infrastructure initiative in Makkah, Saudi Arabia, creating a wide multimodal corridor that extends from the city outskirts to the Grand Holy Mosque. The project includes a 3.65 km boulevard with new roadways, public spaces, landscaped plazas, pedestrian routes, and supporting infrastructure to improve mobility, enhance connectivity with transit systems, and support urban growth and pilgrim movement around the Haram area.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668928027-kaar.jpg",
+    "created_at": "2026-01-29T06:42:08.000Z"
+  },
+  {
+    "id": 70,
+    "name": "Al Malga Urban Village, Riyadh",
+    "category": "Mixed Use",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security, Acoustics, IT, AV",
+    "description": "Al Malga Urban Village is a mixed-use neighbourhood development in northern Riyadh anchored by vibrant retail, dining, entertainment and leisure components, and featuring the upcoming Mondrian Riyadh Al Malga Hotel & Residences — a 200-key lifestyle hospitality project with rooms, suites and serviced apartments — forming a cultural and tourism destination at the gateway to major city landmarks like The Mukaab and Murabba Downtown.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668835316-malga.jpg",
+    "created_at": "2026-01-29T06:40:35.000Z"
+  },
+  {
+    "id": 69,
+    "name": "KAFD - A07",
+    "category": "Corporate & Government",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics",
+    "description": "KAFD – A07 is a commercial building within the King Abdullah Financial District (KAFD) in Riyadh, forming part of the district’s integrated financial and business ecosystem. The project supports premium office and mixed-use functions, designed to international standards and aligned with KAFD’s vision as a world-class urban and financial destination.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668734654-kafd7.png",
+    "created_at": "2026-01-29T06:38:54.000Z"
+  },
+  {
+    "id": 68,
+    "name": "Hotel Dana Bay by Intercontinental, Khobar",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, AV",
+    "description": "InterContinental Al Khobar Dana Bay is a luxury beachfront resort project in the Dana Bay development on Half Moon Bay in Al Khobar, Saudi Arabia, set to open in late 2024. The InterContinental-branded property will feature around 133 hotel rooms, 90 residences and 36 villas, with four dining venues, indoor/outdoor pools, a health club, spa, business centre and meeting rooms, enhancing the masterplanned Dana Bay tourism destination along with beach-side activities and leisure offerings.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668648087-dana.jpeg",
+    "created_at": "2026-01-29T06:37:28.000Z"
+  },
+  {
+    "id": 67,
+    "name": "King Salman Park Royal Arts complex, Riyadh",
+    "category": "Recreational",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security, IT, AV",
+    "description": "The Royal Arts Complex is a major cultural and arts hub under development within King Salman Park in Riyadh, Saudi Arabia, spanning over 500,000 m² and designed to blend modern and traditional Salmani architecture. The complex will house world-class facilities including a Museum of World Cultures, a 2,300-seat National Theatre, multiple academies for traditional and performing arts, cinemas, exhibition spaces, a large arts library and dedicated studios — serving as a landmark destination for arts, culture and education as part of the larger Vision 2030 urban and cultural transformation initiative.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668586395-kspr.jpg",
+    "created_at": "2026-01-29T06:36:26.000Z"
+  },
+  {
+    "id": 66,
+    "name": "Oceanarium Jeddah",
+    "category": "Recreational",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Oceanarium Jeddah is a landmark marine attraction being developed as part of the Jeddah Central waterfront destination in Saudi Arabia, designed to showcase the Red Sea’s diverse marine life and promote conservation through immersive exhibits and educational experiences. It forms one of the key destination’s core attractions alongside a stadium and opera house, with construction underway to position Jeddah as a global hub for marine and cultural experiences.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668488875-ocean.jpg",
+    "created_at": "2026-01-29T06:34:48.000Z"
+  },
+  {
+    "id": 65,
+    "name": "Somou Towers",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security",
+    "description": "Somou (Sumou) Towers is a landmark mixed-use high-rise development on the Jeddah Corniche, integrating residential, commercial, retail, and lifestyle components within an iconic twin-tower design that contributes to the city’s evolving skyline.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668401308-somou.jpg",
+    "created_at": "2026-01-29T06:33:21.000Z"
+  },
+  {
+    "id": 64,
+    "name": "The Stage - Renaissance Hotel, Riyadh",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "The Stage – Renaissance Hotel – Riyadh is a mixed-use development on King Fahad Road in the Al Muruj district featuring a 5-star Renaissance by Marriott hotel with approximately 248 keys along with integrated commercial spaces, international restaurants, and modern offices, designed to create a vibrant hospitality and retail destination in the heart of Riyadh.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668315131-stage.jpg",
+    "created_at": "2026-01-29T06:31:55.000Z"
+  },
+  {
+    "id": 63,
+    "name": "Jeddah Rose",
+    "category": "Mixed Use",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Jeddah Rose is a landmark mixed-use development in Jeddah, Saudi Arabia, featuring a distinctive architectural form and integrating branded hospitality, serviced apartments, offices, retail, and lifestyle amenities, creating a modern urban destination in a prime city location.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668221803-rose.jpg",
+    "created_at": "2026-01-29T06:30:21.000Z"
+  },
+  {
+    "id": 62,
+    "name": "KFUPM Business Park - Novotel, ACCOR, Dhahran",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics",
+    "description": "KFUPM Business Park (AMAAD) in Dhahran is a major mixed-use development by King Fahd University of Petroleum & Minerals featuring offices, residences, retail, community spaces and a hospitality component operated by Accor under the Novotel brand. The project is designed as an integrated live-work-play environment near key institutions like KFUPM and Saudi Aramco, promoting modern business infrastructure and community lifestyle while aligning with Saudi Vision 2030 objectives.",
+    "image": "https://infosightapi.emedha.in/uploads/1769668091874-KFUPM.jpg",
+    "created_at": "2026-01-29T06:28:11.000Z"
+  },
+  {
+    "id": 61,
+    "name": "Marriott Courtyard, Jubail",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Courtyard by Marriott Jubail is a modern 4-star business hotel located in Jubail, Saudi Arabia, featuring contemporary guestrooms, meeting and event facilities, dining outlets, and leisure amenities. Designed to serve both business and leisure travelers, the hotel delivers efficient planning, modern hospitality standards, and a reliable infrastructure aligned with Marriott brand requirements.",
+    "image": "https://infosightapi.emedha.in/uploads/1769667973060-juba.jpg",
+    "created_at": "2026-01-29T06:26:13.000Z"
+  },
+  {
+    "id": 60,
+    "name": "Marriott Jeddah Expansion",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Marriott Jeddah Expansion refers to a major hospitality growth initiative by Marriott International in Jeddah, Saudi Arabia, as part of a broader agreement with Al Qimmah Hospitality to develop multiple new properties and add over 2,700 hotel rooms across key cities including Jeddah, Makkah, and Madinah — boosting accommodation capacity under brands like JW Marriott, Four Points by Sheraton, Element Hotels, and the debut Four Points Flex by Sheraton. In Jeddah specifically, the pipeline includes JW Marriott Jeddah, The Apartments on the Corniche with approximately 356 extended-stay units and lifestyle amenities, enhancing the city’s lodging offerings and supporting Saudi Arabia’s Vision 2030 tourism goals.",
+    "image": "https://infosightapi.emedha.in/uploads/1769667853987-expa.png",
+    "created_at": "2026-01-29T06:24:13.000Z"
+  },
+  {
+    "id": 59,
+    "name": "Park Inn, Damma",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics",
+    "description": "Park Inn by Radisson, Dammam is a contemporary mid-scale hospitality project designed to meet the needs of business and leisure travelers in the Eastern Province of Saudi Arabia. The project involved the delivery of integrated low-current and ELV systems, including structured cabling, CCTV, access control, and guest-centric technology solutions, ensuring operational efficiency, safety, and brand-compliant standards. The hotel reflects a balance of modern design, functional planning, and reliable technology infrastructure to support smooth day-to-day operations.",
+    "image": "https://infosightapi.emedha.in/uploads/1769667735188-parkinn.jpg",
+    "created_at": "2026-01-29T06:22:15.000Z"
+  },
+  {
+    "id": 58,
+    "name": "Kingston Towers, Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Kingston Towers, Business Bay is a modern residential skyscraper in Business Bay, Dubai, United Arab Emirates, offering premium apartments with panoramic views of the Dubai Canal and skyline. The development features contemporary design, high‑end amenities such as swimming pools, fitness facilities, landscaped areas, and retail outlets, providing residents with a luxury urban lifestyle in a central, well‑connected location.",
+    "image": "https://infosightapi.emedha.in/uploads/1769585660934-KINGSTON.jpg",
+    "created_at": "2026-01-28T07:34:20.000Z"
+  },
+  {
+    "id": 57,
+    "name": "Grand Marina Intercon, Abu Dhabi",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, IT, AV",
+    "description": "Grand Marina InterContinental, Al Bateen Waterfront, Abu Dhabi is a luxury waterfront hotel and extension of the InterContinental brand located in the vibrant Al Bateen marina district of Abu Dhabi, United Arab Emirates. The property comprises around 200 keys with high‑end public spaces, a spa, multiple food and beverage venues, meeting facilities and leisure amenities, designed with influences from regional heritage and Arabic calligraphy while offering marina views and premium hospitality experiences along the Abu Dhabi waterfront.",
+    "image": "https://infosightapi.emedha.in/uploads/1769585558962-grand.jpg",
+    "created_at": "2026-01-28T07:32:38.000Z"
+  },
+  {
+    "id": 56,
+    "name": "DHCC Hotel, Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "DHCC Hotel by Gulf Land Property Developers, Dubai refers to a hotel project within Dubai Healthcare City (DHCC) in the United Arab Emirates developed by Gulf Land Property Developers. The project involved the design of ICT, AV, security, and acoustics systems for the hotel facility located in DHCC, a major healthcare and wellness free zone in Dubai that integrates medical, educational, commercial, and hospitality uses as part of its urban ecosystem.",
+    "image": "https://infosightapi.emedha.in/uploads/1769585433357-dhcc.jpg",
+    "created_at": "2026-01-28T07:30:33.000Z"
+  },
+  {
+    "id": 55,
+    "name": "Nakheel Spine Cove, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Nakheel Spine Cove appears to refer to the Cove Apartments / Palm Central Private Residences project by Nakheel on the Spine of Palm Jebel Ali in Dubai, United Arab Emirates. It is the first apartment development within the Palm Jebel Ali master plan, positioned between Fronds M and N along the island’s central spine and offering low‑rise beachfront living with direct sea views and integrated resort‑style amenities. The project includes around 212 residences ranging from 1‑ to 5‑bedroom layouts and is designed to blend coastal living with modern urban convenience as part of Nakheel’s long‑term vision for the island community.",
+    "image": "https://infosightapi.emedha.in/uploads/1769585301921-nakheel.jpg",
+    "created_at": "2026-01-28T07:28:21.000Z"
+  },
+  {
+    "id": 54,
+    "name": "Peninsula, Business Bay, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics",
+    "description": "Peninsula, Business Bay is a waterfront residential development in Business Bay, Dubai, offering luxury apartments with panoramic views of the Dubai Canal and city skyline. The project features modern amenities including swimming pools, fitness centers, landscaped podiums, and retail spaces, providing residents with a premium urban lifestyle in a central and well‑connected location.",
+    "image": "https://infosightapi.emedha.in/uploads/1769585038782-penin.jpg",
+    "created_at": "2026-01-28T07:23:58.000Z"
+  },
+  {
+    "id": 53,
+    "name": "Parklane Townhouses, Dubai South",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security",
+    "description": "Parklane Townhouses, Dubai South is a gated residential community offering contemporary townhouses designed for family living. The development features landscaped streets, parks, and community amenities, providing a safe and connected environment with convenient access to Dubai South’s business, retail, and transport hubs.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584971878-parktown.jpg",
+    "created_at": "2026-01-28T07:22:51.000Z"
+  },
+  {
+    "id": 52,
+    "name": "Park Point Dubai Hills Estate",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, SRA",
+    "description": "Park Point, Dubai Hills Estate is a residential development in Dubai Hills Estate, featuring modern apartments surrounded by landscaped parks and green spaces. The project offers a range of amenities including swimming pools, fitness centers, and retail outlets, providing a vibrant, community‑focused lifestyle with easy access to key roads and Dubai’s urban hubs.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584891570-park.png",
+    "created_at": "2026-01-28T07:21:31.000Z"
+  },
+  {
+    "id": 51,
+    "name": "MBR Hills Residences, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics",
+    "description": "MBR Hills Residences, Dubai is a premium residential community located in Mohammed Bin Rashid City (MBR City), offering contemporary villas, townhouses, and apartments set amidst landscaped green spaces. The development features modern amenities, leisure facilities, and retail options, providing residents with a luxury urban lifestyle in a well‑connected and family‑friendly environment within Dubai.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584727603-mbrhills.jpg",
+    "created_at": "2026-01-28T07:18:47.000Z"
+  },
+  {
+    "id": 50,
+    "name": "Masdar City Residential, Abu Dhabi",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Masdar City Residential, Abu Dhabi is a sustainable, eco‑friendly community within Masdar City, designed to combine modern urban living with low‑carbon, energy‑efficient infrastructure. The development features villas, townhouses, and apartments integrated with green spaces, renewable energy systems, and smart technologies, promoting a sustainable lifestyle while providing residents with high‑quality amenities, community facilities, and convenient connectivity to Abu Dhabi’s business and cultural hubs.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584618921-masdar.jpg",
+    "created_at": "2026-01-28T07:16:58.000Z"
+  },
+  {
+    "id": 49,
+    "name": "Marassi Riverside, Business Bay, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, SRA",
+    "description": "Marassi Riverside, Business Bay is a luxury waterfront residential development in Business Bay, Dubai, offering contemporary apartments with views of the Dubai Canal and skyline. The project features landscaped podiums, leisure and retail amenities, swimming pools, and fitness facilities, providing residents with a premium urban lifestyle in a central, well‑connected Dubai location.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584454531-marasi.jpg",
+    "created_at": "2026-01-28T07:14:14.000Z"
+  },
+  {
+    "id": 48,
+    "name": "Haven Residential Buildings",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, SRA, IT, AV",
+    "description": "Haven Residential Buildings refers to The Haven, a large wellness‑focused residential community by Aldar Properties located in Dubailand, Dubai, United Arab Emirates. The project comprises a mix of villas, townhouses and apartments set within landscaped green spaces with streams, parks and leisure amenities, designed to promote health, comfort and a balanced lifestyle with convenient access to major roads and central Dubai destinations.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584354905-haven.jpg",
+    "created_at": "2026-01-28T07:12:34.000Z"
+  },
+  {
+    "id": 47,
+    "name": "Downtown Views II, Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, Acoustics",
+    "description": "Downtown Views II is a premium residential development in Downtown Dubai, featuring high‑rise towers with modern apartments offering views of the Burj Khalifa and Dubai Fountain. The project includes landscaped podiums, leisure amenities, and retail spaces, providing residents with a contemporary urban lifestyle in the heart of Dubai’s cultural and commercial district.",
+    "image": "https://infosightapi.emedha.in/uploads/1769584139504-emaar.jpg",
+    "created_at": "2026-01-28T07:08:59.000Z"
+  },
+  {
+    "id": 46,
+    "name": "DAMAC-SAFA 2 tower",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security",
+    "description": "DAMAC Safa Two Tower is a luxury residential skyscraper by DAMAC Properties on Sheikh Zayed Road, Dubai, developed with de GRISOGONO. The 83‑floor tower offers studios to 3‑bedroom apartments with premium amenities including infinity pools, observatory decks, wellness facilities, and landscaped spaces, providing panoramic Dubai skyline views and a landmark urban address.",
+    "image": "https://infosightapi.emedha.in/uploads/1769582674394-damac.jpg",
+    "created_at": "2026-01-28T06:44:34.000Z"
+  },
+  {
+    "id": 45,
+    "name": "Bulgari Villas and Jumeirah bay Residences",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics",
+    "description": "Bulgari Villas and Jumeirah Bay Residences refer to the ultra-luxury branded residential and resort-style community on Jumeirah Bay Island in Dubai, UAE, developed by Meraas in collaboration with Bvlgari. The integrated project combines the Bvlgari Resort & Residences, Bulgari-branded apartments, penthouses and standalone mansions with private beach access, fine dining, a yacht club and marina, world-class spa and leisure amenities, and panoramic views of the Arabian Gulf and Dubai skyline. Designed by the Italian firm Antonio Citterio Patricia Viel, the development blends sophisticated Italian design with premium lifestyle services, positioning Jumeirah Bay as one of Dubai’s most exclusive waterfront addresses.",
+    "image": "https://infosightapi.emedha.in/uploads/1769582329880-Bulgari.jpg",
+    "created_at": "2026-01-28T06:38:49.000Z"
+  },
+  {
+    "id": 44,
+    "name": "Arabian Ranches 3",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, SRA",
+    "description": "Arabian Ranches 3 is a master planned residential community in Dubailand, Dubai, developed by Emaar Properties. The project comprises contemporary villas and townhouses set within a gated, family oriented environment, featuring landscaped parks, leisure and sports facilities, and community amenities, offering a balanced suburban lifestyle with strong connectivity to major roads and key destinations across Dubai.",
+    "image": "https://infosightapi.emedha.in/uploads/1769582222303-arabran.jpg",
+    "created_at": "2026-01-28T06:37:02.000Z"
+  },
+  {
+    "id": 43,
+    "name": "Armani Beach Residences Palm Jumeirah, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, SRA",
+    "description": "Armani Beach Residences, Palm Jumeirah is an ultra-luxury branded residential development on the prestigious eastern crescent of Palm Jumeirah, Dubai, UAE. Developed by Arada in collaboration with Armani/Casa and designed by world-renowned architect Tadao Ando, it offers a limited collection of 2- to 5-bedroom beachfront residences, penthouses, and presidential suites with bespoke Armani interiors and panoramic views of the Arabian Gulf and Dubai skyline. The project includes high-end amenities such as a private beach, infinity pools, residents-only spa, gym and sauna, cigar lounge, cinema, landscaped decks and 24/7 concierge services, with completion expected in Q4 2026.",
+    "image": "https://infosightapi.emedha.in/uploads/1769582133820-armani.jpg",
+    "created_at": "2026-01-28T06:35:33.000Z"
+  },
+  {
+    "id": 42,
+    "name": "Al Thowima Residences, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics",
+    "description": "Al Thowima Residences is a residential development designed to offer contemporary living in a well planned community environment. The project features thoughtfully designed apartments with modern layouts, integrated amenities, and landscaped common areas, focusing on comfort, functionality, and everyday convenience while supporting a balanced urban lifestyle for residents.",
+    "image": "https://infosightapi.emedha.in/uploads/1769582048883-thow.jpg",
+    "created_at": "2026-01-28T06:34:08.000Z"
+  },
+  {
+    "id": 41,
+    "name": "Act-1 & Act-2 Towers, Downtown, Dubai",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security",
+    "description": "Act-1 & Act-2 Towers are iconic high rise residential developments located in Downtown Dubai, forming part of the Opera District. Overlooking the Dubai Fountain and Burj Khalifa, the twin towers offer premium apartments with integrated retail and podium amenities, directly connected to the Dubai Opera and surrounding cultural attractions, contributing to Downtown Dubai’s luxury urban and lifestyle landscape.",
+    "image": "https://infosightapi.emedha.in/uploads/1769581719123-downtown.jpg",
+    "created_at": "2026-01-28T06:28:39.000Z"
+  },
+  {
+    "id": 40,
+    "name": "Jewel of the Creek Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "IT, AV, Security, SRA",
+    "description": "Jewel of the Creek, Dubai is a landmark mixed use waterfront development located along Dubai Creek in the Deira district. The project integrates luxury hospitality, residential towers, retail outlets, and public promenade spaces, designed to reconnect the historic creekside with modern urban living. With premium hotels, serviced residences, landscaped public areas, and strong connectivity to key parts of the city, the development plays a significant role in the revitalisation of Dubai Creek as a vibrant lifestyle and tourism destination.",
+    "image": "https://infosightapi.emedha.in/uploads/1769581414773-jewel.jpg",
+    "created_at": "2026-01-28T06:23:34.000Z"
+  },
+  {
+    "id": 39,
+    "name": "Fujairah Club Stadium",
+    "category": "Recreational",
+    "country": "United Arab Emirates",
+    "scope_of_work": "AV, Acoustics",
+    "description": "Fujairah Club Stadium (also called Fujairah Stadium) is a multi-purpose sports venue in Fujairah, United Arab Emirates, primarily used for football and serving as the home ground of Fujairah FC. It was opened on May 1, 1986 and has been renovated several times since, with a natural grass pitch and standard field dimensions of 105 × 68 m, seating around 10,600 spectators. The stadium has hosted national league matches and international youth tournament games, playing a key role in the emirate’s sports infrastructure and community events.",
+    "image": "https://infosightapi.emedha.in/uploads/1769581185014-olymp.jpg",
+    "created_at": "2026-01-28T06:19:45.000Z"
+  },
+  {
+    "id": 38,
+    "name": "Dubai British School - Al Hashmi",
+    "category": "Educational - House of Worship",
+    "country": "United Arab Emirates",
+    "scope_of_work": "AV, Acoustics",
+    "description": "The Dubai British School Al Hashmi is a modern educational campus designed to deliver a comprehensive British curriculum in a purpose built learning environment. The school integrates contemporary classrooms, science and ICT labs, sports and recreational facilities, and dedicated activity spaces, creating a safe, engaging, and student centric campus that supports academic excellence and holistic development.",
+    "image": "https://infosightapi.emedha.in/uploads/1769580937671-brit.png",
+    "created_at": "2026-01-28T06:15:37.000Z"
+  },
+  {
+    "id": 37,
+    "name": "Khorfakkan Amphitheatre, Sharjah",
+    "category": "Recreational",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security",
+    "description": "The Khorfakkan Amphitheatre is a landmark open air cultural venue located along the Khorfakkan waterfront in Sharjah, inspired by classical Roman architecture. Designed as a major public gathering and performance space, the amphitheatre features tiered seating, a dramatic colonnaded façade, and integrated lighting and sound systems, serving as a focal point for cultural events, ceremonies, and community activities while enhancing the city’s coastal urban identity.",
+    "image": "https://infosightapi.emedha.in/uploads/1769580844379-amp.png",
+    "created_at": "2026-01-28T06:14:04.000Z"
+  },
+  {
+    "id": 36,
+    "name": "Serengeti Lodge",
+    "category": "Hospitality",
+    "country": "Tanzania",
+    "scope_of_work": "Security, IT, AV",
+    "description": "A distinguished safari lodge set within the iconic Serengeti National Park, renowned for its sweeping plains, abundant wildlife, and the legendary Great Migration. The property offers immersive accommodation blending with the natural landscape and provides guests with contemporary comforts alongside exceptional wildlife experiences, including game drives and panoramic views of the Serengeti wilderness.",
+    "image": "https://infosightapi.emedha.in/uploads/1769163350946-Tanzania.png",
+    "created_at": "2026-01-23T10:15:50.000Z"
+  },
+  {
+    "id": 35,
+    "name": "Shatt Al Arab Hotel, Al Basra",
+    "category": "Hospitality",
+    "country": "Iraq",
+    "scope_of_work": "IT, AV",
+    "description": "A prominent hospitality development in Basra located along the historic Shatt al-Arab waterfront. Positioned to capture scenic river views and support tourism and business travelers, the project reflects contemporary hospitality standards with culturally influenced design elements. As part of the city’s urban growth and waterfront revitalization, the development contributes to enhanced guest experiences and local economic activity.",
+    "image": "https://infosightapi.emedha.in/uploads/1769163236692-Basra.jpg",
+    "created_at": "2026-01-23T10:13:56.000Z"
+  },
+  {
+    "id": 34,
+    "name": "Kempinski - Shaza Hotel - Karbala",
+    "category": "Hospitality",
+    "country": "Iraq",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "A luxury hospitality project in Karbala designed to accommodate religious and international guests, combining modern hotel standards with culturally inspired design. The development delivers efficient operations, high guest comfort, and seamless integration within a high-footfall urban and religious setting.",
+    "image": "https://infosightapi.emedha.in/uploads/1769163056048-Baghdad.jpg",
+    "created_at": "2026-01-23T10:10:56.000Z"
+  },
+  {
+    "id": 33,
+    "name": "Courtyard Marriott Riyadh",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security/SRA, IT, AV",
+    "description": "Courtyard by Marriott Riyadh is a modern 4-star hospitality project offering well-designed accommodations, business-friendly amenities, on-site dining, and wellness facilities, strategically located in key districts of Riyadh to serve both business and leisure travelers.",
+    "image": "https://infosightapi.emedha.in/uploads/1768900415195-Marriott KSA.jpg",
+    "created_at": "2026-01-20T09:13:35.000Z"
+  },
+  {
+    "id": 32,
+    "name": "Al Areen Palace Hotel & Spa",
+    "category": "Hospitality",
+    "country": "Bahrain",
+    "scope_of_work": "Acosutics",
+    "description": "Raffles Al Areen Palace Bahrain is a prestigious luxury resort set within lush botanical grounds near the western coast of Bahrain, featuring private pool villas, award-winning spa and wellness facilities, refined dining venues, and landscaped gardens that blend contemporary elegance with local cultural and architectural influences.",
+    "image": "https://infosightapi.emedha.in/uploads/1768899378101-Bahrain.jpg",
+    "created_at": "2026-01-20T08:56:18.000Z"
+  },
+  {
+    "id": 31,
+    "name": "Address Resort Hotel, Sharm, Fujairah",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security/SRA, IT, AV",
+    "description": "Address Beach Resort Fujairah is a luxury beachfront resort located in Sharm on the east coast of the UAE, designed to offer contemporary accommodation, private beach access and integrated leisure amenities that take full advantage of the scenic meeting point between the Hajar Mountains and the Indian Ocean.",
+    "image": "https://infosightapi.emedha.in/uploads/1768899248848-Address.jpg",
+    "created_at": "2026-01-20T08:54:08.000Z"
+  },
+  {
+    "id": 30,
+    "name": "Green Peak Jebel Akdhar Adventure Resort (Dusit Thani)",
+    "category": "Hospitality",
+    "country": "Oman",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Green Peak Adventure Resort at Jebel Akhdar is a premier mountain hospitality and adventure destination featuring a mix of independent villas and hotel suites paired with outdoor recreation zones, designed to create a unique family-oriented retreat that embraces the dramatic highland setting and caters to both leisure and adventure tourism.",
+    "image": "https://infosightapi.emedha.in/uploads/1768899066934-Oman Resort.jpg",
+    "created_at": "2026-01-20T08:51:06.000Z"
+  },
+  {
+    "id": 27,
+    "name": "Legislative Assembly, Amaravati, Andhra Pradesh",
+    "category": "Hospitality",
+    "country": "India",
+    "scope_of_work": "Security, Acoustics, ICT, AV, IBMS",
+    "description": "The Legislative Assembly at Amaravati is a landmark government infrastructure project, developed to support smooth legislative functioning through well-coordinated, secure, and efficient building systems.",
+    "image": "https://infosightapi.emedha.in/uploads/1767943033469-legislative.png",
+    "created_at": "2026-01-09T07:17:13.000Z"
+  },
+  {
+    "id": 26,
+    "name": "Amaravati Central Park",
+    "category": "Recreational",
+    "country": "India",
+    "scope_of_work": "Acoustics, Security, ICT, AV, IBMS",
+    "description": "Amaravati Central Park is a thoughtfully designed urban landscape that blends architecture and nature, creating an inclusive public realm that enhances the city’s visual identity and civic experience.",
+    "image": "https://infosightapi.emedha.in/uploads/1767942953090-Amaravati.png",
+    "created_at": "2026-01-09T07:15:53.000Z"
+  },
+  {
+    "id": 25,
+    "name": "Marriott Fairfield",
+    "category": "Hospitality",
+    "country": "India",
+    "scope_of_work": "Security, ICT, AV",
+    "description": "Marriott Fairfield, Dehradun is a contemporary hospitality project designed to deliver a refined guest experience through efficient planning, brand-aligned architecture, and well-integrated functional spaces.",
+    "image": "https://infosightapi.emedha.in/uploads/1767942866361-marriott fairfield.jpg",
+    "created_at": "2026-01-09T07:14:26.000Z"
+  },
+  {
+    "id": 24,
+    "name": "Amara Raja Corporate Office",
+    "category": "Corporate & Government",
+    "country": "India",
+    "scope_of_work": "Security, IT, AV",
+    "description": "The Amara Raja Corporate Office is a thoughtfully designed workplace that reflects the organization’s corporate identity while enabling efficient operations through well-planned, functional, and contemporary architectural spaces.",
+    "image": "https://infosightapi.emedha.in/uploads/1767939338739-Amara corp.jpg",
+    "created_at": "2026-01-09T06:15:38.000Z"
+  },
+  {
+    "id": 22,
+    "name": "Amara Hospital",
+    "category": "Mixed Use",
+    "country": "India",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Amara Hospital is a purpose-designed healthcare facility that combines functional planning and patient-centric architecture to support efficient medical operations and a comfortable healing environment.",
+    "image": "https://infosightapi.emedha.in/uploads/1767939275252-Amara Hosp.jpg",
+    "created_at": "2026-01-09T06:14:35.000Z"
+  },
+  {
+    "id": 20,
+    "name": "Trump International Hotel",
+    "category": "Hospitality",
+    "country": "Oman",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Trump International Hotel in AIDA, Oman is a landmark luxury resort development currently under construction in the AIDA masterplan near Muscat, featuring approximately 140 five‑star rooms, stunning cliff‑side hanging suites, serviced villas, and a championship golf course, combining premium hospitality and world‑class leisure against panoramic coastal and canyon views.",
+    "image": "https://infosightapi.emedha.in/uploads/1767935552878-Trump.png",
+    "created_at": "2026-01-09T05:12:32.000Z"
+  },
+  {
+    "id": 19,
+    "name": "Intercity Hotel, Asaas IPA",
+    "category": "Hospitality",
+    "country": "Oman",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "The Intercity Hotel at the A’Raya Complex in Muscat is a six‑storey, mid‑scale hotel developed in partnership with ASAAS and Deutsche Hospitality, providing approximately 285 contemporary guest rooms with integrated F&B, meeting and leisure facilities as part of a vibrant mixed‑use destination in the ministries district.",
+    "image": "https://infosightapi.emedha.in/uploads/1767934934811-int city.jpg",
+    "created_at": "2026-01-09T05:02:14.000Z"
+  },
+  {
+    "id": 18,
+    "name": "Melia Dhabab Resort",
+    "category": "Hospitality",
+    "country": "Oman",
+    "scope_of_work": "Acoustics",
+    "description": "Dhabab Resort is a stylish 5‑star boutique beach resort currently under development in Qurayyat, Oman, designed to offer luxury hospitality with direct access to the pristine Dhabab beach through architecture that blends contemporary comfort with elements inspired by local heritage and natural surroundings.",
+    "image": "https://infosightapi.emedha.in/uploads/1767934728113-dhabab.jpg",
+    "created_at": "2026-01-09T04:58:48.000Z"
+  },
+  {
+    "id": 17,
+    "name": "Courtyard Marriott - Cultural village",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Courtyard by Marriott Culture Village is a contemporary 4‑star hotel located in the Jaddaf Waterfront area of Dubai’s Culture Village, designed to offer flexible work and leisure spaces, waterfront views, modern accommodation and integrated hospitality amenities within a culturally vibrant urban setting.",
+    "image": "https://infosightapi.emedha.in/uploads/1767932957001-71.jpg",
+    "created_at": "2026-01-09T04:29:17.000Z"
+  },
+  {
+    "id": 16,
+    "name": "Ajman Saray (Starwood Luxury Collection) Hotel",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Ajman Saray is a landmark five‑star luxury beachfront resort on the Ajman coastline, thoughtfully designed to offer panoramic views of the Arabian Gulf, world‑class hospitality, private beach access, diverse dining venues, and comprehensive leisure facilities, blending contemporary design with local architectural influences.",
+    "image": "https://infosightapi.emedha.in/uploads/1767932450711-Ajman Saray.jpg",
+    "created_at": "2026-01-09T04:20:50.000Z"
+  },
+  {
+    "id": 15,
+    "name": "W Hotel and ALEF Residences, The Palm, Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "W Hotel & Alef (W) Residences on the West Crescent of Palm Jumeirah is an ultra‑luxury hotel and branded residential development offering a world‑class hospitality experience alongside 104 exclusive homes with panoramic Arabian Gulf and Dubai skyline views, private beach access, and premium lifestyle amenities including Club 104, fine dining, spa, pool and concierge services.\r\n",
+    "image": "https://infosightapi.emedha.in/uploads/1764743467387-W-Residences-by-Alef-at-Palm-Jumeirah-Dubai-investindxb-38-870x420.webp",
+    "created_at": "2025-12-03T06:31:07.000Z"
+  },
+  {
+    "id": 14,
+    "name": "Palace Island (Dubai Creek Harbour - DCH)",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security/SRA",
+    "description": "Palace Island at Dubai Creek Harbour is a premium waterfront development featuring luxury residences and canal‑front homes with panoramic city and water views, high‑end amenities, and direct access to landscaped promenades, retail, and leisure spaces within a vibrant master-planned community.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742178443-santiago-calatrava-dubai-creek-harbour-worlds-tallest-observation-tower-united-arab-emirates-designboom-600.jpg",
+    "created_at": "2025-12-03T05:33:52.000Z"
+  },
+  {
+    "id": 13,
+    "name": "Hilton Double Tree Sharjah",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "DoubleTree by Hilton Sharjah Waterfront Hotel & Residences is a prominent waterfront hotel and residential tower overlooking Al Majaz Waterfront in Sharjah, delivering a contemporary hospitality experience with scenic views, integrated leisure facilities, serviced apartments and efficient design that blends urban comfort with coastal context.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742264728-Hilton-DoubleTree-Sharjah.jpg",
+    "created_at": "2025-12-03T05:21:53.000Z"
+  },
+  {
+    "id": 12,
+    "name": "Hilton Garden Inn, Al Khuwair, Muscat",
+    "category": "Hospitality",
+    "country": "Oman",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Hilton Garden Inn Muscat Al Khuwair is a fully completed and operational contemporary hotel in the heart of Muscat’s Al Khuwair district, offering well‑planned accommodation, rooftop pool facilities, leisure and business amenities that cater to both business and leisure travellers within a vibrant urban setting.",
+    "image": "https://infosightapi.emedha.in/uploads/1764743370539-exterior-day.avif",
+    "created_at": "2025-12-02T13:37:20.000Z"
+  },
+  {
+    "id": 11,
+    "name": "Hilton Double Tree in Business Bay - Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "DoubleTree by Hilton Dubai – Business Bay is a modern waterfront hotel in Bay Square, Dubai, delivering contemporary hospitality with comfortable guest rooms, diverse amenities, and strategic access to downtown landmarks like Dubai Mall and Burj Khalifa within a vibrant mixed‑use urban district.",
+    "image": "https://infosightapi.emedha.in/uploads/1764743308706-dxbbb-exterior.avif",
+    "created_at": "2025-12-02T13:28:02.000Z"
+  },
+  {
+    "id": 10,
+    "name": "Hilton Double Tree - Jeddah",
+    "category": "Hospitality",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Acoustics, Security/SRA, IT, AV",
+    "description": "DoubleTree by Hilton Jeddah Al Andalus Mall is a planned upscale hotel development in Jeddah, strategically located alongside Al Andalus Mall on King Abdallah Road, offering approximately 164 contemporary rooms and serviced apartments with modern leisure, dining and meeting facilities as part of Hilton’s expanding presence in Saudi Arabia.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742861686-Double-Tree-Hilton-KSA-01-scaled.jpg",
+    "created_at": "2025-12-02T13:24:46.000Z"
+  },
+  {
+    "id": 9,
+    "name": "Park Hyatt - Saadiyat Island - Abu Dhabi",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security, IT, AV",
+    "description": "Park Hyatt Abu Dhabi Hotel and Villas is a landmark five‑star beachfront resort on Saadiyat Island, offering luxury accommodation, high‑end amenities, and panoramic sea and golf course views in a design that harmonises contemporary elegance with its natural coastal setting.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742824657-cew2hZbQ-park-hyatt-abu-dhabi-render.jpg",
+    "created_at": "2025-12-02T13:23:22.000Z"
+  },
+  {
+    "id": 8,
+    "name": "King Salman Park",
+    "category": "Mixed Use",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security/SRA",
+    "description": "King Salman Park is a landmark urban park development in Riyadh spanning over 16 sq km, designed to be the largest urban park in the world, combining vast greenery, cultural venues, sports and leisure amenities, and integrated residential and commercial spaces to enhance quality of life and urban sustainability in line with Saudi Vision 2030.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742790592-c02-e1742200415567.jpg",
+    "created_at": "2025-12-02T13:21:04.000Z"
+  },
+  {
+    "id": 7,
+    "name": "Emmar Dubai South",
+    "category": "Residential",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Security/SRA",
+    "description": "Emaar South is a vibrant master‑planned residential and lifestyle community within Dubai South, offering a mix of contemporary homes, lush landscapes, integrated parks, leisure facilities and a championship golf course, strategically positioned near Al Maktoum International Airport and Expo City for seamless connectivity and a balanced modern living environment.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742642423-Arabian-Ranches-EMAAR_DubaiRanchesMP_CGI14_DRAFT02-1765x600px.jpg",
+    "created_at": "2025-12-02T13:19:55.000Z"
+  },
+  {
+    "id": 6,
+    "name": "New Palace of Justice",
+    "category": "Corporate & Government",
+    "country": "Kuwait",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "The New Palace of Justice in Kuwait City is a landmark judicial complex designed as the largest judicial building in the Middle East, featuring a symbolic architectural form with cantilevered towers and a central atrium, providing modern courtrooms, offices, and public spaces that reflect Kuwait’s commitment to justice and civic identity.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742617699-174481235567ffb943a594b.webp",
+    "created_at": "2025-12-02T13:16:54.000Z"
+  },
+  {
+    "id": 5,
+    "name": " Golden Triangle Project",
+    "category": "Mixed Use",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "Security, IT, AV",
+    "description": "The Golden Triangle Project in Jeddah is a landmark mixed-use development under construction at the intersection of King Abdulaziz Road and Tahlia Street, designed to blend luxury hospitality, branded residences, commercial offices, and vibrant public boulevards into an integrated urban destination that boosts tourism, investment and city identity.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742574007-1184555.png",
+    "created_at": "2025-12-02T13:12:11.000Z"
+  },
+  {
+    "id": 4,
+    "name": "5 Star Hilton Hotel in the Octagon Building - Accra",
+    "category": "Hospitality",
+    "country": "Ghana",
+    "scope_of_work": "Acoustics, Security, AV",
+    "description": "The 5-Star Hilton Hotel at The Octagon in central Accra is part of a landmark mixed-use development incorporating offices, retail, and premium hospitality, designed to elevate hospitality standards in Ghana’s capital with upscale accommodation, refined amenities, and an integrated urban presence.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742551008-65.jpeg",
+    "created_at": "2025-12-02T13:07:28.000Z"
+  },
+  {
+    "id": 3,
+    "name": "Hilton Waldorf Astoria, Palm Jumeirah, Dubai",
+    "category": "Hospitality",
+    "country": "United Arab Emirates",
+    "scope_of_work": "Acoustics, Security, IT, AV",
+    "description": "Waldorf Astoria Dubai Palm Jumeirah is an iconic five-star beachfront resort on the Palm Jumeirah’s East Crescent, offering refined luxury accommodation, private beach access, multiple dining venues, spa and leisure facilities, and panoramic views of the Arabian Gulf and Dubai skyline within an elegant resort setting",
+    "image": "https://infosightapi.emedha.in/uploads/1764742486697-32c0b9120209013d062940d45b3f879af494196a.jpeg",
+    "created_at": "2025-12-02T13:05:49.000Z"
+  },
+  {
+    "id": 2,
+    "name": "Omran Business Park, Muscat",
+    "category": "Corporate & Government",
+    "country": "Oman",
+    "scope_of_work": "Acoustics",
+    "description": "Omran Business Park is a strategic commercial development in Madinat Al Irfan, designed to host offices, institutional headquarters, and mixed business uses as a vibrant hub that supports economic growth, innovation and investment within Muscat’s expanding urban centre.",
+    "image": "https://infosightapi.emedha.in/uploads/1764742428065-18.jpeg",
+    "created_at": "2025-12-02T12:23:23.000Z"
+  },
+  {
+    "id": 1,
+    "name": "The Avenue, Riyadh",
+    "category": "Mixed Use",
+    "country": "Kingdom of Saudi Arabia",
+    "scope_of_work": "IT, AV",
+    "description": "The Avenues – Riyadh is a landmark mixed-use megadevelopment in the heart of Riyadh, designed to combine one of the Middle East’s largest commercial malls with hotels, residential and office towers, entertainment and dining districts, creating a vibrant urban destination that reflects contemporary design and local architectural influences.",
+    "image": "https://infosightapi.emedha.in/uploads/1764677005440-6.jpeg",
+    "created_at": "2025-12-02T12:03:26.000Z"
+  }
+]
