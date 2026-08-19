@@ -1253,25 +1253,11 @@
   );
 }
 
-/* A band under the fixed header, so the nav clears a bright sky.
-   It holds --scrim-floor for the first 7rem — taller than the header at either
-   of its two heights, 84px at rest and 68px scrolled — then falls away. Below
-   it the frame is left completely clear; that middle window is where the
-   photograph reads at full strength, and keeping it open is the whole reason
-   the headline is sized the way it is. */
-.scrim-top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 15rem;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--scrim-ink) / 0.68) 0,
-    rgb(var(--scrim-ink) / var(--scrim-floor)) 7rem,
-    rgb(var(--scrim-ink) / 0.2) 64%,
-    rgb(var(--scrim-ink) / 0) 100%
-  );
-}
+/* `.scrim-top` was removed with the transparent header. It darkened the top of
+   each hero so header content could be read over the photograph; with the
+   header opaque it protected nothing and left a grey wash across the top of
+   every image. `.scrim-body`, which carries the hero's own headline, stays. */
+
 
 /* ============================================================================
    MATERIALITY

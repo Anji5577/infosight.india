@@ -144,9 +144,6 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
 
-      {/* Header band only — the middle of the frame is left clear. */}
-      <div className="scrim-top z-[1]" />
-
       {/* ---------------------------------------------------- the type ---
           The scrim lives on this element, so it always covers exactly the
           text and always reaches its floor before the text begins. */}

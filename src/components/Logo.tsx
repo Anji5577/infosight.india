@@ -4,37 +4,36 @@ import Link from 'next/link'
 /**
  * The Infosight wordmark — the client's own asset.
  *
- * The source is 346×17px. At 156px wide it still carries 2.2× the pixels a 2×
- * display needs, which is the practical ceiling — beyond about 173px it would
- * start to soften, so it is capped below that.
+ * The source is 346×17px, and `logo-source.png` beside it is the same size —
+ * there is no higher-resolution original on disk. That fixes a hard ceiling.
+ * Measured against what a 2× display asks for: 168px is the last fully crisp
+ * width (103% coverage), 184px covers 94% and is imperceptible, 200px covers
+ * 86% and softens mildly, 220px is visibly soft. The header runs 184px and the
+ * footer 196px — the top of the imperceptible band. Going larger needs the
+ * vector original, which is item 1 on the client-asks list in HANDOFF.md.
  *
  * The file is a solid #ED1C24 wordmark on transparency — and that value is the
  * brand red, which the rest of the system now derives from rather than the
  * #D50032 that had been assumed. See the `@theme` block in globals.css.
  *
- * On paper it reads as itself. Over a full-bleed photograph it cannot: a red
- * this saturated has nowhere near enough separation from an arbitrary frame,
- * and the wordmark disappeared entirely over the darker heroes. `inverse`
- * recolours it to paper white for those. `brightness(0) invert(1)` drives every
- * pixel to black and then flips it, preserving the alpha channel — so it works
- * on this PNG without shipping a second asset. A vector original remains on the
- * client-asks list and would make this unnecessary.
+ * The mark is red on every route. It used to invert to paper white wherever a
+ * photograph sat behind it, because a red this saturated has nowhere near
+ * enough separation from an arbitrary frame — measured behind the wordmark,
+ * #ED1C24 reached only 1.49:1 on the home hero against a 3:1 floor. The client
+ * asked for red with no white anywhere, so the header is opaque paper on every
+ * route instead and the red measures 4.06:1 there. The `inverse` prop and its
+ * `brightness(0) invert(1)` filter are gone with it.
  */
 export function Logo({
   className,
   tagline = false,
-  inverse = false,
   size = 'md',
 }: {
   className?: string
   tagline?: boolean
-  inverse?: boolean
   /**
-   * `lg` is the footer's mark. 180px against a 346px source is 1.92x the
-   * pixels a 2x display needs — under the 2.2x the header runs at, and the
-   * practical ceiling for this PNG. The reference footer sets its logo at
-   * roughly 285px; that needs the vector original, which is on the client-asks
-   * list.
+   * `lg` is the footer's mark, at 196px. The reference footer sets its logo at
+   * roughly 285px, which this PNG cannot reach without visible softening.
    */
   size?: 'md' | 'lg'
 }) {
@@ -46,10 +45,9 @@ export function Logo({
         width={346}
         height={17}
         priority
-        className={`h-auto transition-[filter] duration-300 ${
-          size === 'lg' ? 'w-[160px] sm:w-[180px]' : 'w-[136px] sm:w-[156px]'
+        className={`h-auto ${
+          size === 'lg' ? 'w-[168px] sm:w-[196px]' : 'w-[152px] sm:w-[184px]'
         }`}
-        style={inverse ? { filter: 'brightness(0) invert(1)' } : undefined}
       />
       {tagline ? (
         <span className="micro mt-3 block" style={{ letterSpacing: '0.2em' }}>

@@ -4,7 +4,7 @@ import { orderedServices, sectors, serviceShort, serviceTitle } from '@/lib/cont
 import { instrumentSerif, inter } from '@/lib/fonts'
 import { Footer } from '@/components/Footer'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
-import { SiteHeader } from '@/components/SiteHeader'
+import { Header } from '@/components/Header'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -128,7 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader
+        <Header
           services={serviceLinks}
           sectors={sectorLinks}
         />

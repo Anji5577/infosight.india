@@ -32,11 +32,9 @@ type Mega = 'services' | 'projects' | null
 export function Header({
   services,
   sectors,
-  overHero = false,
 }: {
   services: ServiceLink[]
   sectors: SectorLink[]
-  overHero?: boolean
 }) {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
@@ -99,34 +97,33 @@ export function Header({
     closeTimer.current = setTimeout(() => setMega(null), 120)
   }, [])
 
-  const transparent = overHero && !scrolled && !mega
-
+  /**
+   * The header is opaque paper on every route, including the photographic ones.
+   *
+   * It used to go transparent over a hero and flip its whole token set to
+   * inverse — white ink, white rules, the lifted accent — and the wordmark went
+   * white with it. The client asked for the mark in red with no white anywhere,
+   * and red cannot sit on a photograph: measured behind the wordmark at scroll
+   * 0, #ED1C24 lands at 1.49:1 on the home hero and never clears 2.5:1 on any
+   * of the five. It needs a background either near-black (L ≤ 0.03) or light
+   * (L ≥ 0.67); on --paper-01 it measures 4.24:1.
+   *
+   * Paper is that light ground. The photograph now starts beneath the header
+   * rather than running behind it, which also retires the inverse token flip —
+   * the mechanism that had silently rendered .btn-ghost at 1.5:1 over every
+   * hero until check-hero-contrast.mjs caught it.
+   */
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300"
-      style={
-        {
-          backgroundColor: transparent ? 'transparent' : 'var(--surface)',
-          borderBottom: `1px solid ${transparent ? 'transparent' : 'var(--rule)'}`,
-          color: transparent ? '#fafaf8' : 'var(--text-primary)',
-          // Over a photograph the header is effectively on a dark surface, so
-          // the token set flips with it rather than only the inherited colour.
-          // `color` alone was not enough: .btn-ghost sets its ink from
-          // --text-primary, so the "Start a Conversation" button kept rendering
-          // near-black over the hero on every hero route. It measured 1.5:1
-          // and was caught by scripts/check-hero-contrast.mjs.
-          ...(transparent
-            ? {
-                '--text-primary': '#fafaf8',
-                '--rule-strong': 'rgb(250 248 245 / 0.5)',
-                '--accent': 'var(--color-crimson-lift)',
-              }
-            : {}),
-        } as React.CSSProperties
-      }
+      className="fixed inset-x-0 top-0 z-50"
+      style={{
+        backgroundColor: 'var(--surface)',
+        borderBottom: '1px solid var(--rule)',
+        color: 'var(--text-primary)',
+      }}
     >
       <div className="shell flex items-center justify-between gap-8" style={{ height: scrolled ? 68 : 84 }}>
-        <Logo className="shrink-0" inverse={transparent} />
+        <Logo className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {

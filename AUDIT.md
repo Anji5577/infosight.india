@@ -2177,3 +2177,67 @@ the build kept failing on a module that no longer existed. Clearing both plus
 
 Gates: axe, contrast, hero-contrast (140), overflow, motion, crimson, images,
 explorer — all green. 99 static pages.
+
+## Same day — logo red everywhere, larger, and the header made opaque
+
+Client: *"the logo should be in red only … increase the size … no white anywhere."*
+
+### Size
+
+`logo.png` is 346×17, and `logo-source.png` beside it is **the same size** —
+there is no higher-resolution original on disk, so the ceiling is hard.
+Measured against what a 2× display asks for: 168px is the last fully crisp
+width (103% coverage), 184px covers 94% (imperceptible), 200px 86% (mild
+softening), 220px 79% (visibly soft).
+
+Header **156 → 184px**, footer **180 → 196px** — the top of the imperceptible
+band. Verified crisp at `deviceScaleFactor: 2`. Anything larger needs the vector
+original, still item 1 on the client-asks list.
+
+### Red, and why the header had to change
+
+Measured behind the wordmark at scroll 0, mark hidden so the reading is the
+frame itself:
+
+| Route | red #ED1C24 | white (before) |
+| --- | --- | --- |
+| `/` | **1.49:1** | 6.18:1 |
+| `/about` | **1.91:1** | 7.90:1 |
+| `/services/acoustics` | **2.48:1** | 10.25:1 |
+| `/sectors/hospitality` | **2.05:1** | 8.48:1 |
+| `/projects/high-court-amaravati` | **1.49:1** | 6.18:1 |
+
+3:1 is the floor for a graphic. Red's luminance (0.1896) means it needs a
+background either **near-black (L ≤ 0.03)** or **light (L ≥ 0.67)**; the hero
+scrim tops out mid-dark, which is why it lands where it does. On `--paper-01`
+the same red measures 4.24:1.
+
+So the header is now **opaque paper on every route**, and red measures
+**4.06:1 on all five hero routes** (4.24 in theory, less the grain). The
+photograph starts beneath the header instead of running behind it.
+
+**What that retired:**
+- The `transparent` state and its whole inverse token flip — `--text-primary`,
+  `--rule-strong` and `--accent` were all being swapped over heroes. That
+  mechanism is what had silently rendered `.btn-ghost` at 1.5:1 on every hero
+  route until `check-hero-contrast.mjs` caught it.
+- `Logo`'s `inverse` prop and its `brightness(0) invert(1)` filter.
+- `overHero`, and with it `SiteHeader` — once `overHero` was dead the component
+  was a pass-through wrapper, so `layout.tsx` renders `Header` directly.
+- **`.scrim-top`**, all five usages and the rule. Its only job was making header
+  content legible over the photograph; with an opaque header it protected
+  nothing and left a grey wash across the top of every hero image.
+  `.scrim-body`, which carries the hero's own headline, is untouched.
+
+Hero-contrast sampling dropped from 140 to **128 measurements** — the header
+elements it used to sample over photography are on paper now, so there is less
+to sample, not less rigour.
+
+**Capture note:** `shot-full.mjs` takes a `fullPage` screenshot and the header
+is `position: fixed`, so it renders unreliably there — a mobile crop showed the
+old white-on-dark header after the change had landed. Verified instead by
+reading computed style at 390px: `backgroundColor rgb(252, 251, 250)`,
+`filter: none`, 152px wide.
+
+Gates: axe, contrast, hero-contrast (128), overflow, motion, crimson, images,
+explorer — all green.

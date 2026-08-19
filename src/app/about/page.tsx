@@ -94,7 +94,6 @@ export default function AboutPage() {
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="scrim-top -z-10" />
         <Sequence className="scrim-body relative shell pb-14" step={80}>
           <Seq i={1} as="p" className="micro" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
             The practice
