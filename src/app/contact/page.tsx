@@ -30,7 +30,7 @@ export default function ContactPage() {
 
       <PageHeader
         eyebrow="Contact"
-        sheet={7}
+        route="/contact"
         title="Tell us what you are building."
         lead="Thank you for your interest. Please fill out the form below to inquire about our work."
       />
@@ -82,7 +82,14 @@ export default function ContactPage() {
               <p className="eyebrow">Offices</p>
               <ul className="mt-6 flex flex-col">
                 {offices.map((office) => (
-                  <li key={office.region} className="border-t py-7" style={{ borderColor: 'var(--rule)' }}>
+                  /* border-b on the last item instead of a trailing empty <li>.
+                     An <li> with no content is a list item announced with
+                     nothing in it. */
+                  <li
+                    key={office.region}
+                    className="border-t py-7 last:border-b"
+                    style={{ borderColor: 'var(--rule)' }}
+                  >
                     <h2 className="display-sm flex items-start gap-2.5">
                       <svg
                         width="13"
@@ -108,8 +115,14 @@ export default function ContactPage() {
                         </a>
                       </p>
                     </address>
+                    {/* Each office queries its own address. All three used to
+                        share `site.mapQuery`, one generic search, so "Get
+                        directions" under the Bangalore office opened the same
+                        result as the one under Dubai. */}
                     <a
-                      href={site.mapQuery}
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        [site.legalName, ...office.lines].join(', '),
+                      )}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="meta mt-4 inline-block border-b pb-0.5"
@@ -119,7 +132,6 @@ export default function ContactPage() {
                     </a>
                   </li>
                 ))}
-                <li className="border-t" style={{ borderColor: 'var(--rule)' }} />
               </ul>
             </Reveal>
           </div>

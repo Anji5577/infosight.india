@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Stat } from '@content/stats'
+import { statNameOverrides } from '@content/overrides'
 import { StatIcon } from './StatIcon'
 
 /**
@@ -103,10 +104,10 @@ function StatItem({ stat, start, scale }: { stat: Stat; start: boolean; scale: '
       >
         {numeric ? `${prefix}${value}${suffix}` : suffix}
       </p>
-      {/* Uppercased deliberately: the API stores "MIxed Uses" with a stray
-          capital, and the plotter register renders it correctly without the
-          site editing the client's record. */}
-      <p className="micro mt-3">{stat.name.trim()}</p>
+      {/* `statNameOverrides` corrects the API's "MIxed Uses" at the display
+          layer. Uppercasing hid it on screen but not in the accessibility tree
+          or the RSC payload. */}
+      <p className="micro mt-3">{statNameOverrides[stat.name.trim()] ?? stat.name.trim()}</p>
     </div>
   )
 }

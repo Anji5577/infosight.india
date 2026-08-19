@@ -44,7 +44,7 @@ export default function ProjectsPage() {
 
       <PageHeader
         eyebrow={`${indexedProjects.length} projects · 11 countries`}
-        sheet={4}
+        route="/projects"
         title="A portfolio built across four continents."
         lead={sectionLeads.projects}
       />

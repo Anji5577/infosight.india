@@ -6,7 +6,7 @@ import { SECTOR_SLUGS, sectorBySlug, sectors, projectAlt } from '@/lib/content'
 import { Media } from '@/components/Media'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Reveal } from '@/components/Reveal'
-import { SheetRef } from '@/components/SheetRef'
+import { SheetRef, sheetFor } from '@/components/SheetRef'
 import { ContactCTA } from '@/components/ContactCTA'
 
 export function generateStaticParams() {
@@ -128,7 +128,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       <section className="section-sm">
         <div className="shell">
           <div className="mb-12 flex items-start justify-between pt-3">
-            <SheetRef sheet={4} section={`SEC. ${String(index + 1).padStart(2, '0')}`} />
+            <SheetRef sheet={sheetFor('/projects')!} section={`SEC. ${String(index + 1).padStart(2, '0')}`} />
             <span className="sheet-ref">{sector.label}</span>
           </div>
 

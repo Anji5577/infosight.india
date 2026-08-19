@@ -129,8 +129,12 @@ export function Header({
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
               // Both Services and Projects open an editorial panel.
+              /* Sectors opens the sector menu — it used to link straight to
+                 /sectors/hospitality, depositing the visitor inside one
+                 arbitrary child of a top-level item. Projects is a plain link
+                 to its own index. */
               const panel: Mega =
-                item.href === '/services' ? 'services' : item.href === '/projects' ? 'projects' : null
+                item.href === '/services' ? 'services' : item.href === '/sectors' ? 'projects' : null
               const active =
                 item.href === '/'
                   ? pathname === '/'

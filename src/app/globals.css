@@ -1216,7 +1216,12 @@
    ========================================================================= */
 
 :root {
-  --scrim-floor: 0.62;
+  /* Raised 0.62 → 0.68 when hero imagery went from q=62 to q=82: less
+     compression keeps more highlight detail in the frame, which lifted the
+     worst-case pixel behind the /about kicker and dropped it to 4.47:1 against
+     a 4.5 floor. 0.574 is still the arithmetic minimum for #FAF8F5 over pure
+     white; the extra is margin for text set below full opacity. */
+  --scrim-floor: 0.68;
   --scrim-ink: 12 10 8;
 }
 

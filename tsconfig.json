@@ -39,6 +39,8 @@
     ".next-audit/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "_audit/removed",
+    "_audit/proto-src"
   ]
 }

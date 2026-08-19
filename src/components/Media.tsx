@@ -36,7 +36,12 @@ export function Media({
   // 50 for heroes specifically — 50 moved LCP by 0.05s, inside run-to-run
   // variance, so it was reverted. Image bytes are no longer the constraint;
   // compressing further would cost quality for nothing.
-  const resolvedQuality = quality ?? 62
+  /* 62 was tuned for AVIF on incidental imagery and is too aggressive for the
+     two places that carry the site: full-bleed heroes and project renders.
+     Compression artefacts in an architectural render read as cheap instantly,
+     so `priority` images (every hero) and anything a caller marks land at 82.
+     Everything else stays at 62. */
+  const resolvedQuality = quality ?? (priority ? 82 : 62)
   if (!asset) {
     // A missing asset is a content problem, not a layout one — hold the space
     // rather than collapsing the grid.

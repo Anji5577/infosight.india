@@ -1,5 +1,5 @@
 import { Seq, Sequence } from './motion/Sequence'
-import { SheetRef } from './SheetRef'
+import { SheetRef, sheetFor } from './SheetRef'
 import { SplitLines } from './motion/SplitLines'
 
 /**
@@ -18,14 +18,15 @@ export function PageHeader({
   eyebrow,
   title,
   lead,
-  sheet,
+  route,
   children,
 }: {
   eyebrow: string
   title: string
   lead?: string
-  /** Sheet number for the drawing-set mark. */
-  sheet?: number
+  /** The page's own route. The sheet number is derived from it, never stated —
+   *  see `sheetFor`. */
+  route?: string
   children?: React.ReactNode
 }) {
   return (
@@ -39,9 +40,9 @@ export function PageHeader({
         <Seq i={2} as="p" className="micro">
           {eyebrow}
         </Seq>
-        {sheet ? (
+        {route && sheetFor(route) ? (
           <Seq i={2} as="span" className="flex items-baseline gap-4">
-            <SheetRef sheet={sheet} />
+            <SheetRef sheet={sheetFor(route)!} />
             <span className="micro">Infosight</span>
           </Seq>
         ) : null}

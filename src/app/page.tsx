@@ -15,7 +15,7 @@ import { CapabilityIndex } from '@/components/home/CapabilityIndex'
 import { StatsBand } from '@/components/home/StatsBand'
 import { ClientRow } from '@/components/home/ClientRow'
 import { ContactCTA } from '@/components/ContactCTA'
-import { SheetRef } from '@/components/SheetRef'
+import { SheetRef, sheetFor } from '@/components/SheetRef'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
@@ -183,7 +183,7 @@ export default function HomePage() {
               <span className="meta data-face">
                 01 — {String(differentiators.length).padStart(2, '0')}
               </span>
-              <SheetRef sheet={1} section="SEC. 04" />
+              <SheetRef sheet={sheetFor('/')!} section="SEC. 04" />
             </Seq>
           </div>
 

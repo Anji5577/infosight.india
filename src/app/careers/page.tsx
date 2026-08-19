@@ -50,7 +50,7 @@ export default function CareersPage() {
 
       <PageHeader
         eyebrow={`${careers.length} open ${careers.length === 1 ? 'role' : 'roles'}`}
-        sheet={6}
+        route="/careers"
         title="Design the systems behind landmark buildings."
         lead={sectionLeads.careers}
       />

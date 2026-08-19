@@ -15,7 +15,13 @@ const nextConfig: NextConfig = {
     deviceSizes: [480, 768, 960, 1280, 1440, 1920],
     imageSizes: [20, 96, 256, 384],
     // Next 15 requires an allowlist for any non-default quality.
-    qualities: [50, 62, 75, 90],
+    qualities: [50, 62, 75, 82, 90],
+  },
+  // The Sectors nav item points at /sectors, which has no page of its own —
+  // the project index is where every sector is browsable, via its Category
+  // filter. A redirect keeps the URL meaningful without inventing a page.
+  async redirects() {
+    return [{ source: '/sectors', destination: '/projects', permanent: false }]
   },
   async headers() {
     return [

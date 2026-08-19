@@ -144,7 +144,7 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
-  { href: '/sectors/hospitality', label: 'Sectors' },
+  { href: '/sectors', label: 'Sectors' },
   { href: '/projects', label: 'Projects' },
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },

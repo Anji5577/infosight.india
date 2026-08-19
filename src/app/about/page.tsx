@@ -12,7 +12,7 @@ import {
   trackRecord,
 } from '@content/site'
 import { Media } from '@/components/Media'
-import { SheetRef } from '@/components/SheetRef'
+import { SheetRef, sheetFor } from '@/components/SheetRef'
 import { orderedServices, sectorTable, serviceTitle } from '@/lib/content'
 import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
@@ -177,7 +177,7 @@ export default function AboutPage() {
       <section className="band-alt section-sm">
         <div className="shell">
           <div className="mb-12 flex items-start justify-between pt-3">
-            <SheetRef sheet={2} section="SEC. 02" />
+            <SheetRef sheet={sheetFor('/about')!} section="SEC. 02" />
             <span className="sheet-ref">Sectors</span>
           </div>
 

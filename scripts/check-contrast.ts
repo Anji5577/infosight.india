@@ -118,7 +118,7 @@ for (const [themeName, tokens] of [
    what actually catches a scrim that has drifted off its text. */
 console.log('\n▸ photograph scrim (worst case = a pure-white frame)')
 {
-  const SCRIM_FLOOR = 0.62 // mirrored from --scrim-floor in globals.css
+  const SCRIM_FLOOR = 0.68 // mirrored from --scrim-floor in globals.css
   const SCRIM_INK: RGB = [12, 10, 8] // mirrored from --scrim-ink
   const INK = '#faf8f5' // --text-inverse, the type over every hero
 

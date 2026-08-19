@@ -47,7 +47,15 @@ export function ProjectCard({
       <Link href={`/projects/${project.slug}`} className="block" prefetch={false}>
         {media ? (
           <Masked className={`frame frame-hover ${RATIO_CLASS[ratio]}`}>
-            <Media asset={project.image} alt={projectAlt(project)} sizes={sizes} priority={priority} />
+            {/* Project renders are the work itself; 62 leaves visible artefacts
+                in a large architectural image. */}
+            <Media
+              asset={project.image}
+              alt={projectAlt(project)}
+              sizes={sizes}
+              priority={priority}
+              quality={82}
+            />
           </Masked>
         ) : null}
 
