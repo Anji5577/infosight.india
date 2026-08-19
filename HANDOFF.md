@@ -1,4 +1,4 @@
-# HANDOFF.md — state as of 2026-08-19
+# HANDOFF.md — state as of 2026-08-19 (v3 session, section A complete)
 
 ## ⬛ v1.0 — the approved baseline, and how to get back to it
 
@@ -86,10 +86,10 @@ All measured on the current build, not assumed:
 | Lighthouse A / SEO | **100 / 100** |
 | Lighthouse BP | 100, except **96 on `/` and `/projects`** — the 10–11px metadata register trips the `font-size` audit. A design decision, not a bug; see the note under "Blocked on the client" |
 | Lighthouse Performance | 83–94 |
-| LCP | 3.0–4.4s — **known accepted miss**, see `AGENT.md`. Rose ~0.14s when hero and card imagery went to q=82 |
+| LCP | 3.0–4.4s — **known accepted miss**, see `AGENT.md`. `/contact` 3.01 · `/services/acoustics` 3.39–3.55 · `/projects` 4.36. **`/` is bimodal at 2.93s or 4.36s** between runs, depending on which of the eight hero photographs wins the LCP race — a single Lighthouse run of the home page is not evidence of anything |
 
-**Page heights @1440:** home 8394 · about 4994 · services 2035 · projects 7499 ·
-careers 2650 · contact 2512.
+**Page heights @1440:** home 8370 · about 5192 · services 2031 · projects 7410 ·
+careers 2643 · contact 2488.
 
 ## Shipped since v1.0
 
@@ -107,8 +107,43 @@ for how to return to it. Since then:
   ink `#16150f`, lacquer accent `#8c1d22` everywhere but the wordmark, which
   stays `#ED1C24`. Secondary/tertiary text and every rule are ink at alpha.
   CTA band on ink with a 2px lacquer top rule and a hairline outline button.
+- **PASS 5, remaining defaults.** The `/contact` office plate was a full-colour
+  OSM raster — **42.08% chromatic**, now **0.037%**. It is not filtered but
+  re-drawn: pixels are classified on blue-leading-red and painted with the
+  paper tokens, so OSM's palette AND its several hundred place labels in six
+  scripts both go, leaving the Gulf–India coastline and three lacquer marks.
+  `::selection` is ink on paper, inverted under `.on-dark`. Focus ring 1px
+  lacquer at offset 3, and **never removed** — five form controls were setting
+  `outline-none`. Scrollbar is a paper track and an ink thumb. Sector country
+  lists closed.
+- **PASS 6, space.** One relationship, one value. label→value ran at nine
+  different gaps (4/8/12/16/20/24/32/36/40px) and heading→subhead at five
+  (0/6/12/20/32px); both are **12px** across 32 call sites. About's margin
+  column opened from 40px to **96px** between its two unrelated groups. The
+  brief's 160/200px section padding was deliberately NOT applied.
+- **PASS 7, motion.** Rise 20px/22px → **8px**; reveal 720ms → **600ms**;
+  stagger 70/80/85/90 → **80ms** everywhere; the line mask dropped a redundant
+  second timeline (it ran opacity at 600ms under a transform at 900ms); `.btn`
+  moved off its hard-coded 240ms quint, so `--ease-out-quint` now appears
+  exactly once, in the page-enter keyframe, as globals.css always claimed.
+  Counters verified already correct and left alone.
+- **PASS 8, one table language.** `.spec-table`'s own column heads were Inter
+  on a site whose every other label is mono — fixed first, since the reference
+  has to be right before anything copies it. Its rules are now `.ruled` /
+  `.ruled-row` / `.ruled-row-lg`. **Four** lists were drawing a rule above
+  every row and none below the last; all four are closed. The careers cards
+  became a ruled schedule on the reference's grid, the projects filter row went
+  from three-selects-plus-an-orphan to four controls on one row, and the
+  offices list took the reference's accent ordinal column.
 
 ## Traps that keep recurring in this codebase
+
+0. **Next's optimized-image cache survives a rebuild.** `public/media/*` was
+   correct on disk and `/_next/image` kept serving the previous bytes through
+   `npm run build:audit`. `rm -rf .next-audit/cache/images` before believing a
+   screenshot of any image you just regenerated — and measure the OPTIMIZED
+   output, not the source file.
+
 
 1. **Unlayered CSS beats `@layer utilities`, not just `@layer base`.** A bare class that sets
    `position` defeats Tailwind's `absolute` and collapses a full-bleed layer to zero height.
@@ -126,40 +161,67 @@ for how to return to it. Since then:
 5. **`check-contrast.ts` mirrors the tokens by hand.** Change a colour in `globals.css` and not
    there and it validates the old palette while reporting green. Alpha tokens are mirrored as
    their worst-case composite over `--paper-03`.
-6. **Full-page screenshots are unreliable for `position: fixed` elements.** The header and the
+6. **Two mechanisms for one scrollbar cancel each other.** `scrollbar-color`
+   inherits, so setting it on `html` reaches every scroller — and a scroller
+   with a non-auto `scrollbar-color` makes Chromium ignore its
+   `::-webkit-scrollbar` pseudo-elements entirely. The webkit block sits behind
+   `@supports not (scrollbar-width: thin)` so exactly one is live per engine.
+   Note also that macOS overlay scrollbars reserve no layout width, so the
+   gutter cannot be measured on this machine at all.
+7. **Tailwind's `transition-colors` includes `outline-color`.** Any focus ring
+   on an element carrying it animates from `currentcolor` — the ring appears
+   near-black and crossfades to the accent over 300ms. A focus indicator must
+   not be on a timeline; name the colours you actually transition.
+8. **An inline-block's baseline is its LAST line box.** A `<button>` inside a
+   heading is inline-block by default, so in a `items-baseline` grid row a
+   wrapped title reports its second line and every sibling cell drops to match.
+   `block` on the button fixes it.
+9. **Full-page screenshots are unreliable for `position: fixed` elements.** The header and the
    grain overlay render only in the first viewport, so a `shot-full.mjs` crop can show a stale
    header long after the change landed. Verify fixed chrome by reading computed style instead.
 
 ## Next up, in order
 
-The v3 brief ran to eight passes. PASS 0 and PASS 1 shipped. The rest splits
-three ways, and the split matters more than the list.
+The v3 brief ran to eight passes. **PASS 0, 1, 5, 6, 7 and 8 have shipped —
+section A is complete.** What is left splits three ways, and the split matters
+more than the list.
 
 ### A. Genuinely open — no conflict, ready to build
 
-1. **PASS 5, remaining defaults.** The `/contact` map plate is still an OSM
-   raster carrying OSM's blue and green into the palette — re-export monochrome
-   (CARTO Positron, or Mapbox desaturated) and recolour the markers `--accent`.
-   Custom scrollbar. `::selection` as ink-on-paper. Focus ring at 1px lacquer,
-   offset 3. Sector country lists still carry underlines that read as broken
-   links.
-2. **PASS 6, space.** The 8px scale, and the rule that matters: tighten
-   label→value and heading→subhead to 12px while opening group→group to 96px+.
-   **Do not** apply the brief's 160/200px section padding — see C below.
-3. **PASS 7, motion.** Line-mask reveal on display headings only; everything
-   else opacity + 8px translate, once. Counters ease-out 1400ms. The curve and
-   the duration scale are already unified — verify before changing anything.
-4. **PASS 8, one table language.** The About sector table is the reference:
-   hairline dividers, mono column heads, tabular figures, generous row height.
-   The careers cards, the projects filter row and the offices list adopt it.
+Everything on the original list has shipped. What follows was found while
+doing it, and each is a decision rather than a defect — hence "ask first".
+
+1. **Display headings arrive two different ways.** Of 19 display headings, 8
+   use the `SplitLines` line mask and 11 do not, so `.display-lg` on /services
+   fades while the identical step on /about is set line by line. Converting the
+   eleven is a coverage decision, not a bug fix: three of them sit over
+   photography and are covered by `check-hero-contrast`, and `SplitLines` is a
+   client component, so it adds JS to routes that currently ship none. Worth
+   doing; worth being asked about first.
+
+2. **`.eyebrow` and `.meta` are two registers a millimetre apart.** 10px/0.2em
+   against 11px/0.14em, both mono, uppercase, muted, tabular. Form labels and
+   filter labels use one; table column heads and metadata rows use the other.
+   Collapsing them is the PASS 8 brief's "mono labels: this and only this", but
+   it interacts with the Lighthouse note in D — see it before deciding.
 
 ### B. Blocked on a decision
 
-5. **The 500 / 73 contradiction (PASS 0.3).** `stats.ts` publishes "Projects
+3. **The 500 / 73 contradiction (PASS 0.3).** `stats.ts` publishes "Projects
    Delivered: 500" while the record holds 73 and the site says "73 projects ·
    11 countries" on the same visit. Both figures are the client's. A footnote
-   will not fix it. **The client was going to check.** Nothing else in PASS 0
-   is outstanding.
+   will not fix it. **The client was going to check.**
+
+4. **"A portfolio built across four continents" is wrong, and still live.**
+   `src/app/projects/page.tsx:48`. Counted from the project records, the 11
+   countries are United Arab Emirates, Saudi Arabia, Oman, India, Kuwait, Iraq,
+   Qatar and Bahrain in Asia, and Ghana, Tanzania and Egypt in Africa — **two
+   continents**, and the page's own subhead two lines below says "eleven
+   countries and six sectors". This is PASS 0.4 of the v3 brief, which the
+   brief exempts from the copy freeze as a defect rather than a copy change; it
+   was not carried out in the PASS 0 commit. It is one string and the fix is
+   obvious, but it is a factual claim on a public page, so it is listed here
+   rather than changed unasked.
 
 ### C. Conflicts — do NOT implement without the client saying so explicitly
 
@@ -167,33 +229,33 @@ Each of these reverses a decision the client or the site owner made, in their
 own words, in the last few sessions. They are listed so the next session does
 not quietly re-litigate them.
 
-6. **PASS 2, the imagery grade.** `saturate(0.86)` plus an ink multiply is
+5. **PASS 2, the imagery grade.** `saturate(0.86)` plus an ink multiply is
    desaturation, and the portrait duotone is the same thing. The client rejected
    this explicitly — see "The one thing you must not undo" above.
-7. **PASS 3, kill the marquee.** The client asked for the scrolling client
+6. **PASS 3, kill the marquee.** The client asked for the scrolling client
    strip. The `--ink` silhouette treatment is also not possible: the logos are
    opaque rasters with baked-in white boxes, not vectors, and they are seven
    other companies' trademarks.
-8. **PASS 4, replace the body sans.** A third family breaks "two families plus
+7. **PASS 4, replace the body sans.** A third family breaks "two families plus
    a data mono, no new font downloads."
-9. **PASS 8's index rail.** `SheetMarker` was removed at the client's request.
+8. **PASS 8's index rail.** `SheetMarker` was removed at the client's request.
    The numbering already persists via `SheetRef` per section and `FooterSheet`
    in the footer bar.
-10. **PASS 5's stat glyphs** (client asked to keep) and **filter pills** (they
+9. **PASS 5's stat glyphs** (client asked to keep) and **filter pills** (they
     are selects now, not pills). **PASS 6's 160/200px padding** contradicts the
     standing instruction to keep sections compact so visitors reach services and
     projects without scrolling past filler.
 
 ### D. Older items still true
 
-11. **The 10–11px metadata register vs Lighthouse.** `/` and `/projects` score
+10. **The 10–11px metadata register vs Lighthouse.** `/` and `/projects` score
     96 BP because >40% of their text is under 12px. Folding `.meta` into
     `.micro` makes it worse; only taking both to 12px helps, and that changes
     the plotter register the direction is built on. Asked and declined twice.
-12. **`/services/[slug]`** could take the featured-project treatment the sector
+11. **`/services/[slug]`** could take the featured-project treatment the sector
     pages have.
-13. **Row-hover imagery** on the About sector table, never built.
-14. **The mobile home hero keeps ~29% of its source width** at 390px. A
+12. **Row-hover imagery** on the About sector table, never built.
+13. **The mobile home hero keeps ~29% of its source width** at 390px. A
     per-slide `object-position` would fix the crop; capping the hero height
     would not, as full-bleed is the client's requirement.
 
