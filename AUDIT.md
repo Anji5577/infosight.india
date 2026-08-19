@@ -2355,3 +2355,69 @@ and that is the client's call, not a display decision.
 
 Gates: axe, contrast, hero-contrast (128), overflow, motion, crimson, images,
 explorer — all green.
+
+# 2026-08-19 (v3) — PASS 1, colour
+
+The drafting-vellum palette and the lacquer accent, with two corrections where
+the brief's own values fail WCAG.
+
+| Token | Was | Now |
+| --- | --- | --- |
+| `--ink` | — | `#16150f` (new; `--text-primary` aliases it) |
+| `--paper-01` | `#fcfbfa` | `#f0eee8` |
+| `--paper-02` | `#f5f4f2` | `#e7e4dc` |
+| `--paper-03` | `#eeecea` | `#dedbd2` |
+| `--vellum` | `#e4e4dc` | `#d3d0c6` |
+| `--text-secondary` | `#4a4a50` | `rgb(22 21 15 / 0.66)` |
+| `--text-muted` | `#64646c` | `rgb(22 21 15 / 0.62)` |
+| `--rule` | `var(--vellum)` | `rgb(22 21 15 / 0.12)` |
+| `--rule-mid` | `#d6cec0` | `rgb(22 21 15 / 0.2)` |
+| `--rule-strong` | `#8f8778` | `rgb(22 21 15 / 0.48)` |
+| `--accent` | `#d4171e` | `#8c1d22` |
+| `--accent-solid` | `#e81b23` | `#8c1d22` |
+| `--accent-hover` | `#a81219` | `#6f171b` |
+| `--color-crimson` | `#d4171e` | `#8c1d22` |
+| theme-color | `#fcfbfa` | `#f0eee8` |
+
+**The wordmark stays `#ED1C24`.** It is the client's asset and the one place
+the saturated red survives, exactly as the brief specifies.
+
+### Two of the brief's values fail and were changed
+
+- **`--text-3` at `rgba(22,21,15,0.42)` measures 2.66:1** composited on
+  `--paper-01` and **2.56:1** on `--paper-03`. The brief assigns it to "every
+  index mark, eyebrow and metadata row" — 10–11px text, which needs 4.5:1.
+  Shipped at **0.62**, the lowest alpha that clears 4.5 on the deepest paper
+  (4.55:1 there, 4.87:1 on the base).
+- **`--rule-strong` at 0.42 measures 2.79:1** on `--paper-02` and 2.56:1 on
+  `--paper-03`, under the 3:1 a UI boundary needs. Shipped at **0.48**.
+
+Everything else improved: the lacquer reads **7.82:1** on the base paper against
+the old red's 4.52:1, and ink is 15.76:1.
+
+### The CTA band
+
+Now `--ink` with a **2px lacquer rule on its top edge** and a hairline white
+outline button — `.on-dark` already flips `--rule-strong` to a white alpha, so
+`btn-ghost` renders as the outline the brief asks for. White on ink is 18.29:1.
+Padding was already cut 40% in an earlier pass; the band measures 279px.
+
+The rule names `--color-crimson` directly rather than `--accent`, because
+`.on-dark` lifts `--accent` to a salmon for legibility on espresso and would
+have rendered the rule in the wrong colour.
+
+**Note:** lacquer on ink is 2.02:1. As a 2px decorative rule that reads as a
+quiet edge, which is the intent — but it is not a legibility-grade separation
+and should not be reused for anything that must be seen.
+
+### Accent coverage
+
+Measured after the swap: **0.04–0.35% scattered, no flooded band on any route** —
+comfortably under the brief's 4% ceiling. The gate still detects lacquer
+(`r−g=111`, `r−b=106` clears its threshold), so the measurement stays honest.
+
+**Cost:** `/projects` Performance 86 → 83, LCP 3.99 → 4.36s, from PASS 0's
+q=82 on project cards.
+
+Gates: axe, contrast, hero-contrast (128), overflow, motion, crimson, images,
+explorer — all green.

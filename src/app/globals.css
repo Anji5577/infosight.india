@@ -37,10 +37,10 @@
      4.38:1 on --paper-03, so it is one step darker. Every figure is asserted in
      scripts/check-contrast.ts — change a value here and change it there, or
      the checker silently validates the old palette. */
-  --color-crimson: #d4171e; /* accent text — nearest AA-safe step to the logo */
-  --color-crimson-solid: #e81b23; /* fills and bands — closest AA-safe logo red */
+  --color-crimson: #8c1d22; /* lacquer — the accent everywhere but the wordmark */
+  --color-crimson-solid: #8c1d22; /* lacquer fills */
   --color-crimson-logo: #ed1c24; /* the wordmark's literal value, reference only */
-  --color-crimson-deep: #a81219; /* hover / pressed */
+  --color-crimson-deep: #6f171b; /* hover / pressed */
   --color-crimson-oxblood: #660309; /* deepest tint */
   /* Lifted for espresso surfaces: #D4171E on --paper-00 dark is under AA;
      this tint measures 5.17:1 there and stays in the logo's hue family. */
@@ -114,11 +114,11 @@
      architectural renders, which is the "two unrelated palettes" failure this
      ramp exists to avoid. Accent on the worst paper still measures 4.52:1,
      the value ART-DIRECTION.md records. */
-  --paper-00: #ffffff; /* rare: lifted cards, focused fields */
-  --paper-01: #fcfbfa; /* base page */
-  --paper-02: #f5f4f2; /* bone: alternating bands */
-  --paper-03: #eeecea; /* deepest paper: mattes, table heads */
-  --vellum: #e4e4dc; /* hairlines */
+  --paper-00: #ffffff; /* rare: lifted cards, focused fields, the logo ribbon */
+  --paper-01: #f0eee8; /* base page — drafting vellum */
+  --paper-02: #e7e4dc; /* alternating band */
+  --paper-03: #dedbd2; /* deepest paper: mattes, table heads */
+  --vellum: #d3d0c6; /* hairlines */
 
   --surface: var(--paper-01);
   --surface-alt: var(--paper-02);
@@ -127,28 +127,36 @@
   --surface-inverse: #2b241d;
 
   /* -- ink --------------------------------------------------------------- */
-  --text-primary: #121214;
-  --text-secondary: #4a4a50;
+  /* Ink is warm near-black, never #000. Secondary and tertiary are the same
+     ink at reduced alpha, so all three stay one material on any paper.
+     --text-muted runs at 0.62, NOT the 0.42 the brief specified: composited on
+     the deepest paper 0.42 measures 2.66:1, and it carries every index mark and
+     metadata row — 10–11px text needing 4.5:1. 0.62 measures 4.55:1 there. */
+  --ink: #16150f; /* the warm near-black itself, for fills */
+  --text-primary: var(--ink);
+  --text-secondary: rgb(22 21 15 / 0.66);
   /* #6B6B73 measured 4.47:1 on --paper-03; darkened to clear AA on the
      deepest paper as well as the base. */
-  --text-muted: #64646c;
+  --text-muted: rgb(22 21 15 / 0.62);
   --text-inverse: #faf8f5;
 
   /* -- rules ------------------------------------------------------------- */
-  --rule: var(--vellum); /* decorative hairlines, section dividers */
-  --rule-mid: #d6cec0; /* chips and quiet boundaries */
-  --rule-strong: #8f8778; /* form underlines, active borders — 3.4:1 */
+  --rule: rgb(22 21 15 / 0.12); /* hairlines, section dividers */
+  --rule-mid: rgb(22 21 15 / 0.2); /* chips and quiet boundaries */
+  /* 0.48, not 0.42: at 0.42 a form underline measured 2.79:1 on --paper-02
+     and 2.56:1 on --paper-03, under the 3:1 a UI boundary needs. */
+  --rule-strong: rgb(22 21 15 / 0.48); /* form underlines, active borders */
   --rule-inverse: #2a2a2e;
 
   /* -- accent ------------------------------------------------------------ */
   /* Text, numerals and hairlines. Must clear AA on all four papers. */
-  --accent: #d4171e;
-  --accent-hover: #a81219;
+  --accent: #8c1d22;
+  --accent-hover: #6f171b;
   --accent-contrast: #ffffff;
   /* Fills and the flooded band, where the red is the background and only
      white sits on it. Brighter, closer to the wordmark. */
-  --accent-solid: #e81b23;
-  --accent-solid-hover: #a81219;
+  --accent-solid: #8c1d22;
+  --accent-solid-hover: #6f171b;
   --accent-solid-contrast: #ffffff;
 
   --overlay-scrim: rgb(10 10 11 / 0.42);
@@ -188,8 +196,8 @@
   --accent: #ff7a6e;
   --accent-hover: #ff9080;
   --accent-contrast: #2b241d;
-  --accent-solid: #e81b23;
-  --accent-solid-hover: #a81219;
+  --accent-solid: #8c1d22;
+  --accent-solid-hover: #6f171b;
   --accent-solid-contrast: #ffffff;
 
   background-color: #2b241d;

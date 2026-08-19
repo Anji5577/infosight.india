@@ -36,17 +36,21 @@ function ratio(a: string, b: string): number {
 
 /* ---- tokens, mirrored from globals.css ---------------------------------- */
 
+/* --text-secondary, --text-muted and --rule-strong are ink at reduced alpha in
+   globals.css. They are mirrored here as their WORST-CASE composite — over
+   --paper-03, the deepest paper — so this file still compares plain hex and the
+   figure it reports is the one that has to hold. */
 const LIGHT = {
   'paper-00': '#ffffff',
-  'paper-01': '#fcfbfa',
-  'paper-02': '#f5f4f2',
-  'paper-03': '#eeecea',
-  'text-primary': '#121214',
-  'text-secondary': '#4a4a50',
-  'text-muted': '#64646c',
-  accent: '#d4171e',
-  'accent-solid': '#e81b23',
-  'rule-strong': '#8f8778',
+  'paper-01': '#f0eee8',
+  'paper-02': '#e7e4dc',
+  'paper-03': '#dedbd2',
+  'text-primary': '#16150f',
+  'text-secondary': '#5a5851',
+  'text-muted': '#626059',
+  accent: '#8c1d22',
+  'accent-solid': '#8c1d22',
+  'rule-strong': '#7e7c74',
 }
 
 /**

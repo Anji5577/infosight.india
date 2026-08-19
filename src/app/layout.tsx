@@ -47,7 +47,7 @@ export const metadata: Metadata = {
  * visitor's OS setting — the site does not follow `prefers-color-scheme`.
  */
 export const viewport: Viewport = {
-  themeColor: '#fcfbfa',
+  themeColor: '#f0eee8',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

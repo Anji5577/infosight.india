@@ -3,7 +3,7 @@ import { Seq, Sequence } from './motion/Sequence'
 import { SplitLines } from './motion/SplitLines'
 
 /**
- * The closing ask. One per page, the only crimson flood on it.
+ * The closing ask. One per page, on ink.
  *
  * Extracted from the home page because it was the *only* page that had one.
  * Measured before the change: `/services/[slug]` (6,017px) and `/about`
@@ -17,12 +17,19 @@ import { SplitLines } from './motion/SplitLines'
  */
 export function ContactCTA() {
   return (
-    /* No flooded field. The band was --accent-solid across all seven routes and
-       read as a billboard; at the client's instruction the section is quiet
-       paper now and the 120px line carries it alone. The page ends paper →
-       paper, which is what ART-DIRECTION.md wanted the red band to achieve by
-       sitting above a light footer. */
-    <Sequence as="section" className="band-alt border-t" style={{ borderColor: 'var(--rule)' }} step={80}>
+    /* The closing band, on ink.
+       It was a saturated crimson field on all seven routes, then quiet paper
+       when the client asked for no red there. Neither closed the page: the red
+       shouted before the type was read, and paper let it disappear into the
+       footer. Ink is the third option — the band reads as a closing statement,
+       the serif sits on it at 18.29:1, and the only accent is a 2px lacquer
+       rule on the top edge marking where the sheet ends. */
+    <Sequence
+      as="section"
+      className="on-dark"
+      style={{ backgroundColor: 'var(--ink)', borderTop: '2px solid var(--color-crimson)' }}
+      step={80}
+    >
       <div className="shell cta-band flex flex-col items-center text-center">
         <Seq i={0} as="p" className="micro">
           Next project
