@@ -226,10 +226,17 @@ export function ProjectsExplorer({
         id="project-filters"
         className={`shell flex-col gap-5 pt-5 pb-5 md:flex md:pt-0 ${filtersOpen ? 'flex' : 'hidden'}`}
       >
-        {/* Three selects on one row. As chip rails these three groups ran 218px
-            tall and pushed the first project card past the fold on a 900px
-            viewport. */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        {/* Four controls on one row, not three plus an orphan. Search sat on
+            its own line under the three selects with two thirds of the width
+            empty beside it, so the block read as a 3-column table with a
+            stray field beneath it. On one row the four labels form a single
+            head rule and the four fields a single row of cells — which is the
+            sector table's head, and the reason this row is in the list of
+            components that adopt it.
+
+            As chip rails these groups ran 218px tall and pushed the first
+            project card past the fold on a 900px viewport. */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
           <FilterSelect
             id="filter-category"
             label="Category"
@@ -255,7 +262,6 @@ export function ProjectsExplorer({
             value={region}
             onChange={setRegion}
           />
-        </div>
 
         {/* Label above the control, matching the three selects. It sat beside
             the field on a 7rem margin grid, which read as a fourth, different
@@ -264,7 +270,7 @@ export function ProjectsExplorer({
           <label htmlFor="project-search" className="eyebrow mb-3">
             Search
           </label>
-          <div className="relative max-w-md">
+          <div className="relative">
             <input
               id="project-search"
               type="search"
@@ -288,6 +294,7 @@ export function ProjectsExplorer({
               </button>
             ) : null}
           </div>
+        </div>
         </div>
       </div>
 

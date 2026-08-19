@@ -80,28 +80,23 @@ export default function ContactPage() {
           <div className="lg:col-span-4 lg:col-start-9">
             <Reveal delay={60}>
               <p className="eyebrow">Offices</p>
-              <ul className="mt-3 flex flex-col">
-                {offices.map((office) => (
-                  /* border-b on the last item instead of a trailing empty <li>.
-                     An <li> with no content is a list item announced with
-                     nothing in it. */
-                  <li
-                    key={office.region}
-                    className="border-t py-7 last:border-b"
-                    style={{ borderColor: 'var(--rule)' }}
-                  >
-                    <h2 className="display-sm flex items-start gap-2.5">
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 384 512"
-                        fill="currentColor"
-                        className="mt-[0.5rem] shrink-0"
-                        style={{ color: 'var(--accent)' }}
-                        aria-hidden
-                      >
-                        <path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z" />
-                      </svg>
+              {/* The sector table's language: --rule-strong across the top,
+                  --rule between rows and under the last one, a constant row
+                  height, and the reference's own first column — an ordinal in
+                  the accent, tabular.
+
+                  The ordinal replaces a map pin repeated three times. Three
+                  identical glyphs carry no information beyond "this is a
+                  place", which the heading already said; an ordinal says which
+                  of how many, which is what the # column does on /about. It
+                  also puts the accent on something countable. */}
+              <ol className="ruled mt-3">
+                {offices.map((office, i) => (
+                  <li key={office.region} className="ruled-row-lg">
+                    <h2 className="display-sm flex items-baseline gap-3">
+                      <span className="meta data-face" style={{ color: 'var(--accent)' }}>
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                       {office.region}
                     </h2>
                     <address className="mt-3 not-italic" style={{ color: 'var(--text-secondary)' }}>
@@ -132,7 +127,7 @@ export default function ContactPage() {
                     </a>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </Reveal>
           </div>
         </div>

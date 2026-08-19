@@ -139,20 +139,13 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
             <div className="lg:col-span-4">
               <Reveal>
                 <p className="eyebrow">Delivered in this sector</p>
-                {/* One hairline around the block, not one under every row.
-                    A rule under each of ten short labels, stopping at a fixed
-                    width short of the column, is the exact shape of an
-                    underlined anchor — the list read as ten broken links. The
-                    rules were also unclosed: the last country had nothing
-                    beneath it, so the schedule ended mid-air. Bounding the
-                    whole list instead keeps the separation the block needs
-                    from the void around it and takes the link reading away. */}
-                <ul
-                  className="mt-3 hidden border-y py-1 lg:block"
-                  style={{ borderColor: 'var(--rule)' }}
-                >
+                {/* The shared ruled block. A rule under each of ten short
+                    labels, stopping short of the column, was the exact shape
+                    of an underlined anchor — the list read as ten broken
+                    links — and it was unclosed at the foot. */}
+                <ul className="ruled mt-3 hidden lg:block">
                   {sector.countries.map((country) => (
-                    <li key={country} className="margin-label py-2">
+                    <li key={country} className="margin-label ruled-row">
                       {country}
                     </li>
                   ))}

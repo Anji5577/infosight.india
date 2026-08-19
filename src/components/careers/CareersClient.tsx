@@ -38,12 +38,13 @@ export function CareersClient({ roles }: { roles: Career[] }) {
               Tell us which role fits and attach a CV. We read every application.
             </p>
 
-            <ol className="mt-10 hidden lg:block">
+            {/* .ruled — the same closed block as every other schedule on the
+                site. It drew a rule above each row and none below the last. */}
+            <ol className="ruled mt-10 hidden lg:block">
               {roles.map((role, i) => (
                 <li
                   key={role.id}
-                  className="margin-label flex items-baseline gap-3 border-t py-2"
-                  style={{ borderColor: 'var(--rule)' }}
+                  className="margin-label ruled-row flex items-baseline gap-3"
                 >
                   <span style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span>
                   <span>{role.post}</span>

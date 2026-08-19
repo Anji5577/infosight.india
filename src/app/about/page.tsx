@@ -142,12 +142,15 @@ export default function AboutPage() {
                   below are two unrelated groups, and 40px sat them closer
                   together than the label→value pairs inside each of them were
                   spaced apart — the exact inversion this pass exists to fix. */}
-              <ol className="mt-24 hidden lg:block">
+              {/* .ruled: closed at both ends. It drew a rule above each of
+                  eight rows and none below the last, so the schedule ended in
+                  mid-air and every rule read as an underline belonging to the
+                  row above it. */}
+              <ol className="ruled mt-24 hidden lg:block">
                 {orderedServices.map((service, i) => (
                   <li
                     key={service.slug}
-                    className="margin-label flex items-baseline gap-3 border-t py-2"
-                    style={{ borderColor: 'var(--rule)' }}
+                    className="margin-label ruled-row flex items-baseline gap-3"
                   >
                     <span style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span>
                     <span>{serviceTitle(service)}</span>

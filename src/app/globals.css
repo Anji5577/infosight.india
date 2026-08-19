@@ -1159,15 +1159,66 @@ html {
   vertical-align: top;
 }
 
+/* Column heads are the .meta register, not Inter.
+   This was the reference standard's own defect: every other label on the site
+   — eyebrows, index marks, metadata rows — is set in the system monospace,
+   and the one component the rest are told to copy set its heads in Inter at
+   weight 500. Side by side in a single row, "REPRESENTATIVE PROJECT" in Inter
+   and "UNITED ARAB EMIRATES" in mono one line below do not read as the same
+   system. The values below are .meta exactly. */
 .spec-table thead th {
   border-top: 0;
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
   font-size: 0.6875rem;
   font-weight: 500;
+  line-height: 1.65;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+}
+
+/* ============================================================================
+   ONE TABLE LANGUAGE
+
+   `.spec-table` — the sector schedule on /about — is the reference standard,
+   and these three classes are its rules extracted so a list can adopt them
+   without being a <table>. Four properties carry the whole language:
+
+     1. a hairline BETWEEN rows, and the block closed at both ends
+     2. mono column heads (.meta), separated by the stronger rule
+     3. tabular figures on every number (.data-face / .numeral)
+     4. a generous, constant row height
+
+   Rule 1 is the one that keeps going wrong. Three lists on this site drew a
+   rule above every row and none below the last, so the schedule ended in
+   mid-air and each rule read as an underline attached to the row above it —
+   which is precisely the shape of an anchor, and precisely why the sector
+   country lists were reported as looking like broken links.
+
+   `--rule-strong` on top and `--rule` between and below: the head rule is the
+   one that says a table starts here, and the row rules are quieter than it. */
+.ruled {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ruled > * + * {
+  border-top: 1px solid var(--rule);
+}
+
+/* 18px, the reference row. Constant down the block — a row that grows with
+   its content is a card, not a table row. */
+.ruled-row {
+  padding-block: 1.125rem;
+}
+
+/* 28px, for rows that carry a block rather than a line — an address, or a
+   disclosure. Still constant within its own list. */
+.ruled-row-lg {
+  padding-block: 1.75rem;
 }
 
 /* Hero scrim: a strong band at the top so the fixed header always clears
