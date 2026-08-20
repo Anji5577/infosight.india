@@ -216,9 +216,6 @@ export default function AboutPage() {
                     <th scope="col">Representative project</th>
                     <th scope="col">Location</th>
                     <th scope="col">Scope</th>
-                    <th scope="col" className="text-right">
-                      Projects
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -243,7 +240,6 @@ export default function AboutPage() {
                       <td className="data-face text-[0.6875rem]" style={{ color: 'var(--text-muted)' }}>
                         {row.project.scope_of_work}
                       </td>
-                      <td className="data-face text-right text-[0.9375rem]">{row.count}</td>
                     </tr>
                   ))}
                 </tbody>

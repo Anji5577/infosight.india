@@ -1,5 +1,6 @@
 'use client'
 
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -7,6 +8,9 @@ import { nav } from '@content/site'
 import { Logo } from './Logo'
 import { Media } from './Media'
 import type { MediaAsset } from '@content/types'
+
+/** The dropdown panel's fixed width — 19rem, matching the old anchored menu. */
+const PANEL_W = 304
 
 export type ServiceLink = {
   slug: string
@@ -40,6 +44,19 @@ export function Header({
   const [mega, setMega] = useState<Mega>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  /* Motion-navigation-menu behaviours, adapted from 21st.dev's component of
+     that name (unlumen/motion-navigation-menu) onto this header's own tokens:
+     a layout-animated pill that morphs between hovered items, one shared
+     dropdown container that springs to whichever trigger opened it, and
+     direction-aware content slides when switching between the two menus. */
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [megaX, setMegaX] = useState(0)
+  const prevMega = useRef<Mega>(null)
+  const reduceMotion = useReducedMotion()
+  const spring = reduceMotion
+    ? { duration: 0 }
+    : ({ type: 'spring', stiffness: 350, damping: 32 } as const)
 
   /**
    * Dismissal of the desktop mega-menu on scroll.
@@ -84,9 +101,17 @@ export function Header({
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const openMega = useCallback((panel: Exclude<Mega, null>) => {
+  const openMega = useCallback((panel: Exclude<Mega, null>, trigger?: HTMLElement | null) => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
-    setMega(panel)
+    if (trigger) {
+      const rect = trigger.getBoundingClientRect()
+      const x = rect.left + rect.width / 2 - PANEL_W / 2
+      setMegaX(Math.max(16, Math.min(x, window.innerWidth - PANEL_W - 16)))
+    }
+    setMega((current) => {
+      prevMega.current = current
+      return panel
+    })
   }, [])
 
   // Small grace period so the pointer can cross the gap into the panel.
@@ -147,64 +172,29 @@ export function Header({
                 <div
                   key={item.href}
                   className="relative"
-                  onMouseEnter={panel ? () => openMega(panel) : undefined}
-                  onMouseLeave={panel ? scheduleClose : undefined}
+                  onMouseEnter={(e) => {
+                    setHovered(item.href)
+                    if (panel) openMega(panel, e.currentTarget)
+                  }}
+                  onMouseLeave={() => {
+                    setHovered((h) => (h === item.href ? null : h))
+                    if (panel) scheduleClose()
+                  }}
                 >
-                  {/* --------------------------------------- nav menus ---
-                      One anchored dropdown, same geometry and same animation
-                      for both: Services lists the eight disciplines in the
-                      short names the project records use ("Acoustics", "SRA",
-                      "AV"); Projects lists the six sectors. Both replaced
-                      full-width editorial mega-bars — at the client's request
-                      a menu is a menu. */}
-                  {panel ? (
-                    <div
-                      className="absolute top-full left-1/2 hidden w-[19rem] -translate-x-1/2 overflow-hidden lg:block"
-                      style={{
-                        maxHeight: mega === panel ? 520 : 0,
-                        transition: 'max-height var(--dur-reveal) var(--ease-out-expo)',
-                        backgroundColor: 'var(--surface)',
-                        border: mega === panel ? '1px solid var(--rule)' : '1px solid transparent',
-                        color: 'var(--text-primary)',
-                      }}
-                      aria-hidden={mega !== panel}
-                    >
-                      <ul className="py-2">
-                        {(panel === 'services'
-                          ? services.map((x) => ({
-                              key: x.slug,
-                              href: `/services/${x.slug}`,
-                              label: x.short ?? x.title,
-                            }))
-                          : sectors.map((x) => ({
-                              key: x.slug,
-                              href: `/sectors/${x.slug}`,
-                              label: x.label,
-                            }))
-                        ).map((entry) => (
-                          <li key={entry.key}>
-                            <Link
-                              href={entry.href}
-                              prefetch={false}
-                              tabIndex={mega === panel ? 0 : -1}
-                              className="block px-6 py-3 text-[0.8125rem] font-medium tracking-[0.06em] uppercase transition-colors hover:text-[var(--accent)]"
-                            >
-                              {entry.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
                     aria-expanded={panel ? mega === panel : undefined}
-                    onFocus={panel ? () => openMega(panel) : undefined}
+                    onFocus={panel ? (e) => openMega(panel, e.currentTarget) : undefined}
                     className="relative flex h-11 items-center px-4 text-[0.8125rem] font-medium tracking-[0.06em] uppercase transition-opacity hover:opacity-100"
                     style={{ opacity: active ? 1 : 0.68 }}
                   >
-                    {item.label}
+                    {/* The layout-animated pill — one shared element that
+                        morphs between whichever item is under the pointer. */}
+                    {hovered === item.href ? (
+                      <motion.span layoutId="nav-pill" className="nav-pill" transition={spring} aria-hidden />
+                    ) : null}
+                    <span className="relative z-10">{item.label}</span>
                     {/* Draws left-to-right on hover and exits the same way —
                         see .nav-underline. The active route holds a full line. */}
                     <span className="nav-underline" data-active={active || undefined} />
@@ -233,13 +223,67 @@ export function Header({
         </div>
       </div>
 
-      {/* The services panel moved into the nav item's own relative wrapper —
-          see the `panel === 'services'` block in the nav map above. It is a
-          narrow anchored dropdown now, not a full-width editorial bar. */}
-
-      {/* The projects panel moved into its own nav item's relative wrapper —
-          see the `panel` block in the nav map above. Same anchored dropdown and
-          same animation as services. */}
+      {/* ------------------------------------------ the morphing panel ---
+          ONE dropdown container for both menus. It springs to whichever
+          trigger opened it rather than each trigger owning a copy, and when
+          the pointer crosses from Services to Sectors the container slides
+          across while the list inside performs a direction-aware hand-off —
+          the 21st.dev motion-navigation-menu behaviour on this site's own
+          paper. Absent under `lg`, where the full-screen overlay serves. */}
+      <AnimatePresence>
+        {mega ? (
+          <motion.div
+            key="nav-panel"
+            className="nav-panel hidden lg:block"
+            style={{ width: PANEL_W }}
+            initial={{ opacity: 0, y: 10, x: megaX }}
+            animate={{ opacity: 1, y: 0, x: megaX }}
+            exit={{ opacity: 0, y: 8, transition: reduceMotion ? { duration: 0 } : { duration: 0.18 } }}
+            transition={spring}
+            onMouseEnter={() => openMega(mega)}
+            onMouseLeave={scheduleClose}
+          >
+            <div className="overflow-hidden">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.ul
+                  key={mega}
+                  className="py-2"
+                  initial={{
+                    x: (mega === 'projects' ? 1 : -1) * (prevMega.current ? 28 : 0),
+                    opacity: prevMega.current ? 0 : 1,
+                  }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={{ x: (mega === 'projects' ? -1 : 1) * 28, opacity: 0 }}
+                  transition={spring}
+                >
+                  {(mega === 'services'
+                    ? services.map((x) => ({
+                        key: x.slug,
+                        href: `/services/${x.slug}`,
+                        label: x.short ?? x.title,
+                      }))
+                    : sectors.map((x) => ({
+                        key: x.slug,
+                        href: `/sectors/${x.slug}`,
+                        label: x.label,
+                      }))
+                  ).map((entry) => (
+                    <li key={entry.key}>
+                      <Link
+                        href={entry.href}
+                        prefetch={false}
+                        className="block px-6 py-3 text-[0.8125rem] font-medium tracking-[0.06em] uppercase transition-colors hover:text-[var(--accent)]"
+                      >
+                        {entry.label}
+                      </Link>
+                    </li>
+                  ))}
+                </motion.ul>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div
         className="fixed inset-0 z-50 lg:hidden"

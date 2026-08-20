@@ -179,7 +179,13 @@ export function ProjectsExplorer({
           a four-column labelled panel plus a separate control bar. */}
       <div className="shell border-t" style={{ borderColor: 'var(--rule)' }}>
         <div className="scroll-x">
-          <div className="flex min-w-max items-baseline gap-7" role="group" aria-label="Filter by sector">
+          {/* Distributed across the full measure on desktop — a contents line
+              that owns its row — and a one-flick scroll on a phone. */}
+          <div
+            className="flex min-w-max items-baseline gap-7 lg:min-w-0 lg:justify-between lg:gap-4"
+            role="group"
+            aria-label="Filter by sector"
+          >
             {/* One shared active line slides between tabs (layoutId) instead of
                 blinking off one and on at the next; the hover line still draws
                 through independently. Interrupting it mid-slide is safe —

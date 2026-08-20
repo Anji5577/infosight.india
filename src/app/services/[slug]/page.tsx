@@ -3,12 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { site } from '@content/site'
 import {
-  countriesFor,
   orderedServices,
   projectCountFor,
   disciplineSpread,
   relatedProjects,
-  sectorsFor,
   serviceBySlug,
   serviceHero,
   serviceTitle,
@@ -58,8 +56,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   // Discipline heroes use project photography, never the API's stock images.
   const hero = serviceHero(slug)
   const projectCount = projectCountFor(slug)
-  const sectors = sectorsFor(slug)
-  const countries = countriesFor(slug)
   const groups = groupCapabilities(service.bullet_points)
 
   // The discipline's paragraph, split so the opening carries at lead size and
@@ -194,51 +190,42 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 ) : null}
               </Reveal>
 
-              {/* At a glance — every figure computed from the project records.
-                  Disciplines with no tagged projects omit those figures rather
-                  than printing a zero that would read as "never delivered". */}
-              <Reveal delay={120}>
-                <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
-                  <div className="pt-4">
-                    <dt className="meta">Capabilities</dt>
-                    <dd className="display-lg data-face mt-3">{service.bullet_points.length}</dd>
-                  </div>
-                  {projectCount ? (
-                    <div className="pt-4">
-                      <dt className="meta">Projects</dt>
-                      <dd className="display-lg data-face mt-3">{projectCount}</dd>
-                    </div>
-                  ) : null}
-                  {countries ? (
-                    <div className="pt-4">
-                      <dt className="meta">Countries</dt>
-                      <dd className="display-lg data-face mt-3">{countries}</dd>
-                    </div>
-                  ) : null}
-                  {sectors ? (
-                    <div className="pt-4">
-                      <dt className="meta">Sectors</dt>
-                      <dd className="display-lg data-face mt-3">{sectors.length}</dd>
-                    </div>
-                  ) : null}
-                </dl>
-
-                {/* Without this, a visitor cannot tell whether the missing
-                    figures mean "no work" or "not recorded". They mean the
-                    latter: project-level scope records do not track these two
-                    disciplines. Stating it is more honest than a thin page. */}
-                {projectCount === null ? (
-                  <p className="margin-note mt-8 text-[0.875rem]" style={{ color: 'var(--text-muted)' }}>
-                    Project figures are not shown for this discipline. Infosight&rsquo;s project
-                    records track scope of work across Acoustics, Security, SRA, IT/ICT, AV and
-                    IBMS only, so {title.toLowerCase()} has no per-project figures to report here.
-                  </p>
-                ) : null}
-              </Reveal>
+              {/* The at-a-glance figure band that stood here (capabilities /
+                  projects / countries / sectors) is gone at the client's
+                  request — no counted summaries on the discipline pages. */}
             </div>
           </div>
         </div>
       </section>
+
+      {/* -------------------------------------------------- related -----
+          The work first: the client asked for the projects to lead and the
+          capability schedule to follow. */}
+      {related.length > 0 ? (
+        <section className="section-sm">
+          <div className="shell">
+            <Reveal className="mb-10 flex items-end justify-between gap-6">
+              <h2 className="display-lg max-w-[20ch]">{title} in practice</h2>
+              <Link
+                href="/projects"
+                className="meta shrink-0 border-b pb-1"
+                style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
+              >
+                All projects
+              </Link>
+            </Reveal>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((p, i) => (
+                <li key={p.slug}>
+                  <Reveal delay={i * 60}>
+                    <ProjectCard project={p} ratio="portrait" />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       {/* --------------------------------------------- capabilities ----- */}
       <section id="capabilities" className="band-alt section-sm scroll-mt-28">
@@ -341,40 +328,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </ul>
               </Reveal>
             </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* -------------------------------------------------- related ----- */}
-      {related.length > 0 ? (
-        <section className="section-sm">
-          <div className="shell">
-            <Reveal className="mb-10 flex items-end justify-between gap-6">
-              <h2 className="display-lg max-w-[20ch]">
-                {title} in practice
-                {projectCount ? (
-                  <span className="data-face ml-3 align-middle text-[0.75rem] tracking-[0.08em]" style={{ color: 'var(--text-muted)' }}>
-                    {projectCount} projects
-                  </span>
-                ) : null}
-              </h2>
-              <Link
-                href="/projects"
-                className="meta shrink-0 border-b pb-1"
-                style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
-              >
-                All projects
-              </Link>
-            </Reveal>
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p, i) => (
-                <li key={p.slug}>
-                  <Reveal delay={i * 60}>
-                    <ProjectCard project={p} ratio="portrait" />
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       ) : null}

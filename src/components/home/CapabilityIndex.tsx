@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ServiceLink } from '../Header'
+import { Seq, Sequence } from '../motion/Sequence'
 
 /**
  * The eight disciplines as a drafting lattice.
@@ -14,12 +15,22 @@ import type { ServiceLink } from '../Header'
  */
 export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
   return (
-    <ul
+    /* One observer choreographs the arrival: the plates cascade in reading
+       order, 70ms apart, instead of appearing as one block. */
+    <Sequence
+      as="ul"
+      step={70}
       className="cap-grid grid grid-cols-1 border-t border-l sm:grid-cols-2 lg:grid-cols-4"
       style={{ borderColor: 'var(--rule)' }}
     >
       {services.map((service, i) => (
-        <li key={service.slug} className="border-r border-b" style={{ borderColor: 'var(--rule)' }}>
+        <Seq
+          as="li"
+          i={i}
+          key={service.slug}
+          className="border-r border-b"
+          style={{ borderColor: 'var(--rule)' }}
+        >
           <Link
             href={`/services/${service.slug}`}
             prefetch={false}
@@ -42,8 +53,8 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
               </svg>
             </span>
           </Link>
-        </li>
+        </Seq>
       ))}
-    </ul>
+    </Sequence>
   )
 }

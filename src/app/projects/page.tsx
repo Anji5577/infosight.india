@@ -42,12 +42,11 @@ export default function ProjectsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      {/* The editorial opener that stood here — statement headline, lead
-          paragraph — is gone at the client's request. The index opens on its
-          own controls; one compact row keeps the page titled and accessible. */}
-      <header className="shell pt-28 pb-8 sm:pt-32">
+      {/* The index's title block: the page name at full h1 scale — stepped
+          back up at the client's request — straight onto the control rails. */}
+      <header className="shell pt-28 pb-10 sm:pt-32">
         <Reveal>
-          <h1 className="display-md">Projects</h1>
+          <h1 className="display-page">Projects</h1>
         </Reveal>
       </header>
 
