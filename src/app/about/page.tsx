@@ -85,7 +85,7 @@ export default function AboutPage() {
             .hero-scrim in globals.css for the worst-case arithmetic, and
             scripts/check-hero-contrast.mjs, which samples the real pixels
             behind this headline rather than trusting it. */}
-        <div className="media-fill -z-20">
+        <div className="media-fill hero-parallax -z-20">
           <Media
             asset={opener?.image ?? null}
             alt={`${opener?.title}, ${opener?.location}`}

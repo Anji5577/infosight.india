@@ -109,7 +109,10 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       document.removeEventListener('visibilitychange', restart)
       window.removeEventListener('pageshow', restart)
     }
-  }, [motion, slides.length])
+    // `index` is deliberately a dependency: a manual selection re-arms the
+    // clock, so the slide chosen by hand gets its full dwell time — and the
+    // timer marker, which is keyed to the index, stays truthful.
+  }, [motion, slides.length, index])
 
   const active = slides[index]
 
@@ -118,7 +121,11 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       {/* ------------------------------------------------- the frames ---
           Full colour. Frames stay mounted once seen so the browser never
           re-decodes on rotation. */}
-      <div className="hero-full-media">
+      {/* `.hero-parallax`: the one licensed scroll-scrubbed hero. As the page
+          scrolls away the photograph holds a fraction of its position (native
+          scroll-driven animation, off the main thread; inert under reduced
+          motion and absent in browsers without support). */}
+      <div className="hero-full-media hero-parallax">
         {slides.map((slide, i) => (
           <div
             key={slide.id}
@@ -179,14 +186,23 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
             className="hero-full-rail flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
           >
             <div aria-live="polite" aria-atomic className="min-h-[3.5rem]">
-              <p className="micro" style={{ color: 'var(--accent)' }}>
-                Selected project · {String(index + 1).padStart(2, '0')} /{' '}
-                {String(slides.length).padStart(2, '0')}
-              </p>
-              <p className="display-sm mt-3">{active?.title}</p>
-              <p className="micro mt-3">{active?.location}</p>
+              {/* Keyed on the slide: the caption arrives with each frame
+                  rather than swapping mid-word. Reduced motion renders it
+                  simply present. */}
+              <div key={active?.id ?? index} className="hero-caption">
+                <p className="micro" style={{ color: 'var(--accent)' }}>
+                  Selected project · {String(index + 1).padStart(2, '0')} /{' '}
+                  {String(slides.length).padStart(2, '0')}
+                </p>
+                <p className="display-sm mt-3">{active?.title}</p>
+                <p className="micro mt-3">{active?.location}</p>
+              </div>
             </div>
 
+            {/* Each marker is a hairline track; the active one fills over the
+                slide's exact dwell time, so the rotation reads as timed. The
+                fill is keyed to the index — a new slide restarts the draw, and
+                the advance effect above re-arms its clock on the same index. */}
             <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">
               {slides.map((slide, i) => (
                 <button
@@ -196,15 +212,20 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
                   aria-selected={i === index}
                   aria-label={`Show ${slide.title}`}
                   onClick={() => setIndex(i)}
-                  className="group grid h-11 place-items-center px-0.5"
+                  className="grid h-11 place-items-center px-0.5"
                 >
                   <span
-                    className="block w-6 transition-all duration-300"
-                    style={{
-                      backgroundColor: i === index ? 'var(--accent)' : 'rgb(250 248 245 / 0.45)',
-                      height: i === index ? 3 : 1,
-                    }}
-                  />
+                    className="hero-tab"
+                    style={{ '--hero-dur': `${DURATION}ms` } as React.CSSProperties}
+                  >
+                    {i === index ? (
+                      <span
+                        key={index}
+                        className="hero-tab-fill"
+                        style={motion ? undefined : { animation: 'none', transform: 'scaleX(1)' }}
+                      />
+                    ) : null}
+                  </span>
                 </button>
               ))}
             </div>

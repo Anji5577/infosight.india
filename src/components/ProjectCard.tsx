@@ -76,8 +76,10 @@ export function ProjectCard({
             >
               {project.name}
             </Heading>
+            {/* The arrow arrives along its own direction of travel — up and to
+                the right — rather than fading in place. */}
             <span
-              className="shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="shrink-0 -translate-x-1 translate-y-1 opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:translate-y-0 group-focus-within:opacity-100"
               style={{ color: 'var(--accent)' }}
               aria-hidden
             >

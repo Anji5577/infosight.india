@@ -146,24 +146,42 @@ export function StatsBand({ stats }: { stats: Stat[] }) {
        seven independent totals — 500 + 250 + 100 + 10 + 100, which is not what
        the numbers mean. */
     <section className="band-alt">
-      <div ref={ref} className="shell section-sm">
-        <div className="flex items-baseline justify-between gap-6">
+      {/* The same observer that starts the counters drives the band's arrival
+          choreography: label row, then the three lead figures in step, the
+          bridge, then the four categories. The reduced-motion CSS makes every
+          [data-seq-item] simply present, counters included. */}
+      <div ref={ref} data-seq={start ? 'shown' : ''} className="shell section-sm">
+        <div
+          data-seq-item=""
+          style={{ '--seq-i': 0 } as React.CSSProperties}
+          className="flex items-baseline justify-between gap-6"
+        >
           <p className="micro">By the numbers</p>
           <p className="micro">Infosight · record to date</p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-3">
-          {headline.map((stat) => (
-            <StatItem key={stat.id} stat={stat} start={start} scale="lead" />
+          {headline.map((stat, i) => (
+            <div key={stat.id} data-seq-item="" style={{ '--seq-i': 1 + i } as React.CSSProperties}>
+              <StatItem stat={stat} start={start} scale="lead" />
+            </div>
           ))}
         </div>
 
         {breakdown.length > 0 && headline.length > 0 ? (
           <>
-            <p className="stat-bridge micro">All these projects are included</p>
+            <p
+              data-seq-item=""
+              style={{ '--seq-i': 4 } as React.CSSProperties}
+              className="stat-bridge micro"
+            >
+              All these projects are included
+            </p>
             <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:grid-cols-4">
-              {breakdown.map((stat) => (
-                <StatItem key={stat.id} stat={stat} start={start} scale="sub" />
+              {breakdown.map((stat, i) => (
+                <div key={stat.id} data-seq-item="" style={{ '--seq-i': 5 + i } as React.CSSProperties}>
+                  <StatItem stat={stat} start={start} scale="sub" />
+                </div>
               ))}
             </div>
           </>

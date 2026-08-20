@@ -916,6 +916,18 @@ html {
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
+
+    /* The licensed scroll-scrubbed hero. Applied to the hero's media layer:
+       as the section scrolls away the photograph keeps a fraction of its
+       position, so the page appears to lift off the drawing beneath it.
+       Exit-range only — the drift never runs while the hero is being read.
+       12% is covered by the section's own overflow clip: the gap it opens at
+       the media's top edge is always above the viewport during exit. */
+    .hero-parallax {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
   }
 }
 
@@ -926,6 +938,154 @@ html {
   to {
     transform: translateY(4%);
   }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(12%);
+  }
+}
+
+/* -- the plotter register, animated ---------------------------------------
+   Three marks that extend the drawing-set idea into time. All of them are
+   lines being drawn — the one gesture this identity owns — and all of them
+   are inert under prefers-reduced-motion.
+   ------------------------------------------------------------------------ */
+
+/* 1 · Reading progress. A 1px dimension line under the header rule, drawn by
+   the scroll position itself. Native scroll-driven animation only — no JS,
+   no main-thread work; browsers without support never see it. */
+.scroll-progress {
+  position: fixed;
+  top: 84px; /* the header's fixed height */
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 49; /* under the header (50), over everything it annotates */
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      animation: progress-draw linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes progress-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* 2 · Route plot line. On every navigation a 2px accent line is drawn across
+   the top of the viewport and released — the plotter starting the next sheet.
+   640ms, fully non-blocking: the page renders under it from the first frame.
+   This is a navigation cue, not a loader; nothing waits for it. */
+.route-plot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 90;
+  background-color: var(--accent);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: route-plot 640ms var(--ease-out-expo) both;
+}
+
+@keyframes route-plot {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  62% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* 3 · Hero slide timer. Each slide marker is a hairline track; the active one
+   fills over exactly the slide's dwell time, so the rotation reads as timed
+   rather than arbitrary. The fill is re-keyed per slide in Hero.tsx, which is
+   what restarts the animation. */
+.hero-tab {
+  position: relative;
+  display: block;
+  width: 2rem;
+  height: 2px;
+  overflow: hidden;
+  background-color: rgb(250 248 245 / 0.35);
+}
+
+.hero-tab-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: hero-fill var(--hero-dur, 7000ms) linear forwards;
+}
+
+@keyframes hero-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slide caption choreography: the project name and location arrive with each
+   frame rather than swapping mid-word. Re-mounted per slide (keyed on index),
+   so the animation runs once per arrival. */
+.hero-caption {
+  animation: caption-in 640ms var(--ease-out-expo) both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -- the uncover settles --------------------------------------------------
+   While the clip retracts, the print inside settles from a slight enlargement
+   to rest — the two motions share one duration and one curve, so the image
+   reads as being *placed*, not just unmasked. `.frame img` already carries
+   this transition; the bare selector covers unframed media. */
+[data-mask] img,
+[data-seq-item='uncover'] img {
+  transition: transform var(--dur-mask) var(--ease-out-expo);
+}
+
+[data-mask]:not([data-mask='shown']) img {
+  transform: scale(1.06);
+}
+
+[data-seq]:not([data-seq='shown']) [data-seq-item='uncover'] img {
+  transform: scale(1.06);
 }
 
 /* -- choreography --------------------------------------------------------
@@ -1028,9 +1188,49 @@ html {
     transition: none !important;
   }
 
-  .parallax-slow {
+  .parallax-slow,
+  .hero-parallax {
     animation: none !important;
     transform: none !important;
+  }
+
+  /* The plotted-motion set is simply absent or resolved: no progress line, no
+     route plot, the active slide marker held full, captions and uncover
+     settles simply present. */
+  .scroll-progress {
+    animation: none !important;
+    transform: scaleX(0) !important;
+  }
+
+  .route-plot {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .hero-tab-fill {
+    animation: none !important;
+    transform: scaleX(1) !important;
+  }
+
+  .hero-caption {
+    animation: none !important;
+  }
+
+  [data-mask] img,
+  [data-mask]:not([data-mask='shown']) img,
+  [data-seq]:not([data-seq='shown']) [data-seq-item='uncover'] img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .index-media,
+  .index-media img {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .nav-underline {
+    transition: none !important;
   }
 }
 
@@ -1061,12 +1261,39 @@ html {
     color var(--dur-hover) var(--ease-out-expo);
 }
 
+/* Hover is a fill being drawn across the button, left to right, on the house
+   curve — the same "line being drawn" gesture as the hairlines and the plot
+   marks, at button scale. The label colour transitions with it (the .btn
+   rule above already animates color). Both fills clear AA under their text:
+   the primary sweep is the existing hover fill, the ghost sweep is ink with
+   paper text at 15.9:1. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-hover) var(--ease-out-expo);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
 .btn-primary {
   background-color: var(--accent-solid);
   color: var(--accent-solid-contrast);
 }
 
-.btn-primary:hover {
+.btn-primary::before {
   background-color: var(--accent-solid-hover);
 }
 
@@ -1075,14 +1302,33 @@ html {
   cursor: not-allowed;
 }
 
+.btn:disabled::before {
+  transform: scaleX(0);
+}
+
 .btn-ghost {
   border-color: var(--rule-strong);
   color: var(--text-primary);
   background-color: transparent;
 }
 
-.btn-ghost:hover {
-  border-color: var(--text-primary);
+/* The ink fill is literal, not var(--ink)-through-.on-dark: it must stay the
+   same warm near-black on every ground, and the label flips to literal paper
+   for the same reason — inside .on-dark the paper tokens are espresso. */
+.btn-ghost::before {
+  background-color: #16150f;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  border-color: #16150f;
+  color: #f0eee8 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before {
+    transition: none !important;
+  }
 }
 
 /* ============================================================================
@@ -1518,6 +1764,74 @@ html {
   .frame-hover:focus-visible img {
     transform: none;
   }
+}
+
+/* Primary-nav underline. Draws left-to-right on hover and, on leave, exits
+   left-to-right as well — the line passes through rather than retreating.
+   The trick is the origin swap: at rest the origin is right (so collapse
+   runs toward the right edge), on hover it is left (so the draw starts from
+   the left edge). The active route holds a full line. */
+.nav-underline {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 0.375rem;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-hover) var(--ease-out-expo);
+}
+
+a:hover > .nav-underline,
+a:focus-visible > .nav-underline {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.nav-underline[data-active='true'] {
+  transform: scaleX(1);
+}
+
+/* Capability index rows. The whole row shifts right by one indent step while
+   the arrow extends — the schedule acknowledges the pointer the way a drawing
+   register would: by moving the entry, not by recolouring the ground. */
+.index-row {
+  transition:
+    padding-left var(--dur-hover) var(--ease-out-expo),
+    color var(--dur-hover) var(--ease-out-expo);
+}
+
+.index-row:hover,
+.index-row:focus-visible {
+  padding-left: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-row:hover,
+  .index-row:focus-visible {
+    padding-left: 0;
+  }
+}
+
+/* The reference photograph swap: the incoming print settles from a slight
+   enlargement as it fades up, so switching rows reads as prints being laid
+   on the sheet rather than a crossfade. */
+.index-media {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out-expo);
+}
+
+.index-media img {
+  transform: scale(1.045);
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.index-media[data-active='true'] {
+  opacity: 1;
+}
+
+.index-media[data-active='true'] img {
+  transform: none;
 }
 
 /* Crimson hairline that draws left-to-right on card hover. */

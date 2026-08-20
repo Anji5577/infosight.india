@@ -201,13 +201,9 @@ export function Header({
                     style={{ opacity: active ? 1 : 0.68 }}
                   >
                     {item.label}
-                    <span
-                      className="absolute inset-x-4 bottom-1.5 h-px origin-left transition-transform duration-300"
-                      style={{
-                        backgroundColor: 'var(--accent)',
-                        transform: active ? 'scaleX(1)' : 'scaleX(0)',
-                      }}
-                    />
+                    {/* Draws left-to-right on hover and exits the same way —
+                        see .nav-underline. The active route holds a full line. */}
+                    <span className="nav-underline" data-active={active || undefined} />
                   </Link>
                 </div>
               )

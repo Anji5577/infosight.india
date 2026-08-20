@@ -33,16 +33,19 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
                   reading as a schedule. The kicker column takes what is left,
                   so a long name wraps inside its own track instead of pushing
                   the next column across. */}
+              {/* `.index-row`: the whole entry indents one step on hover while
+                  the arrow extends — the schedule acknowledges the pointer by
+                  moving the entry, not by recolouring the ground. */}
               <Link
                 href={`/services/${service.slug}`}
                 prefetch={false}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="hairline group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 border-t py-4 sm:grid-cols-[2.75rem_minmax(0,15rem)_1fr_auto] sm:gap-x-6 sm:py-5"
+                className="hairline index-row group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 border-t py-4 sm:grid-cols-[2.75rem_minmax(0,15rem)_1fr_auto] sm:gap-x-6 sm:py-5"
                 style={{ borderColor: 'var(--rule)' }}
               >
                 <span
-                  className="micro"
+                  className="micro transition-colors"
                   style={{ color: active === i ? 'var(--accent)' : 'var(--text-muted)' }}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -55,8 +58,7 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
                 </span>
 
                 <span
-                  className="col-start-3 self-center transition-transform duration-300 group-hover:translate-x-1 sm:col-start-4"
-                  style={{ color: 'var(--text-muted)' }}
+                  className="col-start-3 self-center text-[color:var(--text-muted)] transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-[color:var(--accent)] group-focus-within:translate-x-1 group-focus-within:text-[color:var(--accent)]"
                   aria-hidden
                 >
                   <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
@@ -78,11 +80,14 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
 
           <div className="relative mt-24">
             <div className="frame aspect-[4/5]">
+              {/* `.index-media`: the incoming print settles from a slight
+                  enlargement as it fades up — prints being laid on the sheet,
+                  not a crossfade. */}
               {services.map((service, i) => (
                 <div
                   key={service.slug}
-                  className="absolute inset-0 transition-opacity duration-300"
-                  style={{ opacity: active === i ? 1 : 0 }}
+                  className="index-media absolute inset-0"
+                  data-active={active === i || undefined}
                   aria-hidden
                 >
                   <Media
@@ -94,8 +99,11 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
                 </div>
               ))}
             </div>
-            <p className="micro mt-3">
+            <p className="micro mt-3 flex items-baseline justify-between gap-4">
               <span className="micro-ink">{services[active]?.title}</span>
+              <span className="data-face" style={{ color: 'var(--accent)' }}>
+                {String(active + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
+              </span>
             </p>
           </div>
         </div>

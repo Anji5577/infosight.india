@@ -132,6 +132,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           services={serviceLinks}
           sectors={sectorLinks}
         />
+        {/* Reading progress: a 1px dimension line under the header rule, drawn
+            by scroll position itself (native scroll-driven animation; browsers
+            without support, and reduced motion, never see it). */}
+        <div className="scroll-progress" aria-hidden />
         <main id="main">{children}</main>
         <Footer />
         {/* Paper grain over the whole document. Fixed, non-blended, inert —
