@@ -79,7 +79,7 @@ All measured on the current build, not assumed:
 | **Hero text over live photography** | **128/128 clear AA** — every slide, 1440 and 390 |
 | Motion under `prefers-reduced-motion` | **all effects inert**; present without it |
 | Horizontal overflow 360→2560 | **none**, both passes |
-| Accent | **0.01–0.35% scattered · no flooded band on any route.** Most routes fell when the CTA band's 2px lacquer top rule came off with the ink field |
+| Accent | **0.12–0.44% scattered · no flooded band on any route.** Fell to 0.01–0.35% when the CTA band's lacquer top rule came off with the ink field, then rose again when its button went from ghost to filled |
 | Images / project explorer | intact; filters, search and deep links behave |
 | CLS | **0.000** every route |
 | Build | **99 static pages**, zero TS errors |
@@ -137,7 +137,18 @@ for how to return to it. Since then:
     pointed at. This section has now been three things — crimson flood, quiet
     paper, ink — and the client has chosen quiet paper twice.
   - **The careers roles are the v1.0 cards again**, not the ruled schedule
-    below. `RoleList.tsx` is a straight `git checkout v1.0 --` of that file.
+    below. `RoleList.tsx` is a straight `git checkout v1.0 --` of that file,
+    with one change on top: the card ground is `--paper-02`, not the
+    `--paper-00` pure white it had in v1.0. White was the one plain-white
+    surface on a site whose whole ground is warm, and it read as a different
+    sheet laid on the page. Both text colours used inside are already asserted
+    against `--paper-02` in `check-contrast.ts`.
+  - **The closing CTA button is `btn-primary`, filled.** On the quiet paper
+    band the ghost outline was the same weight as the hairline above it and
+    read as a caption rather than the action. It is now the same fill the two
+    form Submit buttons use, so the primary action looks like itself
+    everywhere. This is what took scattered accent from 0.01–0.35% back up to
+    0.12–0.44%.
 - **PASS 8, one table language.** *(The careers half of this was reverted —
   see above. The reference-table fix, the four closed lists, the projects
   filter row and the offices list all stand.)* `.spec-table`'s own column heads were Inter

@@ -31,8 +31,17 @@ export function RoleList({ roles, onApply }: { roles: Career[]; onApply: (post: 
         return (
           <li
             key={role.id}
+            /* --paper-02, not --paper-00. The card was pure #FFFFFF sitting on
+               drafting vellum, which reads as a different sheet of paper laid
+               on the page rather than part of it — the one plain white surface
+               on a site whose whole ground is warm. --paper-02 is the same
+               ramp as the page, one step deeper, so the card is an inset panel
+               instead of a foreign object and the hairline no longer has to
+               carry the separation on its own. Both text colours used inside
+               are already asserted against this ground in check-contrast.ts:
+               secondary 7.50:1, muted 5.40:1. */
             className="flex h-full flex-col border p-7"
-            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--paper-00)' }}
+            style={{ borderColor: 'var(--rule)', backgroundColor: 'var(--paper-02)' }}
           >
             <span className="meta numeral" style={{ color: 'var(--accent)' }}>
               {String(i + 1).padStart(2, '0')}

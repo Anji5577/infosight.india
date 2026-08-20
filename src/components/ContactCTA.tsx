@@ -39,8 +39,15 @@ export function ContactCTA() {
         </Seq>
         {/* One line at every width — see `.cta-title` in globals.css. */}
         <SplitLines as="h2" className="cta-title mt-3 block">Tell us what you are building.</SplitLines>
+        {/* Filled, not ghost. On the quiet paper band the outline button was
+            the same weight as the hairline above it and read as a caption
+            under the line rather than the thing to press — the band closes
+            seven routes and its one action was the faintest mark on it.
+            `btn-primary` is the same fill the Submit buttons on both forms
+            already use, so the site's primary action looks like itself
+            wherever it appears. White on --accent-solid measures 4.55:1. */}
         <Seq i={2} className="mt-9">
-          <Link href="/contact" className="btn btn-ghost">
+          <Link href="/contact" className="btn btn-primary">
             Start a Conversation
           </Link>
         </Seq>
