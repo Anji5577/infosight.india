@@ -43,7 +43,7 @@ export function ProjectCard({
   reserveTitleLines?: number
 }) {
   return (
-    <article className="group h-full">
+    <article className="group project-card h-full">
       <Link href={`/projects/${project.slug}`} className="block" prefetch={false}>
         {media ? (
           <Masked className={`frame frame-hover ${RATIO_CLASS[ratio]}`}>

@@ -32,7 +32,7 @@ function FilterSelect({ id, label, facets, value, onChange, allLabel }: FilterSe
         aria-label={label}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto"
+        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto sm:min-w-[10.5rem]"
         style={{
           borderColor: 'var(--rule-strong)',
           color: value ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -204,31 +204,40 @@ export function ProjectsExplorer({
       <div className="shell border-t" style={{ borderColor: 'var(--rule)' }}>
         <div className="scroll-x">
           <div className="flex min-w-max items-baseline gap-7" role="group" aria-label="Filter by sector">
-            <button
-              type="button"
-              className="filter-tab"
-              data-active={!category || undefined}
-              aria-pressed={!category}
-              onClick={() => setCategory(null)}
-            >
-              All
-              <span className="filter-tab-count">{projects.length}</span>
-              <span className="nav-underline" data-active={!category || undefined} />
-            </button>
-            {categories.map((f) => (
-              <button
-                key={f.value}
-                type="button"
-                className="filter-tab"
-                data-active={category === f.value || undefined}
-                aria-pressed={category === f.value}
-                onClick={() => setCategory(category === f.value ? null : f.value)}
-              >
-                {f.label}
-                <span className="filter-tab-count">{f.count}</span>
-                <span className="nav-underline" data-active={category === f.value || undefined} />
-              </button>
-            ))}
+            {/* One shared active line slides between tabs (layoutId) instead of
+                blinking off one and on at the next; the hover line still draws
+                through independently. Interrupting it mid-slide is safe —
+                framer replaces the in-flight transition. */}
+            {[{ value: null as string | null, label: 'All', count: projects.length }, ...categories.map((f) => ({ value: f.value as string | null, label: f.label, count: f.count }))].map(
+              (f) => {
+                const isActive = category === f.value || (!category && f.value === null)
+                return (
+                  <button
+                    key={f.value ?? 'all'}
+                    type="button"
+                    className="filter-tab"
+                    data-active={isActive || undefined}
+                    aria-pressed={isActive}
+                    onClick={() => setCategory(f.value)}
+                  >
+                    {f.label}
+                    <span className="filter-tab-count">{f.count}</span>
+                    {!isActive ? <span className="nav-underline" /> : null}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="category-active-line"
+                        className="tab-active-line"
+                        transition={
+                          reduceMotion
+                            ? { duration: 0 }
+                            : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                        }
+                      />
+                    ) : null}
+                  </button>
+                )
+              },
+            )}
           </div>
         </div>
       </div>
@@ -298,17 +307,27 @@ export function ProjectsExplorer({
             </button>
           ) : null}
 
-          <div className="flex items-center gap-1" role="group" aria-label="View mode">
+          {/* Segmented control: an ink thumb slides between the two modes. */}
+          <div className="view-toggle" role="group" aria-label="View mode">
             {(['grid', 'list'] as const).map((mode) => (
               <button
                 key={mode}
                 type="button"
                 onClick={() => chooseView(mode)}
                 aria-pressed={view === mode}
-                className="meta min-h-[44px] px-2 transition-colors"
-                style={{ color: view === mode ? 'var(--text-primary)' : 'var(--text-muted)' }}
+                className="view-toggle-btn"
+                data-active={view === mode || undefined}
               >
-                {mode === 'grid' ? 'Grid' : 'Index'}
+                {view === mode ? (
+                  <motion.span
+                    layoutId="view-thumb"
+                    className="view-thumb"
+                    transition={
+                      reduceMotion ? { duration: 0 } : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+                    }
+                  />
+                ) : null}
+                <span className="relative z-10">{mode === 'grid' ? 'Grid' : 'Index'}</span>
               </button>
             ))}
           </div>
@@ -376,27 +395,36 @@ export function ProjectsExplorer({
             </table>
           </div>
         ) : (
+          /* A uniform portrait grid on one baseline. The index used to mix a
+             landscape lead ratio with a per-sixth-card drop — editorial on the
+             composed home page, but here it read as a ragged accident beside
+             the ruled control rails. Uniformity is what makes 73 records scan.
+             Cards cascade in on arrival, ~45ms apart. */
           <motion.ul layout={!reduceMotion} className="grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="popLayout" initial={!reduceMotion}>
               {visible.map((project, i) => (
                 <motion.li
                   key={project.slug}
                   layout={!reduceMotion}
                   initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    transition: {
+                      duration: reduceMotion ? 0.14 : 0.5,
+                      ease: [0.16, 1, 0.3, 1],
+                      delay: reduceMotion ? 0 : Math.min(i, 11) * 0.045,
+                    },
+                  }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                   transition={{
-                    duration: reduceMotion ? 0.14 : 0.42,
-                    ease: [0.16, 1, 0.3, 1],
                     layout: { duration: reduceMotion ? 0 : 0.42, ease: [0.16, 1, 0.3, 1] },
                   }}
-                  /* Every sixth card drops slightly so the grid never reads as
-                     a flat row of identical tiles. */
-                  className={i % 6 === 4 ? 'lg:pt-16' : undefined}
                 >
                   <ProjectCard
                     project={project}
-                    ratio={i % 7 === 0 ? 'landscape' : 'portrait'}
+                    ratio="portrait"
+                    reserveTitleLines={2}
                     priority={i === 0}
                     headingLevel="h2"
                   />
