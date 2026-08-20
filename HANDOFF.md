@@ -79,7 +79,7 @@ All measured on the current build, not assumed:
 | **Hero text over live photography** | **128/128 clear AA** — every slide, 1440 and 390 |
 | Motion under `prefers-reduced-motion` | **all effects inert**; present without it |
 | Horizontal overflow 360→2560 | **none**, both passes |
-| Accent | **0.04–0.35% scattered · no flooded band on any route** |
+| Accent | **0.01–0.35% scattered · no flooded band on any route.** Most routes fell when the CTA band's 2px lacquer top rule came off with the ink field |
 | Images / project explorer | intact; filters, search and deep links behave |
 | CLS | **0.000** every route |
 | Build | **99 static pages**, zero TS errors |
@@ -88,8 +88,8 @@ All measured on the current build, not assumed:
 | Lighthouse Performance | 83–94 |
 | LCP | 3.0–4.4s — **known accepted miss**, see `AGENT.md`. `/contact` 3.01 · `/services/acoustics` 3.39–3.55 · `/projects` 4.36. **`/` is bimodal at 2.93s or 4.36s** between runs, depending on which of the eight hero photographs wins the LCP race — a single Lighthouse run of the home page is not evidence of anything |
 
-**Page heights @1440:** home 8370 · about 5192 · services 2031 · projects 7410 ·
-careers 2643 · contact 2488.
+**Page heights @1440:** home 8369 · about 5191 · services 2030 · projects 7409 ·
+careers 2495 · contact 2488.
 
 ## Shipped since v1.0
 
@@ -127,7 +127,20 @@ for how to return to it. Since then:
   moved off its hard-coded 240ms quint, so `--ease-out-quint` now appears
   exactly once, in the page-enter keyframe, as globals.css always claimed.
   Counters verified already correct and left alone.
-- **PASS 8, one table language.** `.spec-table`'s own column heads were Inter
+- **Client reverts, after review of the above.** Two things were put back and
+  they must not be "re-fixed" by a later session without being asked:
+  - **The closing CTA band is v1.0 again** — `band-alt` bone paper with a
+    hairline top rule, not PASS 5's ink field with the 2px lacquer rule. The
+    button markup never changed and never needed to: `btn btn-ghost` resolves
+    to a white outline inside `.on-dark` and to an ink outline on `band-alt`,
+    so restoring the ground restored the button, which is what was being
+    pointed at. This section has now been three things — crimson flood, quiet
+    paper, ink — and the client has chosen quiet paper twice.
+  - **The careers roles are the v1.0 cards again**, not the ruled schedule
+    below. `RoleList.tsx` is a straight `git checkout v1.0 --` of that file.
+- **PASS 8, one table language.** *(The careers half of this was reverted —
+  see above. The reference-table fix, the four closed lists, the projects
+  filter row and the offices list all stand.)* `.spec-table`'s own column heads were Inter
   on a site whose every other label is mono — fixed first, since the reference
   has to be right before anything copies it. Its rules are now `.ruled` /
   `.ruled-row` / `.ruled-row-lg`. **Four** lists were drawing a rule above
@@ -205,14 +218,31 @@ doing it, and each is a decision rather than a defect — hence "ask first".
    Collapsing them is the PASS 8 brief's "mono labels: this and only this", but
    it interacts with the Lighthouse note in D — see it before deciding.
 
+3. **/careers has no page headline, and its `<h1>` is now the last heading on
+   the page.** The client asked for "Design the systems behind landmark
+   buildings." to be removed; it was the page's only `<h1>`, and a page with
+   none is a hard failure of the axe best-practice gate. The `<h1>` therefore
+   moved to **"Send us your work."** in `CareersClient` — real copy already on
+   the page, promoted rather than invented, which is the same move the home
+   page made when its hero tagline was removed.
+
+   The cost, stated: that heading sits in the last section, so the outline runs
+   h2 · h3 × 3 · h2 · h3 × 3 · h2 · h3 × 3 · **h1**. axe passes (its
+   `heading-order` rule only flags skipped *increases*) and Lighthouse SEO is
+   still 100, but a screen-reader user navigating by heading meets a job title
+   before they meet the page's own heading. Two alternatives, both cheap:
+   promote the "3 open roles" eyebrow to `<h1 class="micro">` — correct outline
+   order, existing copy, weak as a title — or give the page a short new
+   headline, which needs the client because copy is frozen.
+
 ### B. Blocked on a decision
 
-3. **The 500 / 73 contradiction (PASS 0.3).** `stats.ts` publishes "Projects
+4. **The 500 / 73 contradiction (PASS 0.3).** `stats.ts` publishes "Projects
    Delivered: 500" while the record holds 73 and the site says "73 projects ·
    11 countries" on the same visit. Both figures are the client's. A footnote
    will not fix it. **The client was going to check.**
 
-4. **"A portfolio built across four continents" is wrong, and still live.**
+5. **"A portfolio built across four continents" is wrong, and still live.**
    `src/app/projects/page.tsx:48`. Counted from the project records, the 11
    countries are United Arab Emirates, Saudi Arabia, Oman, India, Kuwait, Iraq,
    Qatar and Bahrain in Asia, and Ghana, Tanzania and Egypt in Africa — **two
@@ -229,33 +259,33 @@ Each of these reverses a decision the client or the site owner made, in their
 own words, in the last few sessions. They are listed so the next session does
 not quietly re-litigate them.
 
-5. **PASS 2, the imagery grade.** `saturate(0.86)` plus an ink multiply is
+6. **PASS 2, the imagery grade.** `saturate(0.86)` plus an ink multiply is
    desaturation, and the portrait duotone is the same thing. The client rejected
    this explicitly — see "The one thing you must not undo" above.
-6. **PASS 3, kill the marquee.** The client asked for the scrolling client
+7. **PASS 3, kill the marquee.** The client asked for the scrolling client
    strip. The `--ink` silhouette treatment is also not possible: the logos are
    opaque rasters with baked-in white boxes, not vectors, and they are seven
    other companies' trademarks.
-7. **PASS 4, replace the body sans.** A third family breaks "two families plus
+8. **PASS 4, replace the body sans.** A third family breaks "two families plus
    a data mono, no new font downloads."
-8. **PASS 8's index rail.** `SheetMarker` was removed at the client's request.
+9. **PASS 8's index rail.** `SheetMarker` was removed at the client's request.
    The numbering already persists via `SheetRef` per section and `FooterSheet`
    in the footer bar.
-9. **PASS 5's stat glyphs** (client asked to keep) and **filter pills** (they
+10. **PASS 5's stat glyphs** (client asked to keep) and **filter pills** (they
     are selects now, not pills). **PASS 6's 160/200px padding** contradicts the
     standing instruction to keep sections compact so visitors reach services and
     projects without scrolling past filler.
 
 ### D. Older items still true
 
-10. **The 10–11px metadata register vs Lighthouse.** `/` and `/projects` score
+11. **The 10–11px metadata register vs Lighthouse.** `/` and `/projects` score
     96 BP because >40% of their text is under 12px. Folding `.meta` into
     `.micro` makes it worse; only taking both to 12px helps, and that changes
     the plotter register the direction is built on. Asked and declined twice.
-11. **`/services/[slug]`** could take the featured-project treatment the sector
+12. **`/services/[slug]`** could take the featured-project treatment the sector
     pages have.
-12. **Row-hover imagery** on the About sector table, never built.
-13. **The mobile home hero keeps ~29% of its source width** at 390px. A
+13. **Row-hover imagery** on the About sector table, never built.
+14. **The mobile home hero keeps ~29% of its source width** at 390px. A
     per-slide `object-position` would fix the crop; capping the hero height
     would not, as full-bleed is the client's requirement.
 

@@ -3,7 +3,7 @@ import { Seq, Sequence } from './motion/Sequence'
 import { SplitLines } from './motion/SplitLines'
 
 /**
- * The closing ask. One per page, on ink.
+ * The closing ask. One per page, on quiet paper.
  *
  * Extracted from the home page because it was the *only* page that had one.
  * Measured before the change: `/services/[slug]` (6,017px) and `/about`
@@ -17,19 +17,22 @@ import { SplitLines } from './motion/SplitLines'
  */
 export function ContactCTA() {
   return (
-    /* The closing band, on ink.
-       It was a saturated crimson field on all seven routes, then quiet paper
-       when the client asked for no red there. Neither closed the page: the red
-       shouted before the type was read, and paper let it disappear into the
-       footer. Ink is the third option — the band reads as a closing statement,
-       the serif sits on it at 18.29:1, and the only accent is a 2px lacquer
-       rule on the top edge marking where the sheet ends. */
-    <Sequence
-      as="section"
-      className="on-dark"
-      style={{ backgroundColor: 'var(--ink)', borderTop: '2px solid var(--color-crimson)' }}
-      step={80}
-    >
+    /* No flooded field, and no ink field either — back to the v1.0 band at the
+       client's instruction.
+
+       The history is worth keeping, because this section has now been three
+       things. It was --accent-solid across all seven routes and read as a
+       billboard; the client asked for it without red, so it became quiet bone
+       paper carried by the line alone; PASS 5 of the v3 brief then made it an
+       ink field with a 2px lacquer top rule. The client has looked at the ink
+       version and asked for v1.0 back, so this is v1.0 exactly.
+
+       Note that the button markup never changed — it has been
+       `btn btn-ghost` throughout. What changed was the ground under it: inside
+       `.on-dark` that class resolves to a white hairline outline on ink, and on
+       `band-alt` it resolves to an ink outline on bone. Restoring the band
+       restores the button, which is what was actually being pointed at. */
+    <Sequence as="section" className="band-alt border-t" style={{ borderColor: 'var(--rule)' }} step={80}>
       <div className="shell cta-band flex flex-col items-center text-center">
         <Seq i={0} as="p" className="micro">
           Next project

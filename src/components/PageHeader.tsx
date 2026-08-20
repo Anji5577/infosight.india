@@ -13,6 +13,11 @@ import { SplitLines } from './motion/SplitLines'
  * `title` uses `.display-page`, the single heading size shared by every page
  * on the site except the home hero. Two registers total: the opening, and
  * everything else.
+ *
+ * `title` is optional because /careers opens without one, at the client's
+ * request. When it is absent no <h1> is rendered here and the page must carry
+ * its own — see the note on the grid below, and CareersClient, which promotes
+ * "Send us your work." to <h1> for exactly this reason.
  */
 export function PageHeader({
   eyebrow,
@@ -22,7 +27,7 @@ export function PageHeader({
   children,
 }: {
   eyebrow: string
-  title: string
+  title?: string
   lead?: string
   /** The page's own route. The sheet number is derived from it, never stated —
    *  see `sheetFor`. */
@@ -48,12 +53,21 @@ export function PageHeader({
         ) : null}
       </div>
 
+      {/* With a title, the lead hangs in the right four columns against it.
+          Without one, those eight columns would be an empty hole and the lead
+          would sit alone on the far right of a blank row, so the lead moves
+          left and takes the measure instead. */}
       <div className="mt-5 grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          <SplitLines as="h1" className="display-page block max-w-[16ch]">{title}</SplitLines>
-        </div>
+        {title ? (
+          <div className="lg:col-span-8">
+            <SplitLines as="h1" className="display-page block max-w-[16ch]">{title}</SplitLines>
+          </div>
+        ) : null}
         {lead ? (
-          <Seq i={4} className="self-end lg:col-span-4 lg:col-start-9">
+          <Seq
+            i={4}
+            className={title ? 'self-end lg:col-span-4 lg:col-start-9' : 'lg:col-span-7'}
+          >
             <p className="body-lg measure-tight" style={{ color: 'var(--text-secondary)' }}>
               {lead}
             </p>

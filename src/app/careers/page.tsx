@@ -48,10 +48,16 @@ export default function CareersPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
 
+      {/* No title, at the client's request. The page's <h1> is therefore
+          "Send us your work." in CareersClient — real copy already on the
+          page, promoted rather than invented. A page with no <h1> is a hard
+          failure of the axe best-practice gate, and a visually hidden one
+          would put the visible and machine-readable headlines in
+          disagreement. This is the same move the home page made when its
+          hero tagline was removed. */}
       <PageHeader
         eyebrow={`${careers.length} open ${careers.length === 1 ? 'role' : 'roles'}`}
         route="/careers"
-        title="Design the systems behind landmark buildings."
         lead={sectionLeads.careers}
       />
 

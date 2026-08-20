@@ -33,7 +33,11 @@ export function CareersClient({ roles }: { roles: Career[] }) {
               the column at both ends. */}
           <div className="lg:col-span-4 lg:flex lg:flex-col">
             <p className="eyebrow">Apply</p>
-            <h2 className="display-lg mt-3 max-w-[14ch]">Send us your work.</h2>
+            {/* The page's <h1>. /careers opens without a title at the client's
+                request, so the heading of the section that asks for the
+                application carries it. Real copy, already on the page — see
+                the note in src/app/careers/page.tsx. */}
+            <h1 className="display-lg mt-3 max-w-[14ch]">Send us your work.</h1>
             <p className="body-lg measure-tight mt-3" style={{ color: 'var(--text-secondary)' }}>
               Tell us which role fits and attach a CV. We read every application.
             </p>
