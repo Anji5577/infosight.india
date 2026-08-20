@@ -12,14 +12,11 @@ const nextConfig: NextConfig = {
     // All project/service imagery is downloaded to /public/media by
     // `npm run sync` and served locally — nothing is hotlinked in production.
     //
-    // Served UNOPTIMIZED, straight from /media, since 2026-08-20: the
-    // client's Chrome showed every image blank while Safari was fine, and
-    // the failures tracked exactly the optimizer's `/_next/image?url=...`
-    // URLs — a shape privacy extensions commonly block as tracker-style.
-    // The sources are already sized, compressed WebP, so the optimizer was
-    // mostly re-encoding work; serving the files directly removes the whole
-    // failure class. Revisit if a CDN/proxy is put in front in production.
-    unoptimized: true,
+    // A brief `unoptimized: true` lived here on 2026-08-20, blaming the
+    // optimizer for images that were "not loading" in Chrome. The optimizer
+    // was innocent — the images loaded and decoded but were never PAINTED,
+    // because Masked.tsx observed the very element whose own clip-path
+    // zeroed its intersection rect (see Masked.tsx). Reverted with that fix.
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [480, 768, 960, 1280, 1440, 1920],
     imageSizes: [20, 96, 256, 384],
