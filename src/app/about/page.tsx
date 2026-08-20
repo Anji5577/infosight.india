@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { clients } from '@content/clients'
 import { heroSlides } from '@content/hero'
 import { portraits } from '@content/portraits'
 import {
   aboutStats,
-  collaborators,
   companyBackground,
   leadershipDepth,
   management,
@@ -15,12 +15,12 @@ import {
   trackRecord,
 } from '@content/site'
 import { Media } from '@/components/Media'
-import { orderedServices, sectorTable, serviceTitle } from '@/lib/content'
+import { sectorTable } from '@/lib/content'
+import { ClientRow } from '@/components/home/ClientRow'
 import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
 import { SplitLines } from '@/components/motion/SplitLines'
 import { ContactCTA } from '@/components/ContactCTA'
-import { CoreValues } from '@/components/CoreValues'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -139,25 +139,10 @@ export default function AboutPage() {
                 </p>
               ))}
 
-              {/* 96px, not 40. The offices above and the discipline schedule
-                  below are two unrelated groups, and 40px sat them closer
-                  together than the label→value pairs inside each of them were
-                  spaced apart — the exact inversion this pass exists to fix. */}
-              {/* .ruled: closed at both ends. It drew a rule above each of
-                  eight rows and none below the last, so the schedule ended in
-                  mid-air and every rule read as an underline belonging to the
-                  row above it. */}
-              <ol className="ruled mt-24 hidden lg:block">
-                {orderedServices.map((service, i) => (
-                  <li
-                    key={service.slug}
-                    className="margin-label ruled-row flex items-baseline gap-3"
-                  >
-                    <span style={{ color: 'var(--accent)' }}>{String(i + 1).padStart(2, '0')}</span>
-                    <span>{serviceTitle(service)}</span>
-                  </li>
-                ))}
-              </ol>
+              {/* The eight-discipline schedule that hung below the offices is
+                  gone at the client's request — its extra column height was
+                  what left the blank field under the paragraphs beside it,
+                  and the disciplines are already a full section elsewhere. */}
             </Reveal>
           </div>
           {/* col-span-7/col-start-6, matching the home positioning section
@@ -229,31 +214,12 @@ export default function AboutPage() {
           <Reveal className="mt-16">
             <p className="eyebrow">Collaborations with world-class brands &amp; developers</p>
           </Reveal>
-          {/* The brands drift as a continuous ribbon — the same marquee the
-              home page's client marks run on: edges masked so names enter and
-              leave rather than clipping, paused under the pointer, and a
-              static scrollable row under reduced motion. The second copy of
-              the list exists only to make the loop seamless and is hidden
-              from assistive technology. */}
-          <Reveal delay={60} className="marquee mt-6 block py-3">
-            {/* Four copies: the animation loops at -50%, so each HALF holds the
-                list twice — twelve chips alone are narrower than an ultrawide
-                viewport and the seam would show. */}
-            <div className="marquee-track items-center">
-              {[0, 1, 2, 3].map((copy) => (
-                <ul
-                  key={copy}
-                  aria-hidden={copy > 0 || undefined}
-                  className="flex min-w-max items-center gap-1.5 pr-1.5"
-                >
-                  {collaborators.map((name) => (
-                    <li key={name}>
-                      <span className="chip">{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
+          {/* The client marks as a drifting ribbon — the same logo marquee
+              the home page runs, at the client's request, instead of the
+              text chips. The full twelve-name list stays stated in the
+              track-record prose below. */}
+          <Reveal delay={60} className="mt-6 block">
+            <ClientRow clients={clients} />
           </Reveal>
         </div>
       </section>
@@ -407,10 +373,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* --------------------------------------------- core values ------ */}
-      <section className="band-alt section-sm">
-        <CoreValues />
-      </section>
+      {/* The core-values band that closed this page is gone at the client's
+          request. */}
       <ContactCTA />
     </>
   )

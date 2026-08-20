@@ -194,3 +194,31 @@ export const collaborators = [
   'Aldar',
   'Majid Al Futtaim',
 ] as const
+
+/**
+ * The live site's home opener and milestones band, transcribed verbatim from
+ * info-sight.net (client-supplied screenshots, 2026-08-20). The chip labels
+ * link to the disciplines they name.
+ */
+export const whoWeAre = {
+  label: 'Who we are',
+  title: 'Architectural & Smart Building Consulting Firm',
+  body: 'Infosight is a premier design consultancy delivering precision engineering across Acoustics, Security, SRA, IT/ICT, IBMS, AV, Sustainability, and Project Management. Serving iconic Hospitality, Mixed-Use, Corporate, and Government landmarks, we deliver scalable and future-ready solutions.',
+  chips: [
+    { label: 'Building Acoustics', slug: 'acoustics' },
+    { label: 'Smart IBMS & AV', slug: 'ibms' },
+    { label: 'Security Risk (SRA)', slug: 'sra' },
+    { label: 'Project Management', slug: 'project-management' },
+  ],
+} as const
+
+export const trackRecordBand = {
+  title: 'Proven Track Record of Excellence',
+  lead: 'Key performance milestones achieved across global development projects',
+  stats: [
+    { value: '300+', label: 'Projects Delivered' },
+    { value: '150+', label: 'Hotels & Hospitality' },
+    { value: '20+', label: 'Govt. & Corporate' },
+    { value: '500+', label: 'Beds Healthcare' },
+  ],
+} as const
