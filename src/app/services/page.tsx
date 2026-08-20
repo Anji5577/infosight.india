@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { disciplineImages } from '@content/discipline-images'
 import { site, teamCapability } from '@content/site'
-import { orderedServices, serviceTitle } from '@/lib/content'
+import { orderedServices, serviceHero, serviceTitle } from '@/lib/content'
 import { PageHeader } from '@/components/PageHeader'
 import { Reveal } from '@/components/Reveal'
 import { CapabilityIndex } from '@/components/home/CapabilityIndex'
@@ -19,7 +18,7 @@ export default function ServicesPage() {
     slug: service.slug,
     title: serviceTitle(service),
     kicker: service.kicker,
-    image: disciplineImages[service.slug] ?? service.image,
+    image: serviceHero(service.slug)?.asset ?? service.image,
   }))
 
   const breadcrumbLd = {

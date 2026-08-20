@@ -228,13 +228,32 @@ export default function AboutPage() {
 
           <Reveal className="mt-16">
             <p className="eyebrow">Collaborations with world-class brands &amp; developers</p>
-            <ul className="mt-5 flex flex-wrap gap-1.5">
-              {collaborators.map((name) => (
-                <li key={name}>
-                  <span className="chip">{name}</span>
-                </li>
+          </Reveal>
+          {/* The brands drift as a continuous ribbon — the same marquee the
+              home page's client marks run on: edges masked so names enter and
+              leave rather than clipping, paused under the pointer, and a
+              static scrollable row under reduced motion. The second copy of
+              the list exists only to make the loop seamless and is hidden
+              from assistive technology. */}
+          <Reveal delay={60} className="marquee mt-6 block py-3">
+            {/* Four copies: the animation loops at -50%, so each HALF holds the
+                list twice — twelve chips alone are narrower than an ultrawide
+                viewport and the seam would show. */}
+            <div className="marquee-track items-center">
+              {[0, 1, 2, 3].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-hidden={copy > 0 || undefined}
+                  className="flex min-w-max items-center gap-1.5 pr-1.5"
+                >
+                  {collaborators.map((name) => (
+                    <li key={name}>
+                      <span className="chip">{name}</span>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
+            </div>
           </Reveal>
         </div>
       </section>
