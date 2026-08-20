@@ -13,7 +13,7 @@
  *   sra                           pexels.com/photo/8961008  (Kindel Media)
  *   it-ict                        pexels.com/photo/4373997  (Brett Sayles)
  *   ibms                          pexels.com/photo/13360247  (aboodi vesakaran)
- *   av                            pexels.com/photo/5103610  (Kien Tran)
+ *   av                            pexels.com/photo/1436141  (Benjamin Lehman)
  *   sustainability-green-building pexels.com/photo/4322027  (Charles Parker)
  *   project-management            pexels.com/photo/4513940  (Sami Aksu)
  */
@@ -52,10 +52,10 @@ export const disciplineImages: Record<string, MediaAsset> = {
     lqip: 'data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUAA0APxFysFCsJqSisAgBgCIJbACdOUAAvV+kNx6ka0lM0wAA/RyT2+AGZuvFANjeEBDnRscP4gbmUHzQfml87DmW9LUdZVTt7iDQkOr33Vu/a0L7dza+l2mxmHX+OWgAAA==',
   },
   'av': {
-    src: '/media/discipline-av-b.webp',
+    src: '/media/discipline-av-c.webp',
     width: 1600,
     height: 1067,
-    lqip: 'data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA0APxFysFAsJqSisAgBgCIJYwCdABiGtXgIHWuCAAD+PZ4H4RPr8/a9A6DPCVXmOL4xZdDJxuk/wF11jNa1IfSvltzvJq0BLj7JTNrIS8sRMAmnsanJN0IcOz6z+zRP4NT3IAA=',
+    lqip: 'data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoUAA0APxFysVAsJqSisAgBgCIJQBdmUABT/1dfWKHV4AD+zNUO2qHE7+tag8Y+yD5BYMD3wLqymtpNUZ6fXgDmwEc8Zhm2IHRhDhKoKw9N6hXAo8IbuEAA',
   },
   'sustainability-green-building': {
     src: '/media/discipline-sustainability-green-building.webp',

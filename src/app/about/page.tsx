@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { clients } from '@content/clients'
+import { heroSlides } from '@content/hero'
 import { portraits } from '@content/portraits'
 import {
   aboutStats,
@@ -13,6 +14,7 @@ import {
   site,
   trackRecord,
 } from '@content/site'
+import { Masked } from '@/components/Masked'
 import { Media } from '@/components/Media'
 import { sectorTable } from '@/lib/content'
 import { ClientRow } from '@/components/home/ClientRow'
@@ -20,7 +22,6 @@ import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
 import { SplitLines } from '@/components/motion/SplitLines'
 import { ContactCTA } from '@/components/ContactCTA'
-import { PageHeader } from '@/components/PageHeader'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -74,14 +75,50 @@ const MANAGEMENT_SPANS = [
 ]
 
 export default function AboutPage() {
+  // Two renders furnish the opener and the founding margin. Chosen away from
+  // the home hero's leading frames so the two pages do not open on the same
+  // photograph.
+  const aboutOpener =
+    heroSlides.find((s) => s.title === 'Legislative Assembly, Amaravati') ?? heroSlides[0]
+  const foundingPrint =
+    heroSlides.find((s) => s.title === 'Yas w Hotel Refurbishment, Abu Dhabi') ?? heroSlides[1]
+
   return (
     <>
-      {/* The photographic hero that opened this page is gone at the client's
-          request — About opens on the standard text sheet head. */}
-      <PageHeader
-        eyebrow="The practice"
-        title="ELV design across eight disciplines, since 2007."
-      />
+      {/* The full-bleed photographic hero stays gone, but the opener is no
+          longer bare type: a project render holds the right columns beside
+          the title — photography as a mounted print on the sheet, not as a
+          background the text has to fight. */}
+      <header className="shell pt-28 pb-10 sm:pt-32">
+        <Sequence step={80}>
+          <div className="grid grid-cols-1 items-end gap-x-10 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Seq i={1} as="p" className="micro">
+                The practice
+              </Seq>
+              <SplitLines as="h1" className="display-page mt-3 block max-w-[16ch]">
+                ELV design across eight disciplines, since 2007.
+              </SplitLines>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <Masked className="frame aspect-[4/3]">
+                <Media
+                  asset={aboutOpener?.image ?? null}
+                  alt={aboutOpener ? `${aboutOpener.title}, ${aboutOpener.location}` : ''}
+                  sizes="(min-width: 1024px) 40vw, 92vw"
+                  priority
+                  className="h-full w-full object-cover"
+                />
+              </Masked>
+              {aboutOpener ? (
+                <Seq i={4} as="p" className="micro mt-3">
+                  {aboutOpener.title}, {aboutOpener.location}
+                </Seq>
+              ) : null}
+            </div>
+          </div>
+        </Sequence>
+      </header>
 
       {/* ------------------------------------------------- founding ----- */}
       <section className="section-sm">
@@ -89,6 +126,22 @@ export default function AboutPage() {
           <div className="lg:col-span-3">
             <Reveal>
               <p className="margin-label">Since {site.founded}</p>
+              {/* A second print fills what was the emptiest column on the
+                  site — a render, credited, never decoration pretending to
+                  be evidence. */}
+              <Masked className="frame mt-8 hidden aspect-[3/4] lg:block" delay={120}>
+                <Media
+                  asset={foundingPrint?.image ?? null}
+                  alt={foundingPrint ? `${foundingPrint.title}, ${foundingPrint.location}` : ''}
+                  sizes="(min-width: 1024px) 22vw, 92vw"
+                  className="h-full w-full object-cover"
+                />
+              </Masked>
+              {foundingPrint ? (
+                <p className="micro mt-3 hidden lg:block">
+                  {foundingPrint.title}, {foundingPrint.location}
+                </p>
+              ) : null}
             </Reveal>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
