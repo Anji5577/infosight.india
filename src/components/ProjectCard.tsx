@@ -21,6 +21,7 @@ export function ProjectCard({
   headingLevel: Heading = 'h3',
   media = true,
   reserveTitleLines,
+  excerpt,
 }: {
   project: IndexedProject
   ratio?: Ratio
@@ -41,6 +42,11 @@ export function ProjectCard({
    * set this — there the offset is the composition.
    */
   reserveTitleLines?: number
+  /**
+   * The project's own description, clamped to three lines. Sector pages set
+   * it — the record there has to say what the project is, not just name it.
+   */
+  excerpt?: string
 }) {
   return (
     <article className="group project-card h-full">
@@ -115,6 +121,15 @@ export function ProjectCard({
               </Fragment>
             ))}
           </p>
+
+          {excerpt ? (
+            <p
+              className="mt-3 line-clamp-3 text-[0.875rem] leading-[1.6]"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {excerpt}
+            </p>
+          ) : null}
         </div>
       </Link>
     </article>

@@ -1826,11 +1826,6 @@ html {
   bottom: 0.45rem;
 }
 
-.filter-tab .filter-tab-count {
-  font-size: 0.625rem;
-  color: var(--accent);
-}
-
 /* The one shared active line the category rail slides between tabs. */
 .tab-active-line {
   position: absolute;
@@ -1838,46 +1833,6 @@ html {
   bottom: 0.45rem;
   height: 1px;
   background-color: var(--accent);
-}
-
-/* Segmented view control: a bordered pair with an ink thumb that slides to
-   the active mode. Paper label on the ink thumb measures 15.9:1. */
-.view-toggle {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-}
-
-.view-toggle-btn {
-  position: relative;
-  min-height: 40px;
-  padding-inline: 0.875rem;
-  border: 0;
-  background: none;
-  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color var(--dur-hover) var(--ease-out-expo);
-}
-
-.view-toggle-btn:hover {
-  color: var(--text-primary);
-}
-
-.view-toggle-btn[data-active='true'] {
-  color: #f0eee8;
-}
-
-.view-thumb {
-  position: absolute;
-  inset: 0;
-  background-color: var(--ink);
-  border-radius: 1px;
 }
 
 /* Card hover: the whole record lifts 4px — transform only, so it stays on

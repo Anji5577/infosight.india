@@ -123,7 +123,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
         <div className="scrim-body relative shell pb-14">
           <p className="meta data-face" style={{ color: 'var(--accent)' }}>
-            {String(index + 1).padStart(2, '0')} / 08
+            Discipline
           </p>
           <h1 className="display-page mt-3 max-w-[17ch]" style={{ color: '#fafaf8' }}>
             {title}
@@ -262,12 +262,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {group.heading ? (
                   <div className="lg:col-span-3 lg:flex lg:flex-col">
                     <h3 className="eyebrow">{group.heading}</h3>
-                    <p
-                      className="sheet-ref mt-3 block border-t pt-3 lg:mt-auto"
-                      style={{ borderColor: 'var(--rule)' }}
-                    >
-                      {String(gi + 1).padStart(2, '0')} / {String(groups.length).padStart(2, '0')}
-                    </p>
                   </div>
                 ) : null}
 
@@ -315,12 +309,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="eyebrow">Where it has been used</p>
                 <h2 className="display-lg mt-3 max-w-[14ch]">Across {spread.length} sectors.</h2>
               </Reveal>
-              <p
-                className="margin-label mt-10 hidden border-t pt-3 lg:mt-auto lg:block"
-                style={{ borderColor: 'var(--rule)' }}
-              >
-                01 — {String(spread.length).padStart(2, '0')}
-              </p>
             </div>
 
             <div className="lg:col-span-7 lg:col-start-6">

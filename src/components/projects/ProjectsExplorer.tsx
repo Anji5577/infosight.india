@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Facet, IndexedProject } from '@/lib/content'
 import { ProjectCard } from '../ProjectCard'
 
@@ -109,27 +109,12 @@ export function ProjectsExplorer({
     setQuery(q)
     setDebounced(q)
 
+    /* The visible Grid/Index switch was removed at the client's request, so
+       the grid is the one mode a visitor sees. `?view=list` still renders the
+       index sheet for anyone holding an old link. */
     const urlView = params.get('view')
     if (urlView === 'list' || urlView === 'grid') {
       setView(urlView)
-    } else {
-      let stored: string | null = null
-      try {
-        stored = window.localStorage.getItem('infosight-projects-view')
-      } catch {
-        /* storage unavailable */
-      }
-      if (stored === 'list' || stored === 'grid') {
-        setView(stored)
-      } else {
-        /**
-         * On a phone the image grid runs to ~46,000px — about 55 screens — for
-         * 73 projects. The index is 4.6× shorter and loads 6× fewer images, so
-         * it is the sane default there. An explicit choice, stored or in the
-         * URL, always wins over this.
-         */
-        setView(window.matchMedia('(max-width: 767px)').matches ? 'list' : 'grid')
-      }
     }
     hydrated.current = true
     // Intentionally mount-only: later changes are driven by the controls below.
@@ -153,15 +138,6 @@ export function ProjectsExplorer({
     const qs = next.toString()
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }, [category, region, country, debounced, view, pathname, router])
-
-  const chooseView = useCallback((next: ViewMode) => {
-    setView(next)
-    try {
-      window.localStorage.setItem('infosight-projects-view', next)
-    } catch {
-      /* non-fatal */
-    }
-  }, [])
 
   const filtered = useMemo(() => {
     const inRegion = region ? regionCountries[region] : null
@@ -208,7 +184,7 @@ export function ProjectsExplorer({
                 blinking off one and on at the next; the hover line still draws
                 through independently. Interrupting it mid-slide is safe —
                 framer replaces the in-flight transition. */}
-            {[{ value: null as string | null, label: 'All', count: projects.length }, ...categories.map((f) => ({ value: f.value as string | null, label: f.label, count: f.count }))].map(
+            {[{ value: null as string | null, label: 'All' }, ...categories.map((f) => ({ value: f.value as string | null, label: f.label }))].map(
               (f) => {
                 const isActive = category === f.value || (!category && f.value === null)
                 return (
@@ -221,7 +197,6 @@ export function ProjectsExplorer({
                     onClick={() => setCategory(f.value)}
                   >
                     {f.label}
-                    <span className="filter-tab-count">{f.count}</span>
                     {!isActive ? <span className="nav-underline" /> : null}
                     {isActive ? (
                       <motion.span
@@ -291,7 +266,10 @@ export function ProjectsExplorer({
         />
 
         <div className="ms-auto flex items-center gap-6">
-          <p className="meta data-face" aria-live="polite">
+          {/* The result count is announced, not displayed — the client asked
+              for no project numbering on screen; a screen-reader still hears
+              how far a filter narrowed the index. */}
+          <p className="visually-hidden" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
             {filtered.length !== projects.length ? ` of ${projects.length}` : ''}
           </p>
@@ -306,31 +284,6 @@ export function ProjectsExplorer({
               Clear all
             </button>
           ) : null}
-
-          {/* Segmented control: an ink thumb slides between the two modes. */}
-          <div className="view-toggle" role="group" aria-label="View mode">
-            {(['grid', 'list'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => chooseView(mode)}
-                aria-pressed={view === mode}
-                className="view-toggle-btn"
-                data-active={view === mode || undefined}
-              >
-                {view === mode ? (
-                  <motion.span
-                    layoutId="view-thumb"
-                    className="view-thumb"
-                    transition={
-                      reduceMotion ? { duration: 0 } : { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
-                    }
-                  />
-                ) : null}
-                <span className="relative z-10">{mode === 'grid' ? 'Grid' : 'Index'}</span>
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -436,11 +389,8 @@ export function ProjectsExplorer({
 
         {capped ? (
           <div className="mt-14 flex flex-col items-start gap-4 pt-6">
-            <p className="meta data-face">
-              Showing {visible.length} of {filtered.length}
-            </p>
             <button type="button" onClick={() => setShowAll(true)} className="btn btn-ghost">
-              Show all {filtered.length} projects
+              Show all projects
             </button>
           </div>
         ) : null}

@@ -67,6 +67,9 @@ for (const route of ROUTES) {
       const clipped = []
       for (const el of document.querySelectorAll('p, h1, h2, h3, h4, li, dd, dt, td, th, figcaption')) {
         if (contained(el) || clipAncestor(el)) continue
+        // Screen-reader-only content is clipped by definition — the 1px box
+        // IS the technique. This check hunts visible text being cut.
+        if (el.classList.contains('visually-hidden')) continue
         // 2px absorbs sub-pixel rounding on fractional layouts.
         if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2) {
           clipped.push(

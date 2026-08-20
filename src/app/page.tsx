@@ -143,7 +143,7 @@ export default function HomePage() {
 
           <Reveal className="mt-16 flex justify-start">
             <Link href="/projects" className="btn btn-ghost">
-              All {indexedProjects.length} projects
+              All projects
             </Link>
           </Reveal>
         </div>
@@ -174,15 +174,8 @@ export default function HomePage() {
             </Seq>
             <SplitLines as="h2" className="display-lg mt-3 block max-w-[14ch]">How the work gets done.</SplitLines>
 
-            {/* The heading's ink ended at y=8558 while the four cells beside it
-                ran to y=8773 — 215px of blank column, 58% of its own height.
-                The count and the sheet mark drop to the foot so the two columns
-                end together, the same way /services carries its 01 — 08. */}
-            <Seq i={6} className="mt-10 hidden items-baseline justify-between border-t pt-3 lg:mt-auto lg:flex" style={{ borderColor: 'var(--rule)' }}>
-              <span className="meta data-face">
-                01 — {String(differentiators.length).padStart(2, '0')}
-              </span>
-            </Seq>
+            {/* The "01 — 04" count that closed this column is gone at the
+                client's request — no bracket numerals anywhere. */}
           </div>
 
           <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">

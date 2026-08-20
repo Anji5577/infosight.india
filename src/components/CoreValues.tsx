@@ -20,12 +20,6 @@ export function CoreValues({ children }: { children?: React.ReactNode }) {
         <Reveal>
           <p className="eyebrow">Core values</p>
         </Reveal>
-        <p
-          className="margin-label mt-10 hidden border-t pt-3 lg:mt-auto lg:block"
-          style={{ borderColor: 'var(--rule)' }}
-        >
-          01 — {String(coreValues.length).padStart(2, '0')}
-        </p>
       </div>
 
       <div className="lg:col-span-9">

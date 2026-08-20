@@ -62,10 +62,6 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
   const shown = others.length > 0 ? others : lead ? [lead] : []
   const isSoleProject = others.length === 0 && shown.length === 1
 
-  /** Sectors this small have nothing to say in a glance rail or a grid. */
-  const isSmall = sector.count < 5
-  const index = sectors.findIndex((s) => s.slug === sector.slug)
-
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -99,7 +95,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
         <div className="scrim-body relative shell pb-14">
           <p className="meta data-face" style={{ color: 'var(--accent)' }}>
-            {String(index + 1).padStart(2, '0')} / {String(sectors.length).padStart(2, '0')} · Sector
+            Sector
           </p>
           <h1 className="display-page mt-3 max-w-[17ch]" style={{ color: '#fafaf8' }}>
             {sector.label}
@@ -120,74 +116,10 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
         </div>
       </section>
 
-      {/* ------------------------------------------------- at a glance --
-          Omitted where the figures are trivially small — "1 project across 1
-          country" is noise, not evidence. */}
-      {!isSmall ? (
-      <section className="section-sm">
-        <div className="shell">
-          <div className="mb-12 flex items-start justify-between pt-3">
-            <span className="sheet-ref">{sector.label}</span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* 405 × 207px carrying a 17px eyebrow — 190px of blank. The
-                countries are the one fact this section counts but never names,
-                so the margin lists them rather than being left empty. */}
-            <div className="lg:col-span-4">
-              <Reveal>
-                <p className="eyebrow">Delivered in this sector</p>
-                {/* The shared ruled block. A rule under each of ten short
-                    labels, stopping short of the column, was the exact shape
-                    of an underlined anchor — the list read as ten broken
-                    links — and it was unclosed at the foot. */}
-                <ul className="ruled mt-3 hidden lg:block">
-                  {sector.countries.map((country) => (
-                    <li key={country} className="margin-label ruled-row">
-                      {country}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            </div>
-
-            <div className="lg:col-span-7 lg:col-start-6">
-              <Reveal delay={60}>
-                <dl className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
-                  <div className="pt-4">
-                    <dt className="meta">Projects</dt>
-                    <dd className="display-lg data-face mt-3">{sector.count}</dd>
-                  </div>
-                  <div className="pt-4">
-                    <dt className="meta">Countries</dt>
-                    <dd className="display-lg data-face mt-3">{sector.countries.length}</dd>
-                  </div>
-                  <div className="pt-4">
-                    <dt className="meta">Disciplines</dt>
-                    <dd className="display-lg data-face mt-3">{sector.disciplines.length}</dd>
-                  </div>
-                </dl>
-              </Reveal>
-
-              <Reveal delay={120}>
-                <ul className="mt-10 flex flex-wrap gap-1.5">
-                  {sector.disciplines.map((d) => (
-                    <li key={d.name}>
-                      <span className="chip">
-                        {d.name} ({d.count})
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
-                  Counts are the number of projects in this sector recording each discipline.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-      ) : null}
+      {/* The "at a glance" block that stood here — countries served, three
+          counted figures, discipline chips and their footnote — is gone at
+          the client's request: no numerals on sector pages. The projects
+          themselves, each with its description, carry the section instead. */}
 
       {/* ---------------------------------------------------- projects -- */}
       <section className="band-alt section-sm">
@@ -212,7 +144,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
               className="meta shrink-0 self-start border-b pb-1"
               style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
             >
-              {hasMore ? `All ${sector.count} in the index` : 'Open in the index'}
+              Open the full index
             </Link>
           </Reveal>
 
@@ -226,7 +158,12 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
             {shown.map((project, i) => (
               <li key={project.slug}>
                 <Reveal delay={(i % 3) * 60}>
-                  <ProjectCard project={project} ratio="portrait" media={!isSoleProject} />
+                  <ProjectCard
+                    project={project}
+                    ratio="portrait"
+                    media={!isSoleProject}
+                    excerpt={project.description}
+                  />
                 </Reveal>
               </li>
             ))}
@@ -234,15 +171,12 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
           {hasMore ? (
             <div className="mt-14 flex flex-col items-start gap-4 pt-6">
-              <p className="meta data-face">
-                Showing {others.length + 1} of {sector.count}
-              </p>
               <Link
                 href={`/projects?sector=${encodeURIComponent(sector.category)}`}
                 prefetch={false}
                 className="btn btn-ghost"
               >
-                All {sector.count} {sector.label.toLowerCase()} projects
+                All {sector.label.toLowerCase()} projects
               </Link>
             </div>
           ) : null}
@@ -265,8 +199,10 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
                     style={{ borderColor: 'var(--rule)' }}
                   >
                     <span className="display-sm">{s.label}</span>
-                    <span className="data-face text-[0.8125rem]" style={{ color: 'var(--text-muted)' }}>
-                      {s.count}
+                    <span aria-hidden style={{ color: 'var(--text-muted)' }}>
+                      <svg width="20" height="10" viewBox="0 0 20 10" fill="none">
+                        <path d="M0 5h18M14 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" />
+                      </svg>
                     </span>
                   </Link>
                 </li>
