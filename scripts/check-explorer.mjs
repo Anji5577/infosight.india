@@ -16,16 +16,14 @@ if (!/of 73/.test(deep)) fails.push('deep link did not filter')
 if (!isList) fails.push('view=list not restored')
 await p.close()
 
-// 2. Search narrows and writes to the URL.
+// 2. Search deep link narrows. The visible search field was removed at the
+//    client's request; ?q= remains the contract for shared links.
 p = await b.newPage()
-await p.goto(`${B}/projects`, { waitUntil: 'networkidle2' })
-await p.type('#project-search', 'hilton')
+await p.goto(`${B}/projects?q=hilton`, { waitUntil: 'networkidle2' })
 await new Promise(r => setTimeout(r, 900))
 const searched = await count(p)
-const url = p.url()
-console.log('search "hilton"', searched, '|', url.replace(B, ''))
-if (!/of 73/.test(searched)) fails.push('search did not filter')
-if (!url.includes('q=hilton')) fails.push('search not synced to URL')
+console.log('q=hilton       ', searched)
+if (!/of 73/.test(searched)) fails.push('q deep link did not filter')
 await p.close()
 
 // 3. Multi-term search works across fields.

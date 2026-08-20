@@ -1953,6 +1953,20 @@ html {
   opacity: 0.42;
 }
 
+/* The plate's print eases wider while the whole cell is under the pointer —
+   the frame's own hover only fires over the image itself. */
+.cap-cell:hover .frame img,
+.cap-cell:focus-visible .frame img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-cell:hover .frame img,
+  .cap-cell:focus-visible .frame img {
+    transform: none;
+  }
+}
+
 /* Crimson hairline that draws left-to-right on card hover. */
 .hairline {
   position: relative;

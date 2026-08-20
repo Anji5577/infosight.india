@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { sectionLeads, site } from '@content/site'
 import { Suspense } from 'react'
-import { categoryFacets, countryFacets, indexedProjects, regionCountries, regionFacets } from '@/lib/content'
+import { categoryFacets, indexedProjects, regionCountries } from '@/lib/content'
 import { ProjectsExplorer } from '@/components/projects/ProjectsExplorer'
 import { ContactCTA } from '@/components/ContactCTA'
 import { Reveal } from '@/components/Reveal'
@@ -56,8 +56,6 @@ export default function ProjectsPage() {
         <ProjectsExplorer
           projects={explorerProjects}
           categories={categoryFacets}
-          regions={regionFacets}
-          countries={countryFacets}
           regionCountries={regionCountries}
         />
       </Suspense>

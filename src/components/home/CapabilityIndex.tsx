@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ServiceLink } from '../Header'
+import { Media } from '../Media'
 import { Seq, Sequence } from '../motion/Sequence'
 
 /**
@@ -34,13 +35,24 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
           <Link
             href={`/services/${service.slug}`}
             prefetch={false}
-            className="cap-cell group flex h-full flex-col p-6 lg:min-h-[15rem] lg:p-7"
+            className="cap-cell group flex h-full flex-col p-6 lg:p-7"
           >
             <span className="micro" style={{ color: 'var(--accent)' }}>
               {String(i + 1).padStart(2, '0')}
             </span>
 
-            <span className="display-sm mt-4 block max-w-[14ch]">{service.title}</span>
+            {/* The discipline's own photograph as a print inside the plate —
+                uncovered with the cell's arrival, eased wider on hover. */}
+            <span className="frame mt-4 block aspect-[3/2]">
+              <Media
+                asset={service.image}
+                alt=""
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
+                className="h-full w-full object-cover"
+              />
+            </span>
+
+            <span className="display-sm mt-5 block max-w-[14ch]">{service.title}</span>
 
             <span className="micro mt-3 block">{service.kicker}</span>
 

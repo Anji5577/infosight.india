@@ -9,57 +9,6 @@ import { ProjectCard } from '../ProjectCard'
 
 type ViewMode = 'grid' | 'list'
 
-type FilterSelectProps = {
-  id: string
-  label: string
-  facets: Facet[]
-  value: string | null
-  onChange: (value: string | null) => void
-  allLabel: string
-}
-
-/**
- * One facet as a compact inline select, sized to sit inside the single control
- * rail rather than in a labelled column of its own. The label is announced,
- * not shown — the collapsed value ("All Regions") already says what the
- * control is. Counts live in the option text.
- */
-function FilterSelect({ id, label, facets, value, onChange, allLabel }: FilterSelectProps) {
-  return (
-    <div className="relative">
-      <select
-        id={id}
-        aria-label={label}
-        value={value ?? ''}
-        onChange={(e) => onChange(e.target.value || null)}
-        className="data-face min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.6875rem] uppercase transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto sm:min-w-[10.5rem]"
-        style={{
-          borderColor: 'var(--rule-strong)',
-          color: value ? 'var(--text-primary)' : 'var(--text-secondary)',
-        }}
-      >
-        <option value="">{allLabel}</option>
-        {facets.map((f) => (
-          <option key={f.value} value={f.value}>
-            {f.label} ({f.count})
-          </option>
-        ))}
-      </select>
-      <svg
-        width="11"
-        height="7"
-        viewBox="0 0 11 7"
-        fill="none"
-        aria-hidden
-        className="pointer-events-none absolute right-1 bottom-4"
-        style={{ color: 'var(--text-muted)' }}
-      >
-        <path d="M1 1l4.5 4.5L10 1" stroke="currentColor" strokeWidth="1.2" />
-      </svg>
-    </div>
-  )
-}
-
 function matches(project: IndexedProject, query: string): boolean {
   if (!query) return true
   const haystack = `${project.name} ${project.countryLabel} ${project.country} ${project.categoryLabel} ${project.scope_of_work}`.toLowerCase()
@@ -73,15 +22,11 @@ function matches(project: IndexedProject, query: string): boolean {
 export function ProjectsExplorer({
   projects,
   categories,
-  regions,
-  countries,
   regionCountries,
 }: {
   projects: IndexedProject[]
   categories: Facet[]
-  regions: Facet[]
-  countries: Facet[]
-  /** Region → the country values it covers, so one chip filters several. */
+  /** Region → the country values it covers, so one URL param filters several. */
   regionCountries: Record<string, string[]>
 }) {
   const router = useRouter()
@@ -177,7 +122,7 @@ export function ProjectsExplorer({
           else (search, the two location facets, the count, the view) shares
           one quiet utility rail below it. Two hairline rows replace what was
           a four-column labelled panel plus a separate control bar. */}
-      <div className="shell border-t" style={{ borderColor: 'var(--rule)' }}>
+      <div className="shell border-y" style={{ borderColor: 'var(--rule)' }}>
         <div className="scroll-x">
           {/* Distributed across the full measure on desktop — a contents line
               that owns its row — and a one-flick scroll on a phone. */}
@@ -223,87 +168,14 @@ export function ProjectsExplorer({
         </div>
       </div>
 
-      {/* -------------------------------------------- the utility rail --- */}
-      <div
-        className="shell flex flex-wrap items-center gap-x-7 gap-y-1 border-y py-1.5"
-        style={{ borderColor: 'var(--rule)' }}
-      >
-        <div className="relative min-w-0 grow basis-56 sm:max-w-72">
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 14 14"
-            fill="none"
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2" />
-            <path d="M9.8 9.8L13 13" stroke="currentColor" strokeWidth="1.2" />
-          </svg>
-          <input
-            id="project-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects"
-            aria-label="Search projects"
-            className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 pl-6 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
-            style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Clear search"
-              className="absolute top-1/2 right-0 grid h-8 w-8 -translate-y-1/2 place-items-center"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
-                <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
-            </button>
-          ) : null}
-        </div>
-
-        <FilterSelect
-          id="filter-region"
-          label="Region"
-          allLabel="All Regions"
-          facets={regions}
-          value={region}
-          onChange={setRegion}
-        />
-        <FilterSelect
-          id="filter-country"
-          label="Country"
-          allLabel="All Countries"
-          facets={countries}
-          value={country}
-          onChange={setCountry}
-        />
-
-        <div className="ms-auto flex items-center gap-6">
-          {/* The result count is announced, not displayed — the client asked
-              for no project numbering on screen; a screen-reader still hears
-              how far a filter narrowed the index. */}
-          <p className="visually-hidden" aria-live="polite">
-            {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
-            {filtered.length !== projects.length ? ` of ${projects.length}` : ''}
-          </p>
-
-          {active ? (
-            <button
-              type="button"
-              onClick={reset}
-              className="meta min-h-[44px] transition-colors hover:text-[var(--accent)]"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Clear all
-            </button>
-          ) : null}
-        </div>
-      </div>
+      {/* The utility rail that sat here — search field, region and country
+          selects — is gone at the client's request. The category rail is the
+          filter; ?q=, ?region= and ?country= deep links still work for anyone
+          holding one. The result count stays announced for screen readers. */}
+      <p className="visually-hidden" aria-live="polite">
+        {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
+        {filtered.length !== projects.length ? ` of ${projects.length}` : ''}
+      </p>
 
       <div className="shell pt-6 pb-24">
         {filtered.length === 0 ? (
