@@ -127,12 +127,17 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
           motion and absent in browsers without support). */}
       <div className="hero-full-media hero-parallax">
         {slides.map((slide, i) => (
+          /* The incoming frame is wiped on left-to-right (`.hero-slide-in`) —
+             the plotter laying the next print — over a slow crossfade that
+             lets the outgoing frame linger beneath it. Reduced motion gets the
+             plain fade. */
           <div
             key={slide.id}
-            className="absolute inset-0"
+            className={`absolute inset-0 ${motion && i === index ? 'hero-slide-in' : ''}`}
             style={{
               opacity: i === index ? 1 : 0,
-              transition: 'opacity 1400ms cubic-bezier(0.16,1,0.3,1)',
+              zIndex: i === index ? 2 : 1,
+              transition: 'opacity 1200ms cubic-bezier(0.16,1,0.3,1)',
             }}
             aria-hidden={i !== index}
           >
@@ -189,12 +194,11 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
               {/* Keyed on the slide: the caption arrives with each frame
                   rather than swapping mid-word. Reduced motion renders it
                   simply present. */}
+              {/* The "Selected project · NN / NN" counter is gone at the
+                  client's request — the timed markers alongside already say
+                  where the rotation stands. */}
               <div key={active?.id ?? index} className="hero-caption">
-                <p className="micro" style={{ color: 'var(--accent)' }}>
-                  Selected project · {String(index + 1).padStart(2, '0')} /{' '}
-                  {String(slides.length).padStart(2, '0')}
-                </p>
-                <p className="display-sm mt-3">{active?.title}</p>
+                <p className="display-sm">{active?.title}</p>
                 <p className="micro mt-3">{active?.location}</p>
               </div>
             </div>

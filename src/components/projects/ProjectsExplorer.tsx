@@ -32,7 +32,7 @@ function FilterSelect({ id, label, facets, value, onChange, allLabel }: FilterSe
         aria-label={label}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto sm:min-w-[10.5rem]"
+        className="data-face min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.6875rem] uppercase transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto sm:min-w-[10.5rem]"
         style={{
           borderColor: 'var(--rule-strong)',
           color: value ? 'var(--text-primary)' : 'var(--text-secondary)',
@@ -223,6 +223,18 @@ export function ProjectsExplorer({
         style={{ borderColor: 'var(--rule)' }}
       >
         <div className="relative min-w-0 grow basis-56 sm:max-w-72">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 14 14"
+            fill="none"
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <circle cx="6" cy="6" r="5" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M9.8 9.8L13 13" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
           <input
             id="project-search"
             type="search"
@@ -230,7 +242,7 @@ export function ProjectsExplorer({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects"
             aria-label="Search projects"
-            className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
+            className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 pl-6 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
             style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
           />
           {query ? (

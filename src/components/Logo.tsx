@@ -39,14 +39,19 @@ export function Logo({
 }) {
   return (
     <Link href="/" className={className} aria-label="Infosight — home">
+      {/* logo@3x.png is a lanczos-smoothed 1038×51 upscale of the 346×17
+          original, generated so the browser downsamples from a smooth source
+          instead of stretching the tiny one — which is what let the mark grow
+          past the 184px ceiling measured in the comment above. The vector
+          original from the client is still the proper fix. */}
       <Image
-        src="/brand/logo.png"
+        src="/brand/logo@3x.png"
         alt="Infosight"
-        width={346}
-        height={17}
+        width={1038}
+        height={51}
         priority
         className={`h-auto ${
-          size === 'lg' ? 'w-[168px] sm:w-[196px]' : 'w-[152px] sm:w-[184px]'
+          size === 'lg' ? 'w-[200px] sm:w-[240px]' : 'w-[184px] sm:w-[232px]'
         }`}
       />
       {tagline ? (

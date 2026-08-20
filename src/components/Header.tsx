@@ -122,8 +122,12 @@ export function Header({
     >
       {/* A fixed 84px at every scroll position. It used to drop to 68px past
           24px of scroll, which moved the wordmark and the whole nav mid-read.
-          The client asked for one size, always. */}
-      <div className="shell flex items-center justify-between gap-8" style={{ height: 84 }}>
+          The client asked for one size, always.
+
+          Full-bleed, not shell-bound: the client asked for the wordmark in the
+          true top-left corner and the nav in the true top-right, so the header
+          runs the whole viewport instead of stopping at the 1440px shell. */}
+      <div className="flex items-center justify-between gap-8 px-5 sm:px-8" style={{ height: 84 }}>
         <Logo className="shrink-0" />
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -247,7 +251,7 @@ export function Header({
         }}
         aria-hidden={!mobileOpen}
       >
-        <div className="shell flex h-[84px] items-center justify-between">
+        <div className="flex h-[84px] items-center justify-between px-5 sm:px-8">
           <Logo />
           <button
             type="button"
