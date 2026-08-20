@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { clients } from '@content/clients'
-import { heroSlides } from '@content/hero'
 import { portraits } from '@content/portraits'
 import {
   aboutStats,
@@ -21,6 +20,7 @@ import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
 import { SplitLines } from '@/components/motion/SplitLines'
 import { ContactCTA } from '@/components/ContactCTA'
+import { PageHeader } from '@/components/PageHeader'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -74,82 +74,23 @@ const MANAGEMENT_SPANS = [
 ]
 
 export default function AboutPage() {
-  // The civic hero image carries the most weight of any asset on the site.
-  const opener = heroSlides.find((s) => s.title === 'High Court, Amaravati') ?? heroSlides[0]
-
   return (
     <>
-      {/* ----------------------------------------------------- hero ----- */}
-      <section className="on-dark relative isolate flex min-h-[68svh] flex-col justify-end overflow-hidden">
-        {/* Full-colour photograph. The duotone treatment that used to guarantee
-            contrast here is gone, so the scrim below carries it instead — see
-            .hero-scrim in globals.css for the worst-case arithmetic, and
-            scripts/check-hero-contrast.mjs, which samples the real pixels
-            behind this headline rather than trusting it. */}
-        <div className="media-fill hero-parallax -z-20">
-          <Media
-            asset={opener?.image ?? null}
-            alt={`${opener?.title}, ${opener?.location}`}
-            sizes="100vw"
-            priority
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <Sequence className="scrim-body relative shell pb-14" step={80}>
-          <Seq i={1} as="p" className="micro" style={{ color: 'rgb(250 250 248 / 0.78)' }}>
-            The practice
-          </Seq>
-          <SplitLines as="h1" className="display-page mt-3 block max-w-[17ch]" style={{ color: '#fafaf8' }}>
-            ELV design across eight disciplines, since 2007.
-          </SplitLines>
-          {opener ? (
-            <Seq
-              i={4}
-              as="p"
-              className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <span className="micro" style={{ color: 'rgb(250 250 248 / 0.82)' }}>
-                {opener.title}, {opener.location}
-              </span>
-              <span className="micro" style={{ color: 'rgb(250 250 248 / 0.82)' }}>
-                Acoustics · Security · IT · AV · IBMS
-              </span>
-            </Seq>
-          ) : null}
-        </Sequence>
-      </section>
+      {/* The photographic hero that opened this page is gone at the client's
+          request — About opens on the standard text sheet head. */}
+      <PageHeader
+        eyebrow="The practice"
+        title="ELV design across eight disciplines, since 2007."
+      />
 
       {/* ------------------------------------------------- founding ----- */}
-      <section className="section">
+      <section className="section-sm">
         <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* This margin was 294 × 619px holding a single 17px eyebrow — 602px
-              of unmarked blank, the largest void on the site, against
-              ART-DIRECTION.md's own rule that emptiness is marked by a label or
-              an index and never left blank. The home page's positioning section
-              solved exactly this (405 × 404px, 404px of ink) and the fix was
-              never propagated. Same treatment here: the offices, then the
-              eight-discipline schedule that the paragraph beside it names in
-              prose. Every row is a real service record. */}
           <div className="lg:col-span-3">
             <Reveal>
               <p className="margin-label">Since {site.founded}</p>
-              {offices.map((office) => (
-                <p key={office.region} className="margin-label mt-1">
-                  {office.region}
-                </p>
-              ))}
-
-              {/* The eight-discipline schedule that hung below the offices is
-                  gone at the client's request — its extra column height was
-                  what left the blank field under the paragraphs beside it,
-                  and the disciplines are already a full section elsewhere. */}
             </Reveal>
           </div>
-          {/* col-span-7/col-start-6, matching the home positioning section
-              exactly. The lead ran 851px here against 739px there, and no
-              measure class closed the gap — .measure (65ch) never bound at all
-              and .measure-tight (52ch) capped at 840px. The column width was
-              the difference, not the measure. */}
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal>
               <p className="lead measure">{positioning}</p>
@@ -160,6 +101,53 @@ export default function AboutPage() {
               </p>
             </Reveal>
           </div>
+        </div>
+
+        {/* The offices, set as the proper ruled schedule the client asked for
+            — the sector table's own language — instead of the loose label
+            stack that ran down the margin. */}
+        <div className="shell mt-14">
+          <Reveal delay={120} className="scroll-x block">
+            <table className="spec-table min-w-[44rem]">
+              <caption className="visually-hidden">
+                Offices, with address, phone and email
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="w-[14rem]">
+                    Office
+                  </th>
+                  <th scope="col">Address</th>
+                  <th scope="col" className="w-[11rem]">
+                    Phone
+                  </th>
+                  <th scope="col" className="w-[14rem]">
+                    Email
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {offices.map((office) => (
+                  <tr key={office.region}>
+                    <th scope="row" className="display-sm font-normal">
+                      {office.region}
+                    </th>
+                    <td className="meta">{office.lines.join(', ')}</td>
+                    <td className="data-face text-[0.8125rem]">
+                      <a href={`tel:${office.phoneHref}`} className="transition-colors hover:text-[var(--accent)]">
+                        {office.phone}
+                      </a>
+                    </td>
+                    <td className="data-face text-[0.8125rem]">
+                      <a href={`mailto:${office.email}`} className="transition-colors hover:text-[var(--accent)]">
+                        {office.email}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
         </div>
       </section>
 

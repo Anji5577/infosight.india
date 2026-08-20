@@ -124,8 +124,17 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
       {/* `.hero-parallax`: the one licensed scroll-scrubbed hero. As the page
           scrolls away the photograph holds a fraction of its position (native
           scroll-driven animation, off the main thread; inert under reduced
-          motion and absent in browsers without support). */}
-      <div className="hero-full-media hero-parallax">
+          motion and absent in browsers without support).
+
+          Tapping the photograph advances to the next frame — a supplementary
+          gesture at the client's request. The labelled tab controls below
+          remain the accessible way to choose a slide, so this layer stays
+          out of the accessibility tree. */}
+      <div
+        className="hero-full-media hero-parallax cursor-pointer"
+        onClick={() => setIndex((i) => (i + 1) % slides.length)}
+        aria-hidden
+      >
         {slides.map((slide, i) => (
           /* The incoming frame is wiped on left-to-right (`.hero-slide-in`) —
              the plotter laying the next print — over a slow crossfade that

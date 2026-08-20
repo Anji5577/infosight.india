@@ -32,7 +32,8 @@ const BASE = process.env.BASE ?? 'http://127.0.0.1:4399'
 /** Routes with a full-bleed photographic hero, and the text that sits on it. */
 const ROUTES = [
   { route: '/', label: 'home', rotates: true },
-  { route: '/about', label: 'about', rotates: false },
+  // /about no longer opens on a photograph — its hero became a text opener
+  // at the client's request (2026-08-20).
   { route: '/projects/high-court-amaravati', label: 'project-detail', rotates: false },
   { route: '/services/acoustics', label: 'service-acoustics', rotates: false },
   { route: '/sectors/hospitality', label: 'sector-hospitality', rotates: false },
