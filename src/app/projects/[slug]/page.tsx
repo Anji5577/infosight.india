@@ -20,7 +20,6 @@ import {
   SERVICE_TITLES,
 } from '@/lib/content'
 import { ContactCTA } from '@/components/ContactCTA'
-import { SheetRef, sheetFor } from '@/components/SheetRef'
 import { Media } from '@/components/Media'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Reveal } from '@/components/Reveal'
@@ -132,7 +131,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="section-sm">
         <div className="shell">
           <div className="mb-12 flex items-start justify-between pt-3">
-            <SheetRef sheet={sheetFor('/projects')!} section="PROJECT" />
             <span className="sheet-ref">{categoryLabel(project.category)}</span>
           </div>
         </div>

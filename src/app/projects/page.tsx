@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { sectionLeads, site } from '@content/site'
 import { Suspense } from 'react'
 import { categoryFacets, countryFacets, indexedProjects, regionCountries, regionFacets } from '@/lib/content'
-import { PageHeader } from '@/components/PageHeader'
 import { ProjectsExplorer } from '@/components/projects/ProjectsExplorer'
 import { ContactCTA } from '@/components/ContactCTA'
+import { Reveal } from '@/components/Reveal'
 
 export const metadata: Metadata = {
   title: 'Projects',
@@ -42,12 +42,19 @@ export default function ProjectsPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
-      <PageHeader
-        eyebrow={`${indexedProjects.length} projects · 11 countries`}
-        route="/projects"
-        title="A portfolio built across four continents."
-        lead={sectionLeads.projects}
-      />
+      {/* The editorial opener that stood here — statement headline, lead
+          paragraph — is gone at the client's request. The index opens on its
+          own controls; one compact row keeps the page titled and accessible. */}
+      <header className="shell pt-28 pb-8 sm:pt-32">
+        <Reveal>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h1 className="display-md">Projects</h1>
+            <p className="meta data-face">
+              {indexedProjects.length} projects · {countryFacets.length} countries
+            </p>
+          </div>
+        </Reveal>
+      </header>
 
       {/* useSearchParams needs a Suspense boundary in a statically rendered
           route; the fallback holds the control rail's height so nothing jumps. */}

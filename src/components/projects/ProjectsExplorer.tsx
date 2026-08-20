@@ -15,37 +15,30 @@ type FilterSelectProps = {
   facets: Facet[]
   value: string | null
   onChange: (value: string | null) => void
-  /** Count shown against the "All" option. */
-  total?: number
   allLabel: string
 }
 
 /**
- * One facet as a select.
- *
- * These were rails of bordered chips — 19 of them across three groups, 218px of
- * control above the first project. The client asked for the two-dropdown panel
- * their own site uses. `appearance-none` plus the site's own chevron keeps the
- * OS control chrome out; the counts move into the option text, which is the one
- * thing a select costs — they are no longer visible until it is opened.
+ * One facet as a compact inline select, sized to sit inside the single control
+ * rail rather than in a labelled column of its own. The label is announced,
+ * not shown — the collapsed value ("All Regions") already says what the
+ * control is. Counts live in the option text.
  */
-function FilterSelect({ id, label, facets, value, onChange, total, allLabel }: FilterSelectProps) {
+function FilterSelect({ id, label, facets, value, onChange, allLabel }: FilterSelectProps) {
   return (
-    <div className="relative flex min-w-0 flex-col">
-      <label htmlFor={id} className="eyebrow mb-3">
-        {label}
-      </label>
+    <div className="relative">
       <select
         id={id}
+        aria-label={label}
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value || null)}
-        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-8 text-[0.9375rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
-        style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
+        className="min-h-[44px] w-full appearance-none border-b bg-transparent py-2 pr-7 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)] sm:w-auto"
+        style={{
+          borderColor: 'var(--rule-strong)',
+          color: value ? 'var(--text-primary)' : 'var(--text-secondary)',
+        }}
       >
-        <option value="">
-          {allLabel}
-          {total !== undefined ? ` (${total})` : ''}
-        </option>
+        <option value="">{allLabel}</option>
         {facets.map((f) => (
           <option key={f.value} value={f.value}>
             {f.label} ({f.count})
@@ -104,7 +97,6 @@ export function ProjectsExplorer({
   const [view, setView] = useState<ViewMode>('grid')
   /** Grid is capped until the visitor asks for the rest. */
   const [showAll, setShowAll] = useState(false)
-  const [filtersOpen, setFiltersOpen] = useState(false)
   const hydrated = useRef(false)
 
   // Read shareable state once, on mount. A filtered index should survive a
@@ -203,118 +195,104 @@ export function ProjectsExplorer({
 
   return (
     <>
-      {/* The three facet rows plus search occupy ~700px before a single project
-          appears on a phone, so they collapse behind a control there. Always
-          open from `md` up, where there is room. */}
-      <div className="shell md:hidden">
-        <button
-          type="button"
-          onClick={() => setFiltersOpen((o) => !o)}
-          aria-expanded={filtersOpen}
-          aria-controls="project-filters"
-          className="meta flex min-h-[48px] w-full items-center justify-between border-y"
-          style={{ borderColor: 'var(--rule)' }}
-        >
-          <span>Filter &amp; search</span>
-          <span className="data-face" style={{ color: 'var(--accent)' }}>
-            {filtersOpen ? '—' : '+'}
-          </span>
-        </button>
-      </div>
-
-      <div
-        id="project-filters"
-        className={`shell flex-col gap-5 pt-5 pb-5 md:flex md:pt-0 ${filtersOpen ? 'flex' : 'hidden'}`}
-      >
-        {/* Four controls on one row, not three plus an orphan. Search sat on
-            its own line under the three selects with two thirds of the width
-            empty beside it, so the block read as a 3-column table with a
-            stray field beneath it. On one row the four labels form a single
-            head rule and the four fields a single row of cells — which is the
-            sector table's head, and the reason this row is in the list of
-            components that adopt it.
-
-            As chip rails these groups ran 218px tall and pushed the first
-            project card past the fold on a 900px viewport. */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
-          <FilterSelect
-            id="filter-category"
-            label="Category"
-            allLabel="All Categories"
-            facets={categories}
-            value={category}
-            onChange={setCategory}
-            total={projects.length}
-          />
-          <FilterSelect
-            id="filter-country"
-            label="Country"
-            allLabel="All Countries"
-            facets={countries}
-            value={country}
-            onChange={setCountry}
-          />
-          <FilterSelect
-            id="filter-region"
-            label="Region"
-            allLabel="All Regions"
-            facets={regions}
-            value={region}
-            onChange={setRegion}
-          />
-
-        {/* Label above the control, matching the three selects. It sat beside
-            the field on a 7rem margin grid, which read as a fourth, different
-            kind of control. */}
-        <div className="flex min-w-0 flex-col">
-          <label htmlFor="project-search" className="eyebrow mb-3">
-            Search
-          </label>
-          <div className="relative">
-            <input
-              id="project-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Project, country or discipline"
-              className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 text-[0.9375rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
-              style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
-            />
-            {query ? (
+      {/* ------------------------------------------- the category rail ---
+          The primary filter as a single row of plotted tabs — the same drawn
+          underline as the site nav, one flick to scan on a phone. Everything
+          else (search, the two location facets, the count, the view) shares
+          one quiet utility rail below it. Two hairline rows replace what was
+          a four-column labelled panel plus a separate control bar. */}
+      <div className="shell border-t" style={{ borderColor: 'var(--rule)' }}>
+        <div className="scroll-x">
+          <div className="flex min-w-max items-baseline gap-7" role="group" aria-label="Filter by sector">
+            <button
+              type="button"
+              className="filter-tab"
+              data-active={!category || undefined}
+              aria-pressed={!category}
+              onClick={() => setCategory(null)}
+            >
+              All
+              <span className="filter-tab-count">{projects.length}</span>
+              <span className="nav-underline" data-active={!category || undefined} />
+            </button>
+            {categories.map((f) => (
               <button
+                key={f.value}
                 type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear search"
-                className="absolute top-1/2 right-0 grid h-8 w-8 -translate-y-1/2 place-items-center"
-                style={{ color: 'var(--text-muted)' }}
+                className="filter-tab"
+                data-active={category === f.value || undefined}
+                aria-pressed={category === f.value}
+                onClick={() => setCategory(category === f.value ? null : f.value)}
               >
-                <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
-                  <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.3" />
-                </svg>
+                {f.label}
+                <span className="filter-tab-count">{f.count}</span>
+                <span className="nav-underline" data-active={category === f.value || undefined} />
               </button>
-            ) : null}
+            ))}
           </div>
         </div>
-        </div>
       </div>
 
-      {/* Result count, view toggle and reset — the index's control rail. */}
+      {/* -------------------------------------------- the utility rail --- */}
       <div
-        className="shell flex flex-wrap items-center justify-between gap-4 border-t py-3"
+        className="shell flex flex-wrap items-center gap-x-7 gap-y-1 border-y py-1.5"
         style={{ borderColor: 'var(--rule)' }}
       >
-        <p className="meta data-face" aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
-          {filtered.length !== projects.length ? ` of ${projects.length}` : ''}
-        </p>
+        <div className="relative min-w-0 grow basis-56 sm:max-w-72">
+          <input
+            id="project-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search projects"
+            aria-label="Search projects"
+            className="min-h-[44px] w-full border-b bg-transparent py-2 pr-8 text-[0.8125rem] transition-[color,background-color,border-color] focus:border-b-[var(--accent)]"
+            style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
+          />
+          {query ? (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="absolute top-1/2 right-0 grid h-8 w-8 -translate-y-1/2 place-items-center"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden>
+                <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
 
-        <div className="flex items-center gap-5">
+        <FilterSelect
+          id="filter-region"
+          label="Region"
+          allLabel="All Regions"
+          facets={regions}
+          value={region}
+          onChange={setRegion}
+        />
+        <FilterSelect
+          id="filter-country"
+          label="Country"
+          allLabel="All Countries"
+          facets={countries}
+          value={country}
+          onChange={setCountry}
+        />
+
+        <div className="ms-auto flex items-center gap-6">
+          <p className="meta data-face" aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? 'project' : 'projects'}
+            {filtered.length !== projects.length ? ` of ${projects.length}` : ''}
+          </p>
+
           {active ? (
             <button
               type="button"
               onClick={reset}
-              className="meta border-b pb-0.5 transition-colors"
-              style={{ borderColor: 'var(--rule-strong)', color: 'var(--text-primary)' }}
+              className="meta min-h-[44px] transition-colors hover:text-[var(--accent)]"
+              style={{ color: 'var(--text-primary)' }}
             >
               Clear all
             </button>

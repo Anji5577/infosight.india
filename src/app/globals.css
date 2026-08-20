@@ -1782,8 +1782,8 @@ html {
   transition: transform var(--dur-hover) var(--ease-out-expo);
 }
 
-a:hover > .nav-underline,
-a:focus-visible > .nav-underline {
+:is(a, button):hover > .nav-underline,
+:is(a, button):focus-visible > .nav-underline {
   transform: scaleX(1);
   transform-origin: left center;
 }
@@ -1792,15 +1792,49 @@ a:focus-visible > .nav-underline {
   transform: scaleX(1);
 }
 
-/* Capability index rows. The whole row shifts right by one indent step while
-   the arrow extends — the schedule acknowledges the pointer the way a drawing
-   register would: by moving the entry, not by recolouring the ground. */
-.index-row {
-  transition:
-    padding-left var(--dur-hover) var(--ease-out-expo),
-    color var(--dur-hover) var(--ease-out-expo);
+/* Filter tabs — the project index's category rail. Same register as the rest
+   of the plotter metadata, same drawn underline as the primary nav; the
+   active category holds a full line and ink weight. */
+.filter-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding-block: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--dur-hover) var(--ease-out-expo);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding-inline: 0;
 }
 
+.filter-tab:hover,
+.filter-tab[data-active='true'] {
+  color: var(--text-primary);
+}
+
+.filter-tab > .nav-underline {
+  inset-inline: 0;
+  bottom: 0.45rem;
+}
+
+.filter-tab .filter-tab-count {
+  font-size: 0.625rem;
+  color: var(--accent);
+}
+
+/* Capability index rows. The whole row shifts right by one indent step while
+   the arrow extends — the schedule acknowledges the pointer the way a drawing
+   register would: by moving the entry, not by recolouring the ground.
+   (The transition lives with the focus-dim block further down.) */
 .index-row:hover,
 .index-row:focus-visible {
   padding-left: 0.875rem;
@@ -1811,6 +1845,42 @@ a:focus-visible > .nav-underline {
   .index-row:focus-visible {
     padding-left: 0;
   }
+}
+
+/* While one row is under the pointer the rest of the schedule recedes —
+   the list reads the hovered entry aloud. Opacity only, no motion. */
+.index-list:hover .index-row:not(:hover) {
+  opacity: 0.38;
+}
+
+.index-row {
+  transition:
+    padding-left var(--dur-hover) var(--ease-out-expo),
+    color var(--dur-hover) var(--ease-out-expo),
+    opacity var(--dur-hover) var(--ease-out-expo);
+}
+
+/* The active row's numeral at plot scale, half tucked behind the reference
+   print's top edge — a figure number on a drawing sheet. Decorative and
+   aria-hidden; the plate under the photograph states the same fact in text. */
+.index-numeral {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateY(-55%);
+  z-index: 0;
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 7vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.index-numeral-inner {
+  display: block;
+  animation: caption-in 500ms var(--ease-out-expo) both;
 }
 
 /* The reference photograph swap: the incoming print settles from a slight

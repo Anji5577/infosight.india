@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { nav, offices, site } from '@content/site'
 import { Logo } from './Logo'
-import { FooterSheet } from './FooterSheet'
 
 /**
  * Four zones, in the manner of the reference the client supplied: the mark, the
@@ -135,10 +134,7 @@ export function Footer() {
         <p className="micro">
           © {year} {site.legalName}. All rights reserved.
         </p>
-        <span className="flex items-center gap-6">
-          <FooterSheet />
-          <p className="micro">{site.kicker}</p>
-        </span>
+        <p className="micro">{site.kicker}</p>
       </div>
     </footer>
   )

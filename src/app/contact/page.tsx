@@ -30,7 +30,6 @@ export default function ContactPage() {
 
       <PageHeader
         eyebrow="Contact"
-        route="/contact"
         title="Tell us what you are building."
         lead="Thank you for your interest. Please fill out the form below to inquire about our work."
       />

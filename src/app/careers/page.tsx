@@ -57,7 +57,6 @@ export default function CareersPage() {
           hero tagline was removed. */}
       <PageHeader
         eyebrow={`${careers.length} open ${careers.length === 1 ? 'role' : 'roles'}`}
-        route="/careers"
         lead={sectionLeads.careers}
       />
 

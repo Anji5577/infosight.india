@@ -14,7 +14,6 @@ import {
   serviceTitle,
 } from '@/lib/content'
 import { groupCapabilities } from '@/lib/capability-groups'
-import { SheetRef, sheetFor } from '@/components/SheetRef'
 import { Media } from '@/components/Media'
 import { ProjectCard } from '@/components/ProjectCard'
 import { Reveal } from '@/components/Reveal'
@@ -152,7 +151,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="section-sm">
         <div className="shell">
           <div className="mb-12 flex items-start justify-between pt-3">
-            <SheetRef sheet={sheetFor('/services')!} section={`SEC. ${String(index + 1).padStart(2, '0')}`} />
             <span className="sheet-ref">{title}</span>
           </div>
 

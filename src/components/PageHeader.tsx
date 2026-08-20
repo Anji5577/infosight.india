@@ -1,5 +1,4 @@
 import { Seq, Sequence } from './motion/Sequence'
-import { SheetRef, sheetFor } from './SheetRef'
 import { SplitLines } from './motion/SplitLines'
 
 /**
@@ -23,34 +22,21 @@ export function PageHeader({
   eyebrow,
   title,
   lead,
-  route,
   children,
 }: {
   eyebrow: string
   title?: string
   lead?: string
-  /** The page's own route. The sheet number is derived from it, never stated —
-   *  see `sheetFor`. */
-  route?: string
   children?: React.ReactNode
 }) {
   return (
     <Sequence as="header" className="shell pt-28 pb-10 sm:pt-32" step={80}>
-      {/* One rule, not two. The sheet reference used to sit on its own bordered
-          row above the dimension rule, so every non-hero page opened with two
-          stacked hairlines in its first 60px — and cost ~48px of height that
-          /projects could not spare. The reference now annotates the same rule
-          the eyebrow does. */}
+      {/* The sheet reference that used to annotate this row is gone at the
+          client's request — pages open on the eyebrow alone. */}
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <Seq i={2} as="p" className="micro">
           {eyebrow}
         </Seq>
-        {route && sheetFor(route) ? (
-          <Seq i={2} as="span" className="flex items-baseline gap-4">
-            <SheetRef sheet={sheetFor(route)!} />
-            <span className="micro">Infosight</span>
-          </Seq>
-        ) : null}
       </div>
 
       {/* With a title, the lead hangs in the right four columns against it.

@@ -24,7 +24,9 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="lg:col-span-8">
-        <ul className="border-b" style={{ borderColor: 'var(--rule)' }}>
+        {/* `.index-list`: while one row is under the pointer the others recede,
+            so the schedule reads the hovered entry aloud. */}
+        <ul className="index-list border-b" style={{ borderColor: 'var(--rule)' }}>
           {services.map((service, i) => (
             <li key={service.slug}>
               {/* A fixed track for the title rather than letting it size to its
@@ -41,7 +43,7 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
                 prefetch={false}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className="hairline index-row group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 border-t py-4 sm:grid-cols-[2.75rem_minmax(0,15rem)_1fr_auto] sm:gap-x-6 sm:py-5"
+                className="hairline index-row group grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-4 border-t py-4 sm:grid-cols-[2.75rem_minmax(0,22rem)_1fr_auto] sm:gap-x-6 sm:py-6"
                 style={{ borderColor: 'var(--rule)' }}
               >
                 <span
@@ -51,7 +53,10 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
                   {String(i + 1).padStart(2, '0')}
                 </span>
 
-                <span className="display-sm">{service.title}</span>
+                {/* Card-title scale, not caption scale. At .display-sm the
+                    eight disciplines — the practice's whole offer — sat one
+                    register above the metadata beside them. */}
+                <span className="display-md">{service.title}</span>
 
                 <span className="micro col-span-full col-start-2 pt-1 sm:col-span-1 sm:col-start-3 sm:pt-0">
                   {service.kicker}
@@ -71,15 +76,19 @@ export function CapabilityIndex({ services }: { services: ServiceLink[] }) {
         </ul>
       </div>
 
-      {/* The photograph hangs low in its column on purpose: it starts below the
-          third schedule row, so the top of this column is deliberate,
-          dimensioned void rather than a second block of content. */}
+      {/* The reference column. The photograph aligns with the schedule's first
+          row — the dead half-column it used to hang below is gone — and the
+          active row's numeral stands at plot scale behind the print's top
+          edge, half tucked, the way a figure number sits on a drawing. */}
       <div className="hidden lg:col-span-4 lg:block">
-        <div className="sticky top-32">
-          <p className="micro mt-3">Reference project</p>
-
-          <div className="relative mt-24">
-            <div className="frame aspect-[4/5]">
+        <div className="sticky top-28">
+          <div className="relative mt-20">
+            <span className="index-numeral" aria-hidden>
+              <span key={active} className="index-numeral-inner">
+                {String(active + 1).padStart(2, '0')}
+              </span>
+            </span>
+            <div className="frame relative aspect-[4/5]">
               {/* `.index-media`: the incoming print settles from a slight
                   enlargement as it fades up — prints being laid on the sheet,
                   not a crossfade. */}

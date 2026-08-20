@@ -41,7 +41,6 @@ export default function ServicesPage() {
           list directly. */}
       <PageHeader
         eyebrow="Disciplines"
-        route="/services"
         title="Eight disciplines, one integrated design."
         lead={teamCapability}
       >
