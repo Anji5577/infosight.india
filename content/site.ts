@@ -149,3 +149,48 @@ export const nav = [
   { href: '/careers', label: 'Careers' },
   { href: '/contact', label: 'Contact' },
 ] as const
+
+/**
+ * The live site's About sections — mission, background, headline figures and
+ * the collaborations list — transcribed verbatim from info-sight.net
+ * (client-supplied screenshots, 2026-08-20). Nothing here is invented.
+ */
+export const mission = {
+  label: 'Our mission',
+  title: 'Delivering Performance-Driven Design Solutions',
+  body: [
+    'Our team of consultants and design engineers specializes in the design of integrated ELV systems, encompassing Acoustics, Security, SRA, IT/ICT, IBMS, AV, Sustainability & Green Building, and Project Management.',
+    'Supported by many years of hands-on experience across these specialized domains, we deliver dedicated expertise ensuring compliant and scalable design solutions.',
+  ],
+} as const
+
+export const companyBackground = {
+  label: 'Company background',
+  title: 'Over 150+ Years of Cumulative Expertise',
+  body: [
+    'Established in 2007, the firm is led by a founder with over 40 years of experience in the GCC market. Our senior associates contribute an additional 15–20 years of domain expertise each.',
+    'With a strong track record of collaboration with renowned international brands, our experience spans Hospitality, Government, Corporate, Education, Residential, and Stadium developments.',
+  ],
+} as const
+
+export const aboutStats = [
+  { value: '20+', label: 'Years of Industry Leadership' },
+  { value: '500+', label: 'Projects Completed' },
+  { value: '150+', label: 'Years Cumulative Experience' },
+  { value: 'GCC & Asia', label: 'Global Footprint' },
+] as const
+
+export const collaborators = [
+  'Marriott',
+  'Accor',
+  'Hilton',
+  'Hyatt',
+  'Kempinski',
+  'Pullman',
+  'Starwood',
+  'Meraas',
+  'Musanada',
+  'Dubai Properties',
+  'Aldar',
+  'Majid Al Futtaim',
+] as const

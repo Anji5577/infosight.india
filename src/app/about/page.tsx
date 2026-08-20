@@ -2,10 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { heroSlides } from '@content/hero'
 import { portraits } from '@content/portraits'
-import { stats } from '@content/stats'
 import {
+  aboutStats,
+  collaborators,
+  companyBackground,
   leadershipDepth,
   management,
+  mission,
   offices,
   positioning,
   site,
@@ -16,7 +19,6 @@ import { orderedServices, sectorTable, serviceTitle } from '@/lib/content'
 import { Reveal } from '@/components/Reveal'
 import { Seq, Sequence } from '@/components/motion/Sequence'
 import { SplitLines } from '@/components/motion/SplitLines'
-import { StatsBand } from '@/components/home/StatsBand'
 import { ContactCTA } from '@/components/ContactCTA'
 import { CoreValues } from '@/components/CoreValues'
 
@@ -176,6 +178,67 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* -------------------------------------- mission & background -----
+          The live site's own About sections, brought over at the client's
+          request: mission and background as two lattice plates, the four
+          headline figures, and the collaborations list. Copy transcribed
+          verbatim — see the block at the foot of content/site.ts. */}
+      <section className="section-sm">
+        <div className="shell">
+          <Sequence
+            className="cap-grid grid grid-cols-1 border-t border-l lg:grid-cols-2"
+            step={90}
+            style={{ borderColor: 'var(--rule)' }}
+          >
+            {[mission, companyBackground].map((block, i) => (
+              <Seq
+                as="div"
+                i={i}
+                key={block.label}
+                className="border-r border-b"
+                style={{ borderColor: 'var(--rule)' }}
+              >
+                <div className="cap-cell flex h-full flex-col p-7 lg:p-9">
+                  <p className="micro" style={{ color: 'var(--accent)' }}>
+                    {block.label}
+                  </p>
+                  <h2 className="display-md mt-5 max-w-[20ch]">{block.title}</h2>
+                  {block.body.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 24)}
+                      className="body-lg mt-4 max-w-[58ch]"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </Seq>
+            ))}
+          </Sequence>
+
+          <Sequence className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4" step={70}>
+            {aboutStats.map((stat, i) => (
+              <Seq i={i} key={stat.label} className="border-t pt-5" style={{ borderColor: 'var(--rule)' }}>
+                <p className="stat-figure-sub numeral">{stat.value}</p>
+                <p className="micro mt-3">{stat.label}</p>
+              </Seq>
+            ))}
+          </Sequence>
+
+          <Reveal className="mt-16">
+            <p className="eyebrow">Collaborations with world-class brands &amp; developers</p>
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {collaborators.map((name) => (
+                <li key={name}>
+                  <span className="chip">{name}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
       {/* --------------------------------------------- track record -----
           Previously a heading beside one short paragraph, leaving half the
           band blank. The sector table is credibility furniture: every row is
@@ -249,7 +312,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <StatsBand stats={stats} />
 
       {/* ----------------------------------------------- management ----- */}
       <section className="section">

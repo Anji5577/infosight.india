@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
+import { disciplineImages } from '@content/discipline-images'
 import { site, teamCapability } from '@content/site'
-import { orderedServices, serviceHero, serviceTitle } from '@/lib/content'
+import { orderedServices, serviceTitle } from '@/lib/content'
 import { PageHeader } from '@/components/PageHeader'
 import { Reveal } from '@/components/Reveal'
 import { CapabilityIndex } from '@/components/home/CapabilityIndex'
@@ -18,7 +19,7 @@ export default function ServicesPage() {
     slug: service.slug,
     title: serviceTitle(service),
     kicker: service.kicker,
-    image: serviceHero(service.slug)?.asset ?? service.image,
+    image: disciplineImages[service.slug] ?? service.image,
   }))
 
   const breadcrumbLd = {
@@ -44,10 +45,7 @@ export default function ServicesPage() {
         title="Eight disciplines, one integrated design."
         lead={teamCapability}
       >
-        <Reveal className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <p className="meta data-face text-right lg:col-span-8">01 — 08</p>
-        </Reveal>
-        <Reveal delay={60} className="mt-5 block pb-16">
+        <Reveal delay={60} className="mt-16 block pb-16">
           <CapabilityIndex services={disciplineLinks} />
         </Reveal>
       </PageHeader>

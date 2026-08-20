@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { clients } from '@content/clients'
+import { disciplineImages } from '@content/discipline-images'
 import { heroSlides } from '@content/hero'
 import { stats } from '@content/stats'
 import { differentiators, sectionLeads } from '@content/site'
@@ -25,7 +26,9 @@ export default function HomePage() {
     slug: s.slug,
     title: serviceTitle(s),
     kicker: s.kicker,
-    image: s.image,
+    // The lattice's plates carry the curated high-resolution set, falling
+    // back to the API's stock image only if a discipline is ever missing one.
+    image: disciplineImages[s.slug] ?? s.image,
   }))
 
   const bySlug = new Map(indexedProjects.map((p) => [p.slug, p]))
